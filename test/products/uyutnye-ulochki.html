@@ -4,30 +4,46 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Уютные улочки — картина по номерам PDF для печати | АртСтудия Gerkilop</title>
-  <meta name="description" content="Атмосферная европейская улочка с цветочными горшками и мягким солнечным светом. Скачать PDF-шаблон для печати на А4 и А3 в АртСтудии Gerkilop.">
+  <meta name="description" content="Атмосферная европейская улочка с цветочными горшками и мягким солнечным светом. Посмотрите листы внутри PDF-набора и скачайте для печати на А4 и А3.">
   <link rel="icon" type="image/png" href="../assets/favicon.png?v=3">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
   <script type="application/ld+json">{"@context": "https://schema.org/", "@type": "Product", "name": "Картина по номерам PDF «Уютные улочки»", "description": "Детализированный сюжет для спокойного вечернего отдыха. В PDF-файл включены листы для печати на А4 и А3, таблица смешивания или подбора оттенков и контрольный лист с номерами.", "brand": {"@type": "Brand", "name": "АртСтудия Gerkilop"}, "offers": {"@type": "Offer", "priceCurrency": "RUB", "price": "390", "availability": "https://schema.org/InStock"}}</script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: #FAF8F5; color: #2C2623; font-family: 'Inter', sans-serif; line-height: 1.6; }
-    .nav { max-width: 1100px; margin: 0 auto; padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+    .nav { max-width: 1120px; margin: 0 auto; padding: 20px; display: flex; justify-content: space-between; align-items: center; }
     .nav a { color: #2C2623; text-decoration: none; font-size: 14px; font-weight: 500; }
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 20px 20px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
-    @media (max-width: 768px) { .wrap { grid-template-columns: 1fr; gap: 24px; } }
-    .photo { background: #fff; border-radius: 24px; overflow: hidden; border: 1px solid #EAE3D9; }
-    .photo img { width: 100%; height: auto; display: block; }
-    .info { background: #fff; border-radius: 24px; padding: 32px; border: 1px solid #EAE3D9; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 16px 20px 80px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: start; }
+    @media (max-width: 820px) { .wrap { grid-template-columns: 1fr; gap: 22px; } }
+    .gallery-col { display: flex; flex-direction: column; gap: 12px; }
+    .main-photo { position: relative; background: #fff; border-radius: 24px; overflow: hidden; border: 1px solid #EAE3D9; aspect-ratio: 4/5; cursor: zoom-in; }
+    .main-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-caption { position: absolute; bottom: 14px; left: 14px; background: rgba(255,255,255,0.94); padding: 6px 14px; border-radius: 99px; font-size: 12px; font-weight: 600; color: #2C2623; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+    .zoom-hint { position: absolute; top: 14px; right: 14px; background: rgba(44,38,35,0.75); color: #fff; padding: 5px 11px; border-radius: 99px; font-size: 11px; }
+    .thumbs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .thumb-btn { background: #fff; border: 2px solid #EAE3D9; border-radius: 14px; padding: 4px; cursor: pointer; text-align: center; transition: 0.15s; overflow: hidden; }
+    .thumb-btn.active { border-color: #C46D4D; }
+    .thumb-btn img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 10px; display: block; margin-bottom: 4px; }
+    .thumb-btn span { display: block; font-size: 10px; color: #66605B; line-height: 1.2; padding: 0 2px 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .info { background: #fff; border-radius: 24px; padding: 30px; border: 1px solid #EAE3D9; }
     .tag { display: inline-block; background: #F4EFE8; color: #8C7A6B; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 99px; margin-bottom: 12px; }
-    h1 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 38px); line-height: 1.2; margin-bottom: 14px; }
-    .price { font-size: 28px; font-weight: 700; color: #C46D4D; margin-bottom: 18px; }
-    .desc { color: #57504B; font-size: 15px; margin-bottom: 22px; }
-    .specs { list-style: none; border-top: 1px solid #EFE9E0; border-bottom: 1px solid #EFE9E0; padding: 16px 0; margin-bottom: 24px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+    h1 { font-family: 'Playfair Display', serif; font-size: clamp(26px, 4vw, 36px); line-height: 1.2; margin-bottom: 12px; }
+    .price { font-size: 28px; font-weight: 700; color: #C46D4D; margin-bottom: 16px; }
+    .desc { color: #57504B; font-size: 15px; margin-bottom: 20px; }
+    .inside-box { background: #FAF8F5; border: 1px solid #EFE9E0; border-radius: 16px; padding: 16px 18px; margin-bottom: 20px; }
+    .inside-box h3 { font-size: 14px; font-weight: 600; margin-bottom: 10px; color: #2C2623; }
+    .inside-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #57504B; }
+    .specs { list-style: none; border-top: 1px solid #EFE9E0; padding-top: 14px; margin-bottom: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
     .specs li { display: flex; justify-content: space-between; }
     .specs span { color: #8C7A6B; }
     .btns { display: flex; flex-direction: column; gap: 10px; }
     .buy { display: block; text-align: center; background: #C46D4D; color: #fff; padding: 15px 24px; border-radius: 14px; font-size: 16px; font-weight: 600; text-decoration: none; }
     .back { display: block; text-align: center; background: #FAF8F5; color: #2C2623; border: 1px solid #DFD7CD; padding: 13px 24px; border-radius: 14px; font-size: 14px; text-decoration: none; }
+
+    .lightbox { display: none; position: fixed; inset: 0; background: rgba(25,22,20,0.88); z-index: 9999; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 92vw; max-height: 90vh; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
   </style>
 </head>
 <body>
@@ -36,18 +52,30 @@
     <a href="../catalog.html">← Вернуться в каталог</a>
   </nav>
   <main class="wrap">
-    <div class="photo">
-      <img src="../assets/images/streets.webp" onerror="this.src='https://placehold.co/600x750/f3ebe1/5c4d3c?text=Уютные+улочки'" alt="Уютные улочки — картина по номерам PDF">
+    <div class="gallery-col">
+      <div class="main-photo" id="main-photo-box">
+        <span class="zoom-hint">Нажмите, чтобы приблизить</span>
+        <img id="main-img" src="../assets/images/streets.webp" onerror="this.src='https://placehold.co/600x750/f3ebe1/5c4d3c?text=Уютные+улочки'" alt="Уютные улочки — обзор PDF">
+        <span class="photo-caption" id="main-caption">Готовый результат</span>
+      </div>
+      <div class="thumbs-grid">
+        <button type="button" class="thumb-btn active" data-src="../assets/images/streets.webp" data-fb="https://placehold.co/600x750/f3ebe1/5c4d3c?text=Уютные+улочки" data-lbl="Готовый результат"><img src="../assets/images/streets.webp" onerror="this.src='https://placehold.co/600x750/f3ebe1/5c4d3c?text=Уютные+улочки'" alt="Готовый результат"><span>Готовый результат</span></button><button type="button" class="thumb-btn" data-src="https://placehold.co/600x750/fcfbf9/8c7a6b?text=Контур+с+номерами+А4" data-fb="https://placehold.co/600x750/fcfbf9/8c7a6b?text=Контур+с+номерами+А4" data-lbl="Лист 1: Контур с номерами"><img src="https://placehold.co/600x750/fcfbf9/8c7a6b?text=Контур+с+номерами+А4" onerror="this.src='https://placehold.co/600x750/fcfbf9/8c7a6b?text=Контур+с+номерами+А4'" alt="Лист 1: Контур с номерами"><span>Лист 1: Контур с номерами</span></button><button type="button" class="thumb-btn" data-src="https://placehold.co/600x750/f4efe8/5c4d3c?text=Палитра+оттенков" data-fb="https://placehold.co/600x750/f4efe8/5c4d3c?text=Палитра+оттенков" data-lbl="Лист 2: Палитра и номера"><img src="https://placehold.co/600x750/f4efe8/5c4d3c?text=Палитра+оттенков" onerror="this.src='https://placehold.co/600x750/f4efe8/5c4d3c?text=Палитра+оттенков'" alt="Лист 2: Палитра и номера"><span>Лист 2: Палитра и номера</span></button><button type="button" class="thumb-btn" data-src="https://placehold.co/600x750/eee6dc/3d352e?text=Вид+в+интерьере" data-fb="https://placehold.co/600x750/eee6dc/3d352e?text=Вид+в+интерьере" data-lbl="В рамке в интерьере"><img src="https://placehold.co/600x750/eee6dc/3d352e?text=Вид+в+интерьере" onerror="this.src='https://placehold.co/600x750/eee6dc/3d352e?text=Вид+в+интерьере'" alt="В рамке в интерьере"><span>В рамке в интерьере</span></button>
+      </div>
     </div>
+
     <div class="info">
       <span class="tag">Города • Теплая гамма</span>
       <h1>Уютные улочки</h1>
       <div class="price">390 ₽</div>
       <p class="desc">Детализированный сюжет для спокойного вечернего отдыха. В PDF-файл включены листы для печати на А4 и А3, таблица смешивания или подбора оттенков и контрольный лист с номерами.</p>
+      <div class="inside-box">
+        <h3>Что внутри PDF-файла (видно на фото слева):</h3>
+        <ul class="inside-list"><li>✓ Четкий векторный контур с крупными цифрами (форматы А4 и А3)</li><li>✓ Лист с палитрой цветов и номерами оттенков</li><li>✓ Цветной образец готовой картины для сверки</li><li>✓ Пошаговая мини-инструкция по раскрашиванию</li></ul>
+      </div>
       <ul class="specs">
         <li><span>Количество цветов:</span><strong>24 цвета</strong></li>
         <li><span>Сложность:</span><strong>Средняя</strong></li>
-        <li><span>Состав файла:</span><strong>30 страниц (контур + палитра + образец)</strong></li>
+        <li><span>Формат листов:</span><strong>30 страниц (контур + палитра + образец)</strong></li>
         <li><span>Доставка:</span><strong>Мгновенно на Email (PDF)</strong></li>
       </ul>
       <div class="btns">
@@ -56,5 +84,31 @@
       </div>
     </div>
   </main>
+
+  <div class="lightbox" id="lightbox">
+    <img id="lightbox-img" src="" alt="Увеличенный лист">
+  </div>
+
+  <script>
+    const mainImg = document.getElementById('main-img');
+    const mainCap = document.getElementById('main-caption');
+    const thumbBtns = document.querySelectorAll('.thumb-btn');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    thumbBtns.forEach(btn => btn.addEventListener('click', () => {
+      thumbBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      mainImg.src = btn.dataset.src;
+      mainImg.onerror = () => { mainImg.src = btn.dataset.fb; };
+      mainCap.textContent = btn.dataset.lbl;
+    }));
+
+    document.getElementById('main-photo-box').addEventListener('click', () => {
+      lightboxImg.src = mainImg.src;
+      lightbox.classList.add('open');
+    });
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+  </script>
 </body>
 </html>
