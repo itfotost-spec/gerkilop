@@ -1,3 +1,6 @@
+import optimize_images
+optimize_images.optimize_all()
+
 import os, csv, json, urllib.request, io, ssl
 
 CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSA3hA_lbmdANWQKuumEJKpm8oI9EQfKQ6aZDCSKTdPy-EuTob_jofP3tqkyrS6JB1xRoD-fweE5R_m/pub?gid=1&single=true&output=csv"

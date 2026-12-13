@@ -1,0 +1,92 @@
+{
+  "botany-small.webp": {
+    "orig_size": 54334,
+    "final_size": 52164,
+    "saved_kb": 2.1
+  },
+  "botany.webp": {
+    "orig_size": 164578,
+    "final_size": 150626,
+    "saved_kb": 13.6
+  },
+  "cafe-small.webp": {
+    "orig_size": 150514,
+    "final_size": 129906,
+    "saved_kb": 20.1
+  },
+  "cafe.webp": {
+    "orig_size": 504734,
+    "final_size": 296288,
+    "saved_kb": 203.6
+  },
+  "frames-small.webp": {
+    "orig_size": 23556,
+    "final_size": 22066,
+    "saved_kb": 1.5
+  },
+  "frames.webp": {
+    "orig_size": 60368,
+    "final_size": 52582,
+    "saved_kb": 7.6
+  },
+  "home-small.webp": {
+    "orig_size": 33564,
+    "final_size": 32052,
+    "saved_kb": 1.5
+  },
+  "home.webp": {
+    "orig_size": 91566,
+    "final_size": 81820,
+    "saved_kb": 9.5
+  },
+  "journal-small.webp": {
+    "orig_size": 40858,
+    "final_size": 39386,
+    "saved_kb": 1.4
+  },
+  "journal.webp": {
+    "orig_size": 110538,
+    "final_size": 101998,
+    "saved_kb": 8.3
+  },
+  "order.webp": {
+    "orig_size": 139390,
+    "final_size": 122176,
+    "saved_kb": 16.8
+  },
+  "paint.webp": {
+    "orig_size": 117282,
+    "final_size": 99816,
+    "saved_kb": 17.1
+  },
+  "painting-small.webp": {
+    "orig_size": 47654,
+    "final_size": 45668,
+    "saved_kb": 1.9
+  },
+  "painting.webp": {
+    "orig_size": 110524,
+    "final_size": 101666,
+    "saved_kb": 8.7
+  },
+  "planning-small.webp": {
+    "orig_size": 28326,
+    "final_size": 26386,
+    "saved_kb": 1.9
+  },
+  "planning.webp": {
+    "orig_size": 86236,
+    "final_size": 78778,
+    "saved_kb": 7.3
+  },
+  "streets.webp": {
+    "orig_size": 222826,
+    "final_size": 199432,
+    "saved_kb": 22.8
+  },
+  "week.webp": {
+    "orig_size": 139018,
+    "final_size": 124068,
+    "saved_kb": 14.6
+  }
+}
