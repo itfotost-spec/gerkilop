@@ -88,5 +88,10 @@
     "orig_size": 139018,
     "final_size": 124068,
     "saved_kb": 14.6
+  },
+  "kosmos-raw.jpg": {
+    "orig_size": 593436,
+    "final_size": 227274,
+    "saved_kb": 357.6
   }
 }
