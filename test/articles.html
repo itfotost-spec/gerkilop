@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fafafa">
+  <title>Статьи о творчестве и планировании — АртСтудия PDF</title>
+  <meta name="description" content="Журнал независимой студии. Практичные идеи для дома и планирования, раскраски и простые творческие занятия для отдыха.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body id="top">
+  <a href="#main" class="skip">К содержанию</a>
+  <header class="site-header">
+    <div class="wrap masthead">
+      <!-- НАЗВАНИЕ СТУДИИ: замените здесь и в подвале всех страниц / STUDIO NAME: edit in each header and footer -->
+      <a href="./index.html" class="brand"><img src="./assets/brand.svg" width="44" height="44" alt=""><span>АртСтудия <b>PDF</b></span></a>
+      <nav class="top-nav" id="navigation" aria-label="Основное меню">
+        <a href="./index.html#catalog">Каталог</a>
+        <a href="./articles.html" aria-current="page">Статьи</a>
+        <a href="./bonus.html">Бесплатно</a>
+        <a href="./index.html#how">Как скачать</a>
+      </nav>
+      <div class="tools">
+        <button type="button" class="icon-key" data-panel="search" aria-label="Поиск" aria-controls="toolbox" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+        <button type="button" class="icon-key" data-panel="saved" aria-label="Избранное" aria-controls="toolbox" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="saved-count" hidden></span></button>
+        <button type="button" class="icon-key mobile-menu" data-panel="menu" aria-label="Меню" aria-controls="navigation" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      </div>
+      <div id="toolbox" class="toolbox" hidden></div>
+    </div>
+  </header>
+
+  <main class="wrap journal" id="main" data-filter-section>
+    <div class="journal-heading">
+      <p class="eyebrow">Журнал студии</p>
+      <h1>Статьи</h1>
+      <div class="filters" role="group" aria-label="Категории статей">
+        <button type="button" data-filter="all" aria-pressed="true">Все статьи</button>
+        <button type="button" data-filter="rest" aria-pressed="false">Антистресс и отдых</button>
+        <button type="button" data-filter="planning" aria-pressed="false">Планирование</button>
+        <button type="button" data-filter="home" aria-pressed="false">Идеи для дома</button>
+      </div>
+    </div>
+    <!-- СТАТЬИ: data-kind совпадает с data-filter. Меняйте картинки, заголовки и ссылки здесь и в stories в script.js.
+         ARTICLES: match data-kind to a filter above. Change images, titles and links here and in script.js. -->
+    <div class="story-grid" aria-live="polite">
+      <a class="story-card" data-kind="rest" href="./article-sample.html">
+        <div class="story-picture"><img src="./assets/images/botany-small.webp" width="654" height="436" alt="Раскраска с пионами и цветные карандаши"></div>
+        <p class="category">Антистресс и отдых</p><h2>Раскраски для взрослых: как отдохнуть за 15 минут</h2>
+      </a>
+      <a class="story-card" data-kind="planning" href="./article-sample.html?article=week">
+        <div class="story-picture"><img src="./assets/images/planning-small.webp" width="654" height="436" alt="Недельный планер и чашка кофе"></div>
+        <p class="category">Планирование</p><h2>Как спланировать неделю и оставить время для себя</h2>
+      </a>
+      <a class="story-card" data-kind="home" href="./article-sample.html?article=home">
+        <div class="story-picture"><img src="./assets/images/home-small.webp" width="654" height="436" alt="Светлый рабочий уголок у окна"></div>
+        <p class="category">Идеи для дома</p><h2>Порядок на рабочем столе: с чего начать</h2>
+      </a>
+      <a class="story-card" data-kind="rest" href="./article-sample.html?article=paint">
+        <div class="story-picture"><img src="./assets/images/painting-small.webp" width="654" height="436" loading="lazy" alt="Акварельные эскизы и палитра"></div>
+        <p class="category">Антистресс и отдых</p><h2>Первая акварель: три упражнения с цветом</h2>
+      </a>
+      <a class="story-card" data-kind="planning" href="./article-sample.html?article=journal">
+        <div class="story-picture"><img src="./assets/images/journal-small.webp" width="654" height="436" loading="lazy" alt="Цветок, нарисованный в открытом дневнике"></div>
+        <p class="category">Планирование</p><h2>Как вести творческий дневник каждый день</h2>
+      </a>
+      <a class="story-card" data-kind="home" href="./article-sample.html?article=frames">
+        <div class="story-picture"><img src="./assets/images/frames-small.webp" width="654" height="436" loading="lazy" alt="Галерея из трёх небольших рисунков"></div>
+        <p class="category">Идеи для дома</p><h2>Своя галерея: как оформить рисунки дома</h2>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner">
+    <!-- НАЗВАНИЕ СТУДИИ / STUDIO NAME -->
+    <a href="./index.html" class="brand"><img src="./assets/brand.svg" width="44" height="44" alt=""><span>АртСтудия <b>PDF</b></span></a>
+    <nav aria-label="Меню в подвале"><a href="./index.html#catalog">Каталог</a><a href="./articles.html">Статьи</a><a href="./bonus.html">Бесплатно</a><a href="./index.html#how">Как скачать</a></nav>
+    <a class="back-top" href="#top">Наверх <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+    <p class="copyright">© 2026 АртСтудия PDF. Материалы для личного использования.</p>
+  </div></footer>
+</body>
+</html>
