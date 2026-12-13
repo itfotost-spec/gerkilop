@@ -174,50 +174,79 @@ def build_inline_lead_box():
       </form>
     </div>"""
 
+def format_inline(text):
+    t = esc(text)
+    t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
+    t = re.sub(r'\*(.+?)\*', r'<em>\1</em>', t)
+    return t
+
 def render_rich_article(text, matched_prods):
+    normalized = text.replace(chr(13) + chr(10), chr(10)).replace(chr(13), chr(10))
+    normalized = re.sub(r'\s*(##\s+)', chr(10) + r'\1', normalized)
+    normalized = re.sub(r'\s+(>\s+)', chr(10) + r'\1', normalized)
+    normalized = re.sub(r'\s+(-\s+)', chr(10) + r'\1', normalized)
+
     blocks = []
     in_list = False
     p_count = 0
-    for line in text.splitlines():
-        s = line.strip()
+
+    for raw_line in normalized.splitlines():
+        s = raw_line.strip()
         if not s:
             if in_list:
                 blocks.append("</ul>")
                 in_list = False
             continue
-        if s.startswith("## "):
+        if s.startswith("##"):
             if in_list:
                 blocks.append("</ul>")
                 in_list = False
-            blocks.append(f"<h2>{esc(s[3:])}</h2>")
-        elif s.startswith("> "):
+            heading = s.lstrip("#").strip()
+            blocks.append(f"<h2>{format_inline(heading)}</h2>")
+        elif s.startswith(">"):
             if in_list:
                 blocks.append("</ul>")
                 in_list = False
-            blocks.append(f"<blockquote>{esc(s[2:])}</blockquote>")
+            quote = s.lstrip(">").strip()
+            blocks.append(f"<blockquote>{format_inline(quote)}</blockquote>")
         elif s.startswith("- "):
             if not in_list:
                 blocks.append("<ul>")
                 in_list = True
-            blocks.append(f"<li>{esc(s[2:])}</li>")
+            blocks.append(f"<li>{format_inline(s[2:].strip())}</li>")
         else:
             if in_list:
                 blocks.append("</ul>")
                 in_list = False
-            p_count += 1
-            cls = ' class="gk-dropcap"' if p_count == 1 else ""
-            blocks.append(f"<p{cls}>{esc(s)}</p>")
+            if len(s) > 420 and chr(10) not in text.strip():
+                sents = re.split(r'(?<=[.!?])\s+', s)
+                chunk = []
+                for sent in sents:
+                    chunk.append(sent)
+                    if len(" ".join(chunk)) > 260:
+                        p_count += 1
+                        cls = ' class="gk-dropcap"' if p_count == 1 else ""
+                        blocks.append(f"<p{cls}>{format_inline(' '.join(chunk))}</p>")
+                        chunk = []
+                if chunk:
+                    p_count += 1
+                    cls = ' class="gk-dropcap"' if p_count == 1 else ""
+                    blocks.append(f"<p{cls}>{format_inline(' '.join(chunk))}</p>")
+            else:
+                p_count += 1
+                cls = ' class="gk-dropcap"' if p_count == 1 else ""
+                blocks.append(f"<p{cls}>{format_inline(s)}</p>")
+
     if in_list:
         blocks.append("</ul>")
 
-    # Вставляем продажу первого товара в середину статьи, а второго + форму в конец текста
     mid = max(2, len(blocks) // 2)
     if matched_prods:
         blocks.insert(mid, build_inline_product_box(matched_prods[0]))
     if len(matched_prods) > 1:
         blocks.append(build_inline_product_box(matched_prods[1]))
     blocks.append(build_inline_lead_box())
-    return "\n".join(blocks)
+    return chr(10).join(blocks)
 
 os.makedirs("articles", exist_ok=True)
 for idx_a, a in enumerate(articles):
