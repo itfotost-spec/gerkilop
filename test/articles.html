@@ -34,19 +34,22 @@ loadRrweb();
   <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABB0lEQVR42u3bWw6CUAyE4W7QpbhLt2RifMEFGFGB6dD2J+GV43xEPZc2Yud1u14W5x1ZlzuoDaZa8EMhqoffhdAl/CaEbuH/Quga/ieE7uFXEaaE/4gwGmBa+DcEAADIG/T5uK/eLQG+hXZhyAG2Bs+CkIU/KngGRFQJr0KISuEVCJEdPus5qQCKD5yFEGf/X1c/XwqQ8fWyAmT+WqvGkgBkT6wsAI6Zm2LMqPL2VeOWAzjFTLBLeAAAAMAP4F4lAgAAAN6JkHuXiKkwiyGWw2yIsCXGpijb4hyMcDTG4ejU4/HxBRKUyFAkRZkcAOMBqBYHgIYJWmZomqJtjsZJWmdpnh7YPv8CSnqLD2SXBXcAAAAASUVORK5CYII=">
 </head>
 
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
+  body { background: #FAF7F2; color: #2D2926; }
   .gk-blog-wrap { max-width: 1140px; margin: 120px auto 80px; padding: 0 20px; }
   @media(max-width:768px) { .gk-blog-wrap { margin-top: 96px; } }
-  .gk-blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 26px; }
-  .gk-bcard { background: #fff; border-radius: 20px; overflow: hidden; border: 1px solid rgba(0,0,0,0.07); display: flex; flex-direction: column; }
+  .gk-blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 28px; }
+  .gk-bcard { background: #fff; border-radius: 20px; overflow: hidden; border: 1px solid #EAE2D7; display: flex; flex-direction: column; transition: transform 0.2s; }
+  .gk-bcard:hover { transform: translateY(-4px); }
   .gk-bcard img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; }
-  .gk-bcard-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
-  .gk-bcard-meta { font-size: 12px; color: #626d64; margin-bottom: 8px; }
-  .gk-bcard-body h2 { font-size: 20px; margin: 0 0 10px; line-height: 1.35; }
-  .gk-bcard-body p { font-size: 14px; color: #626d64; line-height: 1.55; margin: 0 0 18px; flex: 1; }
-  .gk-bcard-link { color: #2c4a3e; font-weight: 700; text-decoration: none; font-size: 14px; }
-  .gk-load-more-wrap { text-align: center; margin-top: 36px; }
-  .gk-load-btn { background: #fff; border: 2px solid #2c4a3e; color: #2c4a3e; padding: 12px 28px; border-radius: 50px; font-weight: 700; font-size: 15px; cursor: pointer; }
+  .gk-bcard-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+  .gk-bcard-cat { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #C86D51; font-weight: 700; margin-bottom: 8px; }
+  .gk-bcard-body h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; margin: 0 0 10px; line-height: 1.3; color: #231F1D; }
+  .gk-bcard-body p { font-size: 14px; color: #6E665F; line-height: 1.55; margin: 0 0 18px; flex: 1; }
+  .gk-bcard-link { color: #C86D51; font-weight: 700; text-decoration: none; font-size: 14px; }
+  .gk-load-more-wrap { text-align: center; margin-top: 38px; }
+  .gk-load-btn { background: #fff; border: 2px solid #C86D51; color: #C86D51; padding: 12px 30px; border-radius: 50px; font-weight: 700; font-size: 15px; cursor: pointer; }
 </style>
 <body id="top">
   <a href="#main" class="skip">К содержанию</a>
@@ -69,9 +72,9 @@ loadRrweb();
     </div>
   </header>
 <main class="gk-blog-wrap">
-  <div style="text-align:center;max-width:660px;margin:0 auto 36px;">
-    <h1 style="font-size:clamp(28px,4vw,40px);color:#2c4a3e;margin-bottom:10px;">Журнал АртСтудии Gerkilop</h1>
-    <p style="color:#626d64;">Полезные советы по печати, выбору красок, идеям для отдыха и творческим занятиям с детьми.</p>
+  <div style="text-align:center;max-width:660px;margin:0 auto 40px;">
+    <h1 style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(30px,4vw,42px);color:#231F1D;margin-bottom:10px;">Журнал АртСтудии Gerkilop</h1>
+    <p style="color:#6E665F;">Идеи для спокойного вечера, советы по печати и выбору красок, творческие занятия с детьми.</p>
   </div>
   <div class="gk-blog-grid" id="gk-blog-grid"></div>
   <div class="gk-load-more-wrap" id="gk-art-more-wrap" style="display:none;">
@@ -85,7 +88,6 @@ let artLimit = ART_PER_PAGE;
 const bGrid = document.getElementById('gk-blog-grid');
 const aWrap = document.getElementById('gk-art-more-wrap');
 const aBtn = document.getElementById('gk-art-more-btn');
-
 function renderArticles() {
   const all = window.GK_ARTICLES || [];
   const slice = all.slice(0, artLimit);
@@ -93,7 +95,7 @@ function renderArticles() {
     <article class="gk-bcard">
       <a href="articles/${a.slug}.html"><img src="${a.cover_img}" alt="${a.title}" loading="lazy"></a>
       <div class="gk-bcard-body">
-        <div class="gk-bcard-meta">${a.category} • ${a.read_time}</div>
+        <div class="gk-bcard-cat">${a.category} • ${a.read_time}</div>
         <h2><a href="articles/${a.slug}.html" style="text-decoration:none;color:inherit;">${a.title}</a></h2>
         <p>${a.short_desc}</p>
         <a href="articles/${a.slug}.html" class="gk-bcard-link">Читать статью →</a>
@@ -101,12 +103,8 @@ function renderArticles() {
     </article>
   `).join('');
   const rem = all.length - slice.length;
-  if (rem > 0) {
-    aWrap.style.display = 'block';
-    aBtn.textContent = `Загрузить ещё статьи (осталось ${rem})`;
-  } else {
-    aWrap.style.display = 'none';
-  }
+  if (rem > 0) { aWrap.style.display = 'block'; aBtn.textContent = `Загрузить ещё статьи (осталось ${rem})`; }
+  else { aWrap.style.display = 'none'; }
 }
 aBtn.addEventListener('click', () => { artLimit += ART_PER_PAGE; renderArticles(); });
 renderArticles();

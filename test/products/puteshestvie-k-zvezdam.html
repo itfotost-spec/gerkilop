@@ -34,7 +34,6 @@ loadRrweb();
   <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABB0lEQVR42u3bWw6CUAyE4W7QpbhLt2RifMEFGFGB6dD2J+GV43xEPZc2Yud1u14W5x1ZlzuoDaZa8EMhqoffhdAl/CaEbuH/Quga/ieE7uFXEaaE/4gwGmBa+DcEAADIG/T5uK/eLQG+hXZhyAG2Bs+CkIU/KngGRFQJr0KISuEVCJEdPus5qQCKD5yFEGf/X1c/XwqQ8fWyAmT+WqvGkgBkT6wsAI6Zm2LMqPL2VeOWAzjFTLBLeAAAAMAP4F4lAgAAAN6JkHuXiKkwiyGWw2yIsCXGpijb4hyMcDTG4ejU4/HxBRKUyFAkRZkcAOMBqBYHgIYJWmZomqJtjsZJWmdpnh7YPv8CSnqLD2SXBXcAAAAASUVORK5CYII=">
 </head>
 
-<script type="application/ld+json">{"@context": "https://schema.org/", "@type": "Product", "name": "Путешествие к звездам", "description": "Специальная серия для детей: крупные цифры, широкие контуры и 12 базовых цветов.", "image": "../assets/images/kosmos-1.jpg", "offers": {"@type": "Offer", "priceCurrency": "RUB", "price": "190", "availability": "https://schema.org/InStock"}}</script>
 <style>
   .gk-p-wrap { max-width: 1120px; margin: 120px auto 80px; padding: 0 20px; }
   .gk-p-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
@@ -43,12 +42,12 @@ loadRrweb();
   .gk-main-box img { width: 100%; display: block; aspect-ratio: 4/5; object-fit: cover; }
   .gk-thumbs { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
   .gk-thumb-btn { width: 72px; height: 90px; object-fit: cover; border-radius: 12px; cursor: pointer; border: 2px solid transparent; opacity: 0.7; }
-  .gk-thumb-btn.active { border-color: #2c4a3e; opacity: 1; }
-  .gk-p-info h1 { font-size: clamp(26px, 3.5vw, 38px); margin: 10px 0 14px; color: #23201E; }
-  .gk-p-badge { display: inline-block; background: #e8efe9; color: #2c4a3e; padding: 5px 12px; border-radius: 99px; font-size: 13px; font-weight: 600; }
-  .gk-p-price { font-size: 28px; font-weight: 700; color: #2c4a3e; margin: 18px 0; }
+  .gk-thumb-btn.active { border-color: #c86d51; opacity: 1; }
+  .gk-p-info h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(26px, 3.5vw, 38px); margin: 10px 0 14px; color: #23201E; }
+  .gk-p-badge { display: inline-block; background: #f4ebe4; color: #b85d43; padding: 5px 12px; border-radius: 99px; font-size: 13px; font-weight: 600; }
+  .gk-p-price { font-size: 28px; font-weight: 700; color: #23201E; margin: 18px 0; }
   .gk-p-meta { background: #fff; border-radius: 16px; padding: 16px 20px; margin: 20px 0; border: 1px solid rgba(0,0,0,0.07); font-size: 14px; line-height: 1.7; }
-  .gk-p-buy { display: inline-block; background: #2c4a3e; color: #fff !important; text-decoration: none; padding: 14px 32px; border-radius: 50px; font-weight: 700; font-size: 16px; }
+  .gk-p-buy { display: inline-block; background: #c86d51; color: #fff !important; text-decoration: none; padding: 14px 32px; border-radius: 50px; font-weight: 700; font-size: 16px; }
   .gk-modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:9999; align-items:center; justify-content:center; padding:20px; }
   .gk-modal img { max-width:95%; max-height:92vh; border-radius:12px; }
 </style>
@@ -73,22 +72,22 @@ loadRrweb();
     </div>
   </header>
 <main class="gk-p-wrap">
-  <p style="margin-bottom:18px;"><a href="../catalog.html" style="color:#626d64;text-decoration:none;">← Вернуться в каталог</a></p>
+  <p style="margin-bottom:18px;"><a href="../catalog.html" style="color:#786f68;text-decoration:none;">← Вернуться в каталог</a></p>
   <div class="gk-p-grid">
     <div>
       <div class="gk-main-box" onclick="openZoom()"><img id="gk-main-img" src="../assets/images/kosmos-1.jpg" alt="Путешествие к звездам"></div>
-      <div class="gk-thumbs"><img src="../assets/images/kosmos-1.jpg" class="gk-thumb-btn active" onclick="setMainImg(this, '../assets/images/kosmos-1.jpg')" alt="Лист 1"><img src="../assets/images/kosmos-2.jpg" class="gk-thumb-btn" onclick="setMainImg(this, '../assets/images/kosmos-2.jpg')" alt="Лист 2"><img src="../assets/images/kosmos-3.jpg" class="gk-thumb-btn" onclick="setMainImg(this, '../assets/images/kosmos-3.jpg')" alt="Лист 3"><img src="../assets/images/kosmos-4.jpg" class="gk-thumb-btn" onclick="setMainImg(this, '../assets/images/kosmos-4.jpg')" alt="Лист 4"></div>
+      <div class="gk-thumbs"><img src="../assets/images/kosmos-1.jpg" class="gk-thumb-btn active" onclick="setMainImg(this, this.src)" alt="Лист 1"><img src="../assets/images/kosmos-2.jpg" class="gk-thumb-btn" onclick="setMainImg(this, this.src)" alt="Лист 2"><img src="../assets/images/kosmos-3.jpg" class="gk-thumb-btn" onclick="setMainImg(this, this.src)" alt="Лист 3"><img src="../assets/images/kosmos-4.jpg" class="gk-thumb-btn" onclick="setMainImg(this, this.src)" alt="Лист 4"></div>
     </div>
     <div class="gk-p-info">
       <span class="gk-p-badge">Для детей • 12 цветов</span>
       <h1>Путешествие к звездам</h1>
-      <p style="font-size:16px;line-height:1.6;color:#4a524c;">Специальная серия для детей: крупные цифры, широкие контуры и 12 базовых цветов.</p>
-      <div class="gk-p-price">190 ₽ <span style="font-size:14px;font-weight:400;color:#626d64;">• Цифровой PDF</span></div>
+      <p style="font-size:16px;line-height:1.65;color:#4a443f;">Специальная серия для детей: крупные цифры, широкие контуры и 12 базовых цветов.</p>
+      <div class="gk-p-price">190 ₽ <span style="font-size:14px;font-weight:400;color:#786f68;">• Цифровой PDF</span></div>
       <a href="../bonus.html" class="gk-p-buy">Купить и скачать PDF</a>
       <div class="gk-p-meta">
         <div><strong>Сложность:</strong> Для детей</div>
         <div><strong>Состав файла:</strong> 12 страниц • PDF А4</div>
-        <div><strong>Формат печати:</strong> А4 (подходит для любого домашнего принтера)</div>
+        <div><strong>Формат печати:</strong> А4 (подходит для домашнего принтера)</div>
         <div><strong>Доставка:</strong> Мгновенно на email сразу после оплаты</div>
       </div>
     </div>
@@ -96,15 +95,8 @@ loadRrweb();
 </main>
 <div class="gk-modal" id="gk-zoom" onclick="this.style.display='none'"><img id="gk-zoom-img" src=""></div>
 <script>
-function setMainImg(el, src) {
-  document.getElementById('gk-main-img').src = src;
-  document.querySelectorAll('.gk-thumb-btn').forEach(b => b.classList.remove('active'));
-  el.classList.add('active');
-}
-function openZoom() {
-  document.getElementById('gk-zoom-img').src = document.getElementById('gk-main-img').src;
-  document.getElementById('gk-zoom').style.display = 'flex';
-}
+function setMainImg(el, src) { document.getElementById('gk-main-img').src = src; document.querySelectorAll('.gk-thumb-btn').forEach(b => b.classList.remove('active')); el.classList.add('active'); }
+function openZoom() { document.getElementById('gk-zoom-img').src = document.getElementById('gk-main-img').src; document.getElementById('gk-zoom').style.display = 'flex'; }
 </script>
 <footer class="site-footer"><div class="wrap footer-inner">
     <!-- НАЗВАНИЕ СТУДИИ / STUDIO NAME -->

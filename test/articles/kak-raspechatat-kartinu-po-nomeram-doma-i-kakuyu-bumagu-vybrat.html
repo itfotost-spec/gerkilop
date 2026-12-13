@@ -34,18 +34,50 @@ loadRrweb();
   <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABB0lEQVR42u3bWw6CUAyE4W7QpbhLt2RifMEFGFGB6dD2J+GV43xEPZc2Yud1u14W5x1ZlzuoDaZa8EMhqoffhdAl/CaEbuH/Quga/ieE7uFXEaaE/4gwGmBa+DcEAADIG/T5uK/eLQG+hXZhyAG2Bs+CkIU/KngGRFQJr0KISuEVCJEdPus5qQCKD5yFEGf/X1c/XwqQ8fWyAmT+WqvGkgBkT6wsAI6Zm2LMqPL2VeOWAzjFTLBLeAAAAMAP4F4lAgAAAN6JkHuXiKkwiyGWw2yIsCXGpijb4hyMcDTG4ejU4/HxBRKUyFAkRZkcAOMBqBYHgIYJWmZomqJtjsZJWmdpnh7YPv8CSnqLD2SXBXcAAAAASUVORK5CYII=">
 </head>
 
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-  .gk-art-wrap { max-width: 820px; margin: 120px auto 80px; padding: 0 20px; }
-  @media(max-width:768px) { .gk-art-wrap { margin-top: 96px; } }
-  .gk-art-meta { display: flex; gap: 12px; align-items: center; font-size: 13px; color: #626d64; margin-bottom: 12px; }
-  .gk-art-cat { background: #e8efe9; color: #2c4a3e; padding: 4px 12px; border-radius: 99px; font-weight: 600; }
-  .gk-art-wrap h1 { font-size: clamp(26px, 4vw, 38px); color: #23201E; line-height: 1.25; margin-bottom: 20px; }
-  .gk-art-cover { width: 100%; max-height: 440px; object-fit: cover; border-radius: 22px; margin-bottom: 28px; }
-  .gk-art-body { font-size: 17px; line-height: 1.75; color: #2b332d; }
-  .gk-art-body h2 { font-size: 23px; color: #2c4a3e; margin: 28px 0 12px; }
-  .gk-art-body p { margin-bottom: 16px; }
-  .gk-art-body ul { margin: 0 0 20px 22px; }
-  .gk-art-body li { margin-bottom: 8px; }
+  body { background: #FAF7F2; color: #2D2926; }
+  .gk-art-wrap { max-width: 740px; margin: 118px auto 64px; padding: 0 20px; }
+  @media(max-width:768px) { .gk-art-wrap { margin-top: 94px; } }
+  .gk-crumbs { font-size: 13px; color: #8A817A; margin-bottom: 14px; }
+  .gk-crumbs a { color: #8A817A; text-decoration: none; }
+  .gk-art-wrap h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(28px, 4.2vw, 42px); font-weight: 600; line-height: 1.2; color: #231F1D; margin: 0 0 22px; }
+  .gk-art-cover { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 20px; margin-bottom: 32px; box-shadow: 0 12px 30px rgba(45,41,38,0.08); }
+  .gk-art-body { font-size: 17px; line-height: 1.78; color: #36312D; }
+  .gk-art-body p { margin-bottom: 18px; }
+  .gk-dropcap::first-letter { font-family: 'Playfair Display', Georgia, serif; float: left; font-size: 3.6rem; line-height: 0.85; padding-right: 12px; padding-top: 4px; color: #C86D51; font-weight: 700; }
+  .gk-art-body h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 25px; font-weight: 600; color: #231F1D; margin: 34px 0 14px; }
+  .gk-art-body blockquote { border-left: 3px solid #C86D51; padding: 6px 0 6px 18px; margin: 26px 0; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 19px; color: #4A433D; }
+  .gk-art-body ul { margin: 0 0 22px 0; padding-left: 20px; }
+  .gk-art-body li { margin-bottom: 10px; }
+  .gk-art-body li::marker { color: #C86D51; }
+  /* Продажа в середине статьи */
+  .gk-inline-sale { background: #FFFFFF; border: 1px solid #EAE2D7; border-radius: 18px; padding: 18px; margin: 32px 0; display: flex; gap: 18px; align-items: center; box-shadow: 0 6px 20px rgba(0,0,0,0.03); }
+  .gk-inline-sale img { width: 96px; height: 116px; object-fit: cover; border-radius: 12px; flex-shrink: 0; }
+  .gk-inline-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: #C86D51; font-weight: 700; }
+  .gk-inline-sale-info h4 { font-family: 'Playfair Display', Georgia, serif; font-size: 19px; margin: 4px 0 6px; color: #231F1D; }
+  .gk-inline-sale-info p { font-size: 13px; color: #6E665F; margin: 0 0 12px; line-height: 1.45; }
+  .gk-terracotta-btn { display: inline-block; background: #C86D51; color: #FFFFFF !important; text-decoration: none; padding: 10px 22px; border-radius: 99px; font-size: 13px; font-weight: 600; border: none; cursor: pointer; transition: background 0.2s; }
+  .gk-terracotta-btn:hover { background: #B35B40; }
+  @media(max-width:540px) { .gk-inline-sale { flex-direction: column; align-items: flex-start; } .gk-inline-sale img { width: 100%; height: 180px; } }
+  /* Лид-форма внутри статьи */
+  .gk-inline-lead { background: #FFFFFF; border: 1px solid #EAE2D7; border-radius: 18px; padding: 24px; margin: 32px 0 10px; }
+  .gk-inline-lead h4 { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; margin: 0 0 8px; color: #231F1D; }
+  .gk-inline-lead p { font-size: 14px; color: #6E665F; margin: 0 0 16px; }
+  .gk-lead-form { display: flex; flex-direction: column; gap: 10px; }
+  .gk-lead-form input { padding: 12px 16px; border-radius: 12px; border: 1px solid #DCD3C6; font-size: 14px; background: #FAF7F2; }
+  .gk-lead-form button { width: 100%; padding: 13px; font-size: 14px; }
+  /* Блок Читайте также */
+  .gk-also-band { background: #F2ECE3; padding: 52px 20px 68px; border-top: 1px solid #E5DDD0; }
+  .gk-also-inner { max-width: 740px; margin: 0 auto; }
+  .gk-also-inner h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; margin: 0 0 22px; color: #231F1D; }
+  .gk-also-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
+  .gk-also-card { background: #FFFFFF; border-radius: 16px; overflow: hidden; text-decoration: none; color: inherit; border: 1px solid #E8E0D4; display: flex; flex-direction: column; }
+  .gk-also-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+  .gk-also-body { padding: 16px; }
+  .gk-also-body span { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: #C86D51; font-weight: 700; }
+  .gk-also-body h5 { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; margin: 6px 0 8px; color: #231F1D; }
+  .gk-also-body p { font-size: 13px; color: #6E665F; margin: 0; line-height: 1.45; }
 </style>
 <body id="top">
   <a href="#main" class="skip">К содержанию</a>
@@ -68,13 +100,55 @@ loadRrweb();
     </div>
   </header>
 <article class="gk-art-wrap">
-  <p style="margin-bottom:18px;"><a href="../articles.html" style="color:#626d64;text-decoration:none;">← Все статьи блога</a></p>
-  <div class="gk-art-meta"><span class="gk-art-cat">Советы новичкам</span><span>Время чтения: 4 мин</span></div>
+  <div class="gk-crumbs"><a href="../index.html">Главная</a> / <a href="../articles.html">Советы новичкам</a></div>
   <h1>Как распечатать картину по номерам дома и какую бумагу выбрать</h1>
   <img src="../assets/images/paint.webp" alt="Как распечатать картину по номерам дома и какую бумагу выбрать" class="gk-art-cover">
-  <div class="gk-art-body"><p>Покупать картины по номерам в PDF удобно: не нужно ждать доставку, а один и тот же сюжет можно распечатать хоть для всей семьи или перерисовать заново, если захотелось поэкспериментировать с цветами. Но чтобы процесс приносил удовольствие, важно правильно подобрать бумагу под ваши материалы и выставить настройки принтера.## Какую бумагу выбрать под разные материалыОбычная офисная бумага весит 80 г/м² — она тонкая и рассчитана на документы. Если взять на нее влажную кисть, лист сразу пойдет волнами, а фломастеры пропечатаются насквозь. Ориентируйтесь на то, чем планируете раскрашивать:- Цветные карандаши и гелевые ручки: подойдет стандартная офисная бумага 80–100 г/м². Грифель хорошо ложится на гладкую поверхность и не рвет ее.- Фломастеры, линеры и спиртовые маркеры: берите бумагу для черчения или плотную офисную от 120 до 160 г/м². Она не даст чернилам растечься за контур и не испачкает стол.- Акрил, гуашь и акварель: нужна бумага для рисования или акварели плотностью 180–200 г/м². Большинство домашних струйных и лазерных принтеров спокойно протягивают листы до 200 г/м² через верхний или прямой лоток подачи.## Настройки печати, чтобы цифры оставались четкимиПеред запуском основного листа распечатайте одну пробную страницу. В окне печати выберите масштаб «Реальный размер» (100%), чтобы принтер не обрезал поля по краям схемы. Если ваш принтер поддерживает режим «Высокое качество» или «Черновик», для контуров достаточно стандартного режима, а вот лист с таблицей оттенков лучше напечатать в хорошем качестве — так проще сверять мелкие номера.## Как печатать формат А3 на обычном принтере А4Во всех наших наборах уже есть готовые версии под оба формата. Если дома стоит принтер А4, но хочется большую картину на стену, откройте PDF-файл в бесплатной программе Adobe Acrobat Reader, нажмите «Печать» и выберите режим «Постер» (Poster). Программа сама разобьет схему на два или четыре листа А4 с небольшим нахлестом — останется только подрезать белые поля и аккуратно склеить листы малярным скотчем с обратной стороны.</p></div>
-  <section style="margin-top:48px;padding-top:32px;border-top:1px solid rgba(0,0,0,0.1);"><h3 style="font-size:22px;color:#2c4a3e;margin-bottom:18px;">Подходящие наборы для раскрашивания</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;"><div style="background:#fff;border-radius:16px;overflow:hidden;border:1px solid rgba(0,0,0,0.08);display:flex;flex-direction:column;"><img src="../assets/images/order.webp" alt="Рыжий кот на подоконнике" style="width:100%;aspect-ratio:4/5;object-fit:cover;"><div style="padding:14px;display:flex;flex-direction:column;flex:1;"><strong style="font-size:16px;margin-bottom:6px;">Рыжий кот на подоконнике</strong><span style="font-size:13px;color:#626d64;margin-bottom:12px;flex:1;">Домашний уют, чашка горячего чая и дремлющий пушистый кот.</span><div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:#2c4a3e;">190 ₽</strong><a href="../products/ryzhiy-kot-na-podokonnike.html" style="background:#2c4a3e;color:#fff;text-decoration:none;padding:7px 14px;border-radius:50px;font-size:12px;font-weight:600;">Смотреть набор</a></div></div></div></div></section>
+  <div class="gk-art-body"><p class="gk-dropcap">Покупать картины по номерам в PDF удобно: не нужно ждать доставку, а один и тот же сюжет можно распечатать хоть для всей семьи или перерисовать заново, если захотелось поэкспериментировать с цветами. Но чтобы процесс приносил удовольствие, важно правильно подобрать бумагу под ваши материалы и выставить настройки принтера.## Какую бумагу выбрать под разные материалыОбычная офисная бумага весит 80 г/м² — она тонкая и рассчитана на документы. Если взять на нее влажную кисть, лист сразу пойдет волнами, а фломастеры пропечатаются насквозь. Ориентируйтесь на то, чем планируете раскрашивать:- Цветные карандаши и гелевые ручки: подойдет стандартная офисная бумага 80–100 г/м². Грифель хорошо ложится на гладкую поверхность и не рвет ее.- Фломастеры, линеры и спиртовые маркеры: берите бумагу для черчения или плотную офисную от 120 до 160 г/м². Она не даст чернилам растечься за контур и не испачкает стол.- Акрил, гуашь и акварель: нужна бумага для рисования или акварели плотностью 180–200 г/м². Большинство домашних струйных и лазерных принтеров спокойно протягивают листы до 200 г/м² через верхний или прямой лоток подачи.## Настройки печати, чтобы цифры оставались четкимиПеред запуском основного листа распечатайте одну пробную страницу. В окне печати выберите масштаб «Реальный размер» (100%), чтобы принтер не обрезал поля по краям схемы. Если ваш принтер поддерживает режим «Высокое качество» или «Черновик», для контуров достаточно стандартного режима, а вот лист с таблицей оттенков лучше напечатать в хорошем качестве — так проще сверять мелкие номера.## Как печатать формат А3 на обычном принтере А4Во всех наших наборах уже есть готовые версии под оба формата. Если дома стоит принтер А4, но хочется большую картину на стену, откройте PDF-файл в бесплатной программе Adobe Acrobat Reader, нажмите «Печать» и выберите режим «Постер» (Poster). Программа сама разобьет схему на два или четыре листа А4 с небольшим нахлестом — останется только подрезать белые поля и аккуратно склеить листы малярным скотчем с обратной стороны.</p>
+
+    <div class="gk-inline-sale">
+      <img src="../assets/images/order.webp" alt="Рыжий кот на подоконнике">
+      <div class="gk-inline-sale-info">
+        <span class="gk-inline-label">Набор из этой статьи • Легко • 15 цветов</span>
+        <h4>Рыжий кот на подоконнике</h4>
+        <p>Домашний уют, чашка горячего чая и дремлющий пушистый кот.</p>
+        <div class="gk-inline-actions">
+          <a href="../products/ryzhiy-kot-na-podokonnike.html" class="gk-terracotta-btn">Купить набор за 190 ₽</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="gk-inline-lead">
+      <h4>Получите 3 бесплатные страницы из этого набора на почту</h4>
+      <p>Отправим пробные контуры формата А4 — распечатайте и попробуйте в удобном темпе.</p>
+      <form action="../bonus.html" method="get" class="gk-lead-form">
+        <input type="email" name="email" placeholder="Введите ваш email" required>
+        <button type="submit" class="gk-terracotta-btn">Отправить бесплатные страницы</button>
+      </form>
+    </div></div>
 </article>
+
+        <section class="gk-also-band">
+          <div class="gk-also-inner">
+            <h3>Читайте также</h3>
+            <div class="gk-also-grid">
+            <a href="chem-zanyat-rebenka-doma-bez-gadzhetov-5-spokoynyh-idey-dlya-vechera.html" class="gk-also-card">
+              <img src="../assets/images/kosmos-1.jpg" alt="Чем занять ребенка дома без гаджетов: 5 спокойных идей для вечера">
+              <div class="gk-also-body">
+                <span>Развитие детей</span>
+                <h5>Чем занять ребенка дома без гаджетов: 5 спокойных идей для вечера</h5>
+                <p>Простые творческие занятия для детей 5–10 лет, которые помогают переключиться после садика или школы, тренируют усидчивость и не требуют долгой подготовки.</p>
+              </div>
+            </a>
+            <a href="art-terapiya-posle-raboty-kak-raskrashivanie-po-nomeram-snimaet-stress-za-20-minut.html" class="gk-also-card">
+              <img src="../assets/images/streets.webp" alt="Арт-терапия после работы: как раскрашивание по номерам снимает стресс за 20 минут">
+              <div class="gk-also-body">
+                <span>Антистресс и уют</span>
+                <h5>Арт-терапия после работы: как раскрашивание по номерам снимает стресс за 20 минут</h5>
+                <p>Почему монотонное заполнение контуров работает лучше бесконечной ленты новостей и как организовать себе уютный вечерний ритуал отдыха.</p>
+              </div>
+            </a></div>
+          </div>
+        </section>
 <footer class="site-footer"><div class="wrap footer-inner">
     <!-- НАЗВАНИЕ СТУДИИ / STUDIO NAME -->
     <a href=".././index.html" class="brand"><img src=".././assets/brand.svg" width="44" height="44" alt=""><span>АртСтудия <b>Gerkilop</b></span></a>
