@@ -40,7 +40,7 @@ loadRrweb();
       <!-- НАЗВАНИЕ СТУДИИ: замените здесь и в подвале всех страниц / STUDIO NAME: edit in each header and footer -->
       <a href="./index.html" class="brand"><img src="./assets/brand.svg" width="44" height="44" alt=""><span>АртСтудия <b>Gerkilop</b></span></a>
       <nav class="top-nav" id="navigation" aria-label="Основное меню">
-        <a href="#catalog">Каталог</a>
+        <a href="catalog.html">Каталог</a>
         <a href="./articles.html">Статьи</a>
         <a href="./bonus.html">Бесплатно</a>
         <a href="#how">Как скачать</a>
@@ -57,25 +57,23 @@ loadRrweb();
  <div style="text-align: center; max-width: 680px; margin: 0 auto 36px;">
  <p style="font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.7; margin-bottom:
 8px;">Коллекция для печати на А4 и А3</p>
- <h1 id="catalog-heading" style="font-size: clamp(28px, 4vw, 42px); margin: 0 0 12px;">Все картины по
-номерам и PDF-наборы</h1>
- <p style="opacity: 0.8; line-height: 1.5;">Выберите сюжет по настроению, цветовой гамме или в подарок.
-Мгновенная доставка PDF на email после оплаты.</p>
+ <h1 id="catalog-heading" style="font-size: clamp(28px, 4vw, 42px); margin: 0 0 12px;">Все картины по номерам и PDFнаборы</h1>
+ <p style="opacity: 0.8; line-height: 1.5;">Выберите сюжет по настроению, цветовой гамме или в подарок. Мгновенная
+доставка PDF на email после оплаты.</p>
  </div>
- <div class="gk-filters" style="background: rgba(255,255,255,0.85); border: 1px solid rgba(0,0,0,0.08);
-border-radius: 20px; padding: 20px; margin-bottom: 24px; display: flex; flex-direction: column; gap: 14px;">
+ <div class="gk-filters" style="background: rgba(255,255,255,0.85); border: 1px solid rgba(0,0,0,0.08); border-radius:
+20px; padding: 20px; margin-bottom: 24px; display: flex; flex-direction: column; gap: 14px;">
  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
  <strong style="font-size: 13px; min-width: 85px;">Подборка:</strong>
- <button class="gk-pill active" data-group="audience" data-val="all" data-title="Все картины по номерам
-и PDF-наборы">Все сюжеты</button>
+ <button class="gk-pill active" data-group="audience" data-val="all" data-title="Все картины по номерам и PDFнаборы">Все сюжеты</button>
  <button class="gk-pill" data-group="audience" data-val="antistress" data-title="Картины по номерам
 Антистресс">Антистресс и уют</button>
- <button class="gk-pill" data-group="audience" data-val="girls" data-title="Картины по номерам для
-девочек">Для девочек</button>
- <button class="gk-pill" data-group="audience" data-val="boys" data-title="Картины по номерам для
-мальчиков">Для мальчиков</button>
- <button class="gk-pill" data-group="audience" data-val="interior" data-title="Интерьерные картины по
-номерам">В интерьер</button>
+ <button class="gk-pill" data-group="audience" data-val="girls" data-title="Картины по номерам для девочек">Для
+девочек</button>
+ <button class="gk-pill" data-group="audience" data-val="boys" data-title="Картины по номерам для мальчиков">Для
+мальчиков</button>
+ <button class="gk-pill" data-group="audience" data-val="interior" data-title="Интерьерные картины по номерам">В
+интерьер</button>
  </div>
  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
  <strong style="font-size: 13px; min-width: 85px;">Сюжет:</strong>
@@ -95,104 +93,99 @@ border-radius: 20px; padding: 20px; margin-bottom: 24px; display: flex; flex-dir
  <button class="gk-pill" data-group="color" data-val="bright">● Яркие акценты</button>
  </div>
  </div>
- <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; fontsize: 14px;">
+ <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size:
+14px;">
  <span>Найдено наборов: <strong id="gk-count">10</strong></span>
  <button id="gk-reset" style="display:none; background:none; border:none; text-decoration:underline;
 cursor:pointer;">Сбросить фильтры</button>
  </div>
- <div class="gk-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-gap: 24px;">
+ <div class="gk-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px;">
  <article class="gk-item" data-audience="antistress interior" data-topic="city" data-color="warm">
- <div class="gk-thumb"><span class="gk-tag">Хит • 24 цвета</span><img src="assets/images/streets.webp"
-alt="Уютные улочки"></div>
- <div class="gk-info"><small>Города • Теплая гамма</small><h3>Уютные улочки</h3><p>30 страниц • PDF А4/
-А3</p><div class="gk-foot"><strong>390 ₽</strong><a href="index.html#catalog" class="gk-buy">Купить PDF</a></
-div></div>
+ <div class="gk-thumb"><span class="gk-tag">Хит • 24 цвета</span><img src="assets/images/streets.webp" alt="Уютные
+улочки"></div>
+ <div class="gk-info"><small>Города • Теплая гамма</small><h3>Уютные улочки</h3><p>30 страниц • PDF А4/А3</p><div
+class="gk-foot"><strong>390 ₽</strong><a href="index.html#catalog" class="gk-buy">Купить PDF</a></div></div>
  </article>
  <article class="gk-item" data-audience="antistress interior boys" data-topic="nature" data-color="cool">
- <div class="gk-thumb"><span class="gk-tag">20 цветов</span><img src="assets/images/cafe.webp" alt="Маяк
-на скале"></div>
- <div class="gk-info"><small>Море • Холодная гамма</small><h3>Маяк на скале</h3><p>20 цветов • PDF А4/
-А3</p><div class="gk-foot"><strong>290 ₽</strong><a href="index.html#catalog" class="gk-buy">Купить PDF</a></
-div></div>
+ <div class="gk-thumb"><span class="gk-tag">20 цветов</span><img src="assets/images/cafe.webp" alt="Маяк на
+скале"></div>
+ <div class="gk-info"><small>Море • Холодная гамма</small><h3>Маяк на скале</h3><p>20 цветов • PDF А4/А3</p><div
+class="gk-foot"><strong>290 ₽</strong><a href="index.html#catalog" class="gk-buy">Купить PDF</a></div></div>
  </article>
- <article class="gk-item" data-audience="antistress girls interior" data-topic="flowers" datacolor="pastel">
- <div class="gk-thumb"><span class="gk-tag">18 цветов</span><img src="assets/images/paint.webp"
-alt="Нежный букет цветов"></div>
- <div class="gk-info"><small>Цветы • Пастель</small><h3>Нежный букет цветов</h3><p>18 цветов • PDF А4/
-А3</p><div class="gk-foot"><strong>290 ₽</strong><a href="index.html#catalog" class="gk-buy">Купить PDF</a></
-div></div>
+ <article class="gk-item" data-audience="antistress girls interior" data-topic="flowers" data-color="pastel">
+ <div class="gk-thumb"><span class="gk-tag">18 цветов</span><img src="assets/images/paint.webp" alt="Нежный букет
+цветов"></div>
+ <div class="gk-info"><small>Цветы • Пастель</small><h3>Нежный букет цветов</h3><p>18 цветов • PDF А4/А3</p><div 
+class="gk-foot"><strong>290 ₽</strong><a href="index.html#catalog" class="gk-buy">Купить PDF</a></div></div>
  </article>
  <article class="gk-item" data-audience="antistress interior" data-topic="nature" data-color="warm">
  <div class="gk-thumb"><span class="gk-tag">26 цветов</span><img src="assets/images/home-small.webp"
 alt="Тосканский закат"></div>
- <div class="gk-info"><small>Пейзажи • Теплая гамма</small><h3>Тосканский закат</h3><p>26 цветов • PDF
-А4/А3</p><div class="gk-foot"><strong>290 ₽</strong><a href="index.html#catalog" class="gk-buy">Купить PDF</
-a></div></div>
+ <div class="gk-info"><small>Пейзажи • Теплая гамма</small><h3>Тосканский закат</h3><p>26 цветов • PDF А4/А3</
+p><div class="gk-foot"><strong>290 ₽</strong><a href="index.html#catalog" class="gk-buy">Купить PDF</a></div></div>
  </article>
  <article class="gk-item" data-audience="antistress girls" data-topic="animals" data-color="warm">
- <div class="gk-thumb"><span class="gk-tag">Легко • 15 цветов</span><img src="assets/images/order.webp"
-alt="Рыжий кот на окне"></div>
- <div class="gk-info"><small>Животные • Теплая гамма</small><h3>Рыжий кот на подоконнике</h3><p>15
-цветов • PDF А4/А3</p><div class="gk-foot"><strong>250 ₽</strong><a href="index.html#catalog" class="gkbuy">Купить PDF</a></div></div>
+ <div class="gk-thumb"><span class="gk-tag">Легко • 15 цветов</span><img src="assets/images/order.webp" alt="Рыжий
+кот на окне"></div>
+ <div class="gk-info"><small>Животные • Теплая гамма</small><h3>Рыжий кот на подоконнике</h3><p>15 цветов • PDF
+А4/А3</p><div class="gk-foot"><strong>250 ₽</strong><a href="index.html#catalog" class="gk-buy">Купить PDF</a></div></
+div>
  </article>
  <article class="gk-item" data-audience="girls interior" data-topic="flowers" data-color="pastel">
  <div class="gk-thumb"><span class="gk-tag">22 цвета</span><img src="assets/images/botany-small.webp"
 alt="Лавандовое поле"></div>
- <div class="gk-info"><small>Пейзажи • Пастель</small><h3>Лавандовое поле Прованса</h3><p>22 цвета • PDF
-А4/А3</p><div class="gk-foot"><strong>290 ₽</strong><a href="index.html#catalog" class="gk-buy">Купить PDF</
-a></div></div>
+ <div class="gk-info"><small>Пейзажи • Пастель</small><h3>Лавандовое поле Прованса</h3><p>22 цвета • PDF А4/А3</
+p><div class="gk-foot"><strong>290 ₽</strong><a href="index.html#catalog" class="gk-buy">Купить PDF</a></div></div>
  </article>
  <article class="gk-item" data-audience="boys" data-topic="kids" data-color="bright">
- <div class="gk-thumb"><span class="gk-tag">Для детей • 12 цветов</span><img src="assets/images/
-planning-small.webp" alt="Космос для мальчиков"></div>
- <div class="gk-info"><small>Космос • Яркие цвета</small><h3>Путешествие к звездам</h3><p>Крупные
-контуры • PDF А4</p><div class="gk-foot"><strong>250 ₽</strong><a href="index.html#catalog" class="gkbuy">Купить PDF</a></div></div>
+ <div class="gk-thumb"><span class="gk-tag">Для детей • 12 цветов</span><img src="assets/images/planningsmall.webp" alt="Космос для мальчиков"></div>
+ <div class="gk-info"><small>Космос • Яркие цвета</small><h3>Путешествие к звездам</h3><p>Крупные контуры • PDF
+А4</p><div class="gk-foot"><strong>250 ₽</strong><a href="index.html#catalog" class="gk-buy">Купить PDF</a></div></div>
  </article>
  <article class="gk-item" data-audience="girls" data-topic="kids" data-color="pastel">
- <div class="gk-thumb"><span class="gk-tag">Для детей • 14 цветов</span><img src="assets/images/
-paint.webp" alt="Единорог для девочек"></div>
- <div class="gk-info"><small>Сказка • Пастель</small><h3>Волшебный единорог</h3><p>Крупные контуры • PDF
-А4</p><div class="gk-foot"><strong>250 ₽</strong><a href="index.html#catalog" class="gk-buy">Купить PDF</a></
-div></div>
+ <div class="gk-thumb"><span class="gk-tag">Для детей • 14 цветов</span><img src="assets/images/paint.webp"
+alt="Единорог для девочек"></div>
+ <div class="gk-info"><small>Сказка • Пастель</small><h3>Волшебный единорог</h3><p>Крупные контуры • PDF А4</
+p><div class="gk-foot"><strong>250 ₽</strong><a href="index.html#catalog" class="gk-buy">Купить PDF</a></div></div>
  </article>
  <article class="gk-item" data-audience="boys" data-topic="kids" data-color="bright">
- <div class="gk-thumb"><span class="gk-tag">Для детей • 14 цветов</span><img src="assets/images/homesmall.webp" alt="Динозавры для мальчиков"></div>
- <div class="gk-info"><small>Динозавры • Яркие цвета</small><h3>Затерянный мир динозавров</h3><p>Крупные
-контуры • PDF А4</p><div class="gk-foot"><strong>250 ₽</strong><a href="index.html#catalog" class="gkbuy">Купить PDF</a></div></div>
+ <div class="gk-thumb"><span class="gk-tag">Для детей • 14 цветов</span><img src="assets/images/home-small.webp"
+alt="Динозавры для мальчиков"></div>
+ <div class="gk-info"><small>Динозавры • Яркие цвета</small><h3>Затерянный мир динозавров</h3><p>Крупные контуры •
+PDF А4</p><div class="gk-foot"><strong>250 ₽</strong><a href="index.html#catalog" class="gk-buy">Купить PDF</a></div></
+div>
  </article>
  <article class="gk-item" data-audience="antistress interior" data-topic="city" data-color="cool">
- <div class="gk-thumb"><span class="gk-tag">25 цветов</span><img src="assets/images/week.webp" alt="Огни
-ночного Парижа"></div>
- <div class="gk-info"><small>Города • Холодная гамма</small><h3>Огни ночного Парижа</h3><p>25 цветов •
-PDF А4/А3</p><div class="gk-foot"><strong>290 ₽</strong><a href="index.html#catalog" class="gk-buy">Купить
-PDF</a></div></div>
+ <div class="gk-thumb"><span class="gk-tag">25 цветов</span><img src="assets/images/week.webp" alt="Огни ночного
+Парижа"></div>
+ <div class="gk-info"><small>Города • Холодная гамма</small><h3>Огни ночного Парижа</h3><p>25 цветов • PDF А4/А3</
+p><div class="gk-foot"><strong>290 ₽</strong><a href="index.html#catalog" class="gk-buy">Купить PDF</a></div></div>
  </article>
  </div>
  <div id="gk-empty" style="display:none; text-align:center; padding:40px; border-radius:20px;
 background:rgba(255,255,255,0.8); margin-top:20px;">
- <p style="margin-bottom:14px;">По такому сочетанию фильтров пока нет готовых наборов — мы добавляем новые
-каждую неделю!</p>
- <button class="gk-buy" onclick="document.getElementById('gk-reset').click()">Показать все картины</
-button>
+ <p style="margin-bottom:14px;">По такому сочетанию фильтров пока нет готовых наборов — мы добавляем новые каждую
+неделю!</p>
+ <button class="gk-buy" onclick="document.getElementById('gk-reset').click()">Показать все картины</button>
  </div>
  <style>
- .gk-pill { border: 1px solid rgba(0,0,0,0.12); background: #fff; padding: 7px 14px; border-radius: 99px;
-font-size: 13px; cursor: pointer; transition: 0.2s; }
+ .gk-pill { border: 1px solid rgba(0,0,0,0.12); background: #fff; padding: 7px 14px; border-radius: 99px; font-size:
+13px; cursor: pointer; transition: 0.2s; }
  .gk-pill.active { background: #2c2623; color: #fff; border-color: #2c2623; }
- .gk-item { background: #fff; border-radius: 18px; overflow: hidden; border: 1px solid rgba(0,0,0,0.06);
-display: flex; flex-direction: column; transition: transform 0.2s; }
+ .gk-item { background: #fff; border-radius: 18px; overflow: hidden; border: 1px solid rgba(0,0,0,0.06); display:
+flex; flex-direction: column; transition: transform 0.2s; }
  .gk-item:hover { transform: translateY(-4px); }
  .gk-thumb { position: relative; aspect-ratio: 4/5; background: #f3eee8; }
  .gk-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
- .gk-tag { position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,0.92); padding: 4px
-10px; border-radius: 99px; font-size: 11px; font-weight: 600; }
+ .gk-tag { position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,0.92); padding: 4px 10px; borderradius: 99px; font-size: 11px; font-weight: 600; }
  .gk-info { padding: 18px; display: flex; flex-direction: column; flex-grow: 1; }
  .gk-info small { opacity: 0.65; font-size: 12px; margin-bottom: 4px; }
  .gk-info h3 { margin: 0 0 6px; font-size: 18px; }
  .gk-info p { margin: 0 0 14px; font-size: 13px; opacity: 0.75; flex-grow: 1; }
- .gk-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; bordertop: 1px solid rgba(0,0,0,0.06); }
- .gk-buy { background: #2c2623; color: #fff !important; text-decoration: none; padding: 8px 16px; borderradius: 10px; font-size: 13px; border: none; cursor: pointer; }
+ .gk-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px
+solid rgba(0,0,0,0.06); }
+ .gk-buy { background: #2c2623; color: #fff !important; text-decoration: none; padding: 8px 16px; border-radius:
+10px; font-size: 13px; border: none; cursor: pointer; }
  </style>
  <script>
  const st = { audience: 'all', topic: 'all', color: 'all' };
@@ -213,7 +206,8 @@ display: flex; flex-direction: column; transition: transform 0.2s; }
  });
  countEl.textContent = vis;
  emptyEl.style.display = vis === 0 ? 'block' : 'none';
- resetBtn.style.display = (st.audience !== 'all' || st.topic !== 'all' || st.color !== 'all') ? 'inlineblock' : 'none';
+ resetBtn.style.display = (st.audience !== 'all' || st.topic !== 'all' || st.color !== 'all') ? 'inline-block' :
+'none';
  }
  pills.forEach(b => b.addEventListener('click', () => {
  const g = b.dataset.group;
