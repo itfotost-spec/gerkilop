@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Холст еще не раскрашен | АртСтудия Gerkilop</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #FAF8F5; color: #2C2623; font-family: 'Inter', sans-serif; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; }
+    .card { max-width: 560px; background: #FFFFFF; border: 1px solid #EAE3D9; border-radius: 24px; padding: 44px 32px; box-shadow: 0 12px 36px rgba(44,38,35,0.06); }
+    .badge { display: inline-block; background: #F4EFE8; color: #8C7A6B; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 6px 14px; border-radius: 99px; margin-bottom: 18px; }
+    h1 { font-family: 'Playfair Display', serif; font-size: clamp(26px, 5vw, 34px); color: #23201E; margin-bottom: 12px; line-height: 1.2; }
+    p { font-size: 15px; color: #66605B; line-height: 1.55; margin-bottom: 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .btn-primary { background: #2C2623; color: #FFFFFF; text-decoration: none; padding: 13px 22px; border-radius: 12px; font-size: 14px; font-weight: 500; transition: 0.2s; }
+    .btn-primary:hover { background: #4A403B; }
+    .btn-secondary { background: #FAF8F5; color: #2C2623; border: 1px solid #DFD7CD; text-decoration: none; padding: 13px 22px; border-radius: 12px; font-size: 14px; font-weight: 500; transition: 0.2s; }
+    .btn-secondary:hover { border-color: #2C2623; }
+    .sketch { margin: 0 auto 20px; width: 72px; height: 72px; border-radius: 50%; background: #FAF8F5; border: 1.5px dashed #C7B9A8; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 22px; color: #8C7A6B; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="sketch">404</div>
+    <span class="badge">АртСтудия Gerkilop</span>
+    <h1>Ой, этот холст еще не раскрашен</h1>
+    <p>Страница переехала или пока существует только в эскизах. Загляните в наш каталог наборов или скачайте бесплатный пробный лист для печати на А4.</p>
+    <div class="actions">
+      <a href="/test/bonus.html" class="btn-primary">Скачать бесплатный пробный лист</a>
+      <a href="/test/catalog.html" class="btn-secondary">Перейти в каталог наборов</a>
+    </div>
+  </div>
+</body>
+</html>
