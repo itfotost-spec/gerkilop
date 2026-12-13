@@ -1,117 +1,123 @@
 {
-  "botany-small.webp": {
+  "img:botany-small.webp": {
     "orig_size": 54334,
     "final_size": 52164,
     "saved_kb": 2.1
   },
-  "botany.webp": {
+  "img:botany.webp": {
     "orig_size": 164578,
     "final_size": 150626,
     "saved_kb": 13.6
   },
-  "cafe-small.webp": {
+  "img:cafe-small.webp": {
     "orig_size": 150514,
     "final_size": 129906,
     "saved_kb": 20.1
   },
-  "cafe.webp": {
+  "img:cafe.webp": {
     "orig_size": 504734,
     "final_size": 296288,
     "saved_kb": 203.6
   },
-  "frames-small.webp": {
+  "img:frames-small.webp": {
     "orig_size": 23556,
     "final_size": 22066,
     "saved_kb": 1.5
   },
-  "frames.webp": {
+  "img:frames.webp": {
     "orig_size": 60368,
     "final_size": 52582,
     "saved_kb": 7.6
   },
-  "home-small.webp": {
+  "img:home-small.webp": {
     "orig_size": 33564,
     "final_size": 32052,
     "saved_kb": 1.5
   },
-  "home.webp": {
+  "img:home.webp": {
     "orig_size": 91566,
     "final_size": 81820,
     "saved_kb": 9.5
   },
-  "journal-small.webp": {
+  "img:journal-small.webp": {
     "orig_size": 40858,
     "final_size": 39386,
     "saved_kb": 1.4
   },
-  "journal.webp": {
+  "img:journal.webp": {
     "orig_size": 110538,
     "final_size": 101998,
     "saved_kb": 8.3
   },
-  "order.webp": {
+  "img:order.webp": {
     "orig_size": 139390,
     "final_size": 122176,
     "saved_kb": 16.8
   },
-  "paint.webp": {
+  "img:paint.webp": {
     "orig_size": 117282,
     "final_size": 99816,
     "saved_kb": 17.1
   },
-  "painting-small.webp": {
+  "img:painting-small.webp": {
     "orig_size": 47654,
     "final_size": 45668,
     "saved_kb": 1.9
   },
-  "painting.webp": {
+  "img:painting.webp": {
     "orig_size": 110524,
     "final_size": 101666,
     "saved_kb": 8.7
   },
-  "planning-small.webp": {
+  "img:planning-small.webp": {
     "orig_size": 28326,
     "final_size": 26386,
     "saved_kb": 1.9
   },
-  "planning.webp": {
+  "img:planning.webp": {
     "orig_size": 86236,
     "final_size": 78778,
     "saved_kb": 7.3
   },
-  "streets.webp": {
+  "img:streets.webp": {
     "orig_size": 222826,
     "final_size": 199432,
     "saved_kb": 22.8
   },
-  "week.webp": {
+  "img:week.webp": {
     "orig_size": 139018,
     "final_size": 124068,
     "saved_kb": 14.6
   },
-  "kosmos-raw.jpg": {
+  "img:kosmos-raw.jpg": {
     "orig_size": 593436,
     "final_size": 227274,
     "saved_kb": 357.6
   },
-  "kosmos-1.jpg": {
-    "orig_size": 297236,
-    "final_size": 275702,
-    "saved_kb": 21.0
+  "img:kosmos-1.jpg": {
+    "orig_size": 266850,
+    "final_size": 258167,
+    "saved_kb": 8.5
   },
-  "kosmos-2.jpg": {
-    "orig_size": 337352,
-    "final_size": 303487,
-    "saved_kb": 33.1
+  "img:kosmos-2.jpg": {
+    "orig_size": 144197,
+    "final_size": 134838,
+    "saved_kb": 9.1
   },
-  "kosmos-3.jpg": {
-    "orig_size": 60921,
-    "final_size": 55528,
-    "saved_kb": 5.3
+  "img:kosmos-3.jpg": {
+    "orig_size": 79815,
+    "final_size": 77716,
+    "saved_kb": 2.0
   },
-  "kosmos-4.jpg": {
-    "orig_size": 124097,
-    "final_size": 112549,
-    "saved_kb": 11.3
+  "img:kosmos-4.jpg": {
+    "orig_size": 104633,
+    "final_size": 101432,
+    "saved_kb": 3.1
+  },
+  "pdf:pdfs/kosmos.pdf": {
+    "orig_size": 1687672,
+    "final_size": 855329,
+    "saved_kb": 812.8,
+    "v": 2
   }
 }

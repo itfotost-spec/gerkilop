@@ -269,5 +269,30 @@ window.GERKILOP_PRODUCTS = [
       }
     ],
     "buy_url": "bonus.html"
+  },
+  {
+    "slug": "tochno-proverit",
+    "title": "ТОЧНО ПРОВЕРИТЬ",
+    "price": 2000,
+    "badge": "90 свечей",
+    "audience": [
+      "interior"
+    ],
+    "topic": "city",
+    "color": "pastel, warm, bright, cool",
+    "tags_text": "Города • PDF",
+    "difficulty": "Высокая, Легкая, Средняя",
+    "pages": "20 страниц • PDF А4/А3",
+    "short_desc": "ПРОШЛИ ВРЕМЕНА",
+    "full_desc": "ДА ДА И ЭТО БЫЛО",
+    "img": "assets/images/kosmos-1.jpg",
+    "fallback": "https://placehold.co/600x750/f3ebe1/5c4d3c?text=Gerkilop",
+    "gallery": [
+      {
+        "img": "assets/images/kosmos-1.jpg",
+        "label": "Готовый результат"
+      }
+    ],
+    "buy_url": "https://gerkilop.ru/test/products/puteshestvie-k-zvezdam.html"
   }
 ];
