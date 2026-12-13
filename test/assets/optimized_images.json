@@ -93,5 +93,25 @@
     "orig_size": 593436,
     "final_size": 227274,
     "saved_kb": 357.6
+  },
+  "kosmos-1.jpg": {
+    "orig_size": 297236,
+    "final_size": 275702,
+    "saved_kb": 21.0
+  },
+  "kosmos-2.jpg": {
+    "orig_size": 337352,
+    "final_size": 303487,
+    "saved_kb": 33.1
+  },
+  "kosmos-3.jpg": {
+    "orig_size": 60921,
+    "final_size": 55528,
+    "saved_kb": 5.3
+  },
+  "kosmos-4.jpg": {
+    "orig_size": 124097,
+    "final_size": 112549,
+    "saved_kb": 11.3
   }
 }

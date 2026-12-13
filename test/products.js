@@ -172,12 +172,24 @@ window.GERKILOP_PRODUCTS = [
     "pages": "12 страниц • PDF А4",
     "short_desc": "Ракета, планеты и далекие галактики с крупными удобными контурами.",
     "full_desc": "Специальная серия для детей: крупные цифры, широкие контуры и 12 базовых цветов.",
-    "img": "https://placehold.co/600x750/e1eaf7/2d4363?text=Космос",
+    "img": "assets/images/kosmos-1.jpg",
     "fallback": "https://placehold.co/600x750/f3ebe1/5c4d3c?text=Gerkilop",
     "gallery": [
       {
-        "img": "https://placehold.co/600x750/e1eaf7/2d4363?text=Космос",
+        "img": "assets/images/kosmos-1.jpg",
         "label": "Готовый результат"
+      },
+      {
+        "img": "assets/images/kosmos-2.jpg",
+        "label": "Лист 1: Контур с номерами"
+      },
+      {
+        "img": "assets/images/kosmos-3.jpg",
+        "label": "Лист 2: Палитра оттенков"
+      },
+      {
+        "img": "assets/images/kosmos-4.jpg",
+        "label": "В рамке в интерьере"
       }
     ],
     "buy_url": "bonus.html"
