@@ -33,6 +33,36 @@ loadRrweb();
   <script data-arena-views="true">(function(){var isTop=false;try{isTop=window.self===window.top;}catch(e){}if(!isTop)return;window.__ARENA_META={generationId:"gpt-6.3-astra-max",tournamentId:"b672f431-cbac-4385-9677-1b7dd7234e02"};var payload={tournamentId:"b672f431-cbac-4385-9677-1b7dd7234e02",modelId:"gpt-6.3-astra-max"};try{var r=document.referrer;if(r){var u=new URL(r);payload.referrerDomain=u.hostname;}}catch(e){}try{var vid=null;try{vid=localStorage.getItem('arena_vid');}catch(e){}if(!vid){vid=typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2)).slice(0,32);try{localStorage.setItem('arena_vid',vid);}catch(e){}}if(vid)payload.viewerId=vid;}catch(e){}try{fetch("https://www.designarena.ai/api/agon/page-views",{"method":"POST","headers":{"Content-Type":"application/json"},"body":JSON.stringify(payload),"keepalive":true});}catch(e){}})();</script>
   <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABB0lEQVR42u3bWw6CUAyE4W7QpbhLt2RifMEFGFGB6dD2J+GV43xEPZc2Yud1u14W5x1ZlzuoDaZa8EMhqoffhdAl/CaEbuH/Quga/ieE7uFXEaaE/4gwGmBa+DcEAADIG/T5uK/eLQG+hXZhyAG2Bs+CkIU/KngGRFQJr0KISuEVCJEdPus5qQCKD5yFEGf/X1c/XwqQ8fWyAmT+WqvGkgBkT6wsAI6Zm2LMqPL2VeOWAzjFTLBLeAAAAMAP4F4lAgAAAN6JkHuXiKkwiyGWw2yIsCXGpijb4hyMcDTG4ejU4/HxBRKUyFAkRZkcAOMBqBYHgIYJWmZomqJtjsZJWmdpnh7YPv8CSnqLD2SXBXcAAAAASUVORK5CYII=">
 </head>
+
+<style>
+  .gk-cat-wrap { max-width: 1180px; margin: 120px auto 80px; padding: 0 20px; }
+  @media(max-width:768px) { .gk-cat-wrap { margin-top: 96px; } }
+  .gk-search-row { display: flex; gap: 10px; max-width: 640px; margin: 0 auto 20px; }
+  .gk-search-inp { flex: 1; padding: 12px 18px; border-radius: 50px; border: 1px solid rgba(0,0,0,0.15); font-size: 15px; background: #fff; }
+  .gk-mob-toggle { display: none; width: 100%; padding: 12px 18px; border-radius: 14px; border: 1px solid rgba(0,0,0,0.12); background: #fff; font-weight: 600; justify-content: space-between; align-items: center; margin-bottom: 12px; cursor: pointer; }
+  .gk-filters-box { background: #fff; border-radius: 20px; padding: 20px; border: 1px solid rgba(0,0,0,0.07); margin-bottom: 24px; display: flex; flex-direction: column; gap: 12px; }
+  @media(max-width:768px) {
+    .gk-mob-toggle { display: flex; }
+    .gk-filters-box { display: none; }
+    .gk-filters-box.open { display: flex; }
+  }
+  .gk-frow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .gk-pill { border: 1px solid rgba(0,0,0,0.14); background: #f8faf8; padding: 6px 14px; border-radius: 99px; font-size: 13px; cursor: pointer; }
+  .gk-pill.active { background: #2c4a3e; color: #fff; border-color: #2c4a3e; }
+  .gk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+  .gk-card { background: #fff; border-radius: 20px; overflow: hidden; border: 1px solid rgba(0,0,0,0.07); display: flex; flex-direction: column; }
+  .gk-card-img { position: relative; aspect-ratio: 4/5; background: #f2f5f1; }
+  .gk-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gk-card-badge { position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,0.92); padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; color: #2c4a3e; }
+  .gk-card-body { padding: 18px; display: flex; flex-direction: column; flex-grow: 1; }
+  .gk-card-body h3 { margin: 0 0 8px; font-size: 18px; }
+  .gk-card-body p { margin: 0 0 16px; font-size: 13px; color: #626d64; flex-grow: 1; }
+  .gk-card-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid rgba(0,0,0,0.06); }
+  .gk-btn-more { border: 1px solid #2c4a3e; color: #2c4a3e !important; text-decoration: none; padding: 7px 12px; border-radius: 50px; font-size: 12px; font-weight: 600; }
+  .gk-btn-buy { background: #2c4a3e; color: #fff !important; text-decoration: none; padding: 8px 14px; border-radius: 50px; font-size: 12px; font-weight: 600; }
+  .gk-load-more-wrap { text-align: center; margin-top: 36px; }
+  .gk-load-btn { background: #fff; border: 2px solid #2c4a3e; color: #2c4a3e; padding: 12px 28px; border-radius: 50px; font-weight: 700; font-size: 15px; cursor: pointer; }
+</style>
 <body id="top">
   <a href="#main" class="skip">К содержанию</a>
   <header class="site-header">
@@ -53,209 +83,120 @@ loadRrweb();
       <div id="toolbox" class="toolbox" hidden></div>
     </div>
   </header>
-<main class="gk-catalog-page">
-  <div class="gk-wrap">
-    <div class="gk-head">
-      <p class="gk-kicker">Коллекция для печати на А4 и А3</p>
-      <h1 id="catalog-heading">Все картины по номерам и PDF-наборы</h1>
-      <p class="gk-sub">Выберите сюжет по настроению, цвету или в подарок. Мгновенная доставка PDF на email.</p>
+<main class="gk-cat-wrap">
+  <div style="text-align:center;max-width:680px;margin:0 auto 28px;">
+    <h1 id="cat-h1" style="font-size:clamp(28px,4vw,40px);color:#2c4a3e;margin-bottom:10px;">Каталог картин по номерам PDF</h1>
+    <p style="color:#626d64;">Скачайте готовый макет и печатайте дома на А4. Новые наборы добавляются каждую неделю.</p>
+  </div>
+  <div class="gk-search-row">
+    <input type="text" id="gk-search" class="gk-search-inp" placeholder="Поиск по названию или сюжету (кот, космос, цветы...)">
+  </div>
+  <button class="gk-mob-toggle" onclick="document.getElementById('gk-fbox').classList.toggle('open')">
+    <span>Фильтры и подборки</span><span>▾</span>
+  </button>
+  <div class="gk-filters-box" id="gk-fbox">
+    <div class="gk-frow"><strong style="font-size:13px;min-width:85px;">Подборка:</strong>
+      <button class="gk-pill active" data-g="audience" data-v="all" data-t="Каталог картин по номерам PDF">Все</button>
+      <button class="gk-pill" data-g="audience" data-v="antistress" data-t="Картины Антистресс PDF">Антистресс</button>
+      <button class="gk-pill" data-g="audience" data-v="girls" data-t="Картины для девочек PDF">Для девочек</button>
+      <button class="gk-pill" data-g="audience" data-v="boys" data-t="Картины для мальчиков PDF">Для мальчиков</button>
+      <button class="gk-pill" data-g="audience" data-v="interior" data-t="Интерьерные картины PDF">В интерьер</button>
     </div>
-
-    <!-- Строка поиска и кнопка сворачивания фильтров на телефоне -->
-    <div class="gk-toolbar">
-      <div class="gk-search-box">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="search" id="gk-search" placeholder="Поиск по названию или сюжету (кот, море, единорог...)" autocomplete="off">
-      </div>
-      <button type="button" class="gk-filter-toggle" id="gk-toggle-filters" aria-expanded="false">
-        <span>Фильтры и подборки</span>
-        <span class="gk-arrow">▾</span>
-      </button>
+    <div class="gk-frow"><strong style="font-size:13px;min-width:85px;">Сюжет:</strong>
+      <button class="gk-pill active" data-g="topic" data-v="all">Любой</button>
+      <button class="gk-pill" data-g="topic" data-v="city">Города</button>
+      <button class="gk-pill" data-g="topic" data-v="nature">Природа и море</button>
+      <button class="gk-pill" data-g="topic" data-v="flowers">Цветы</button>
+      <button class="gk-pill" data-g="topic" data-v="animals">Животные</button>
+      <button class="gk-pill" data-g="topic" data-v="kids">Сказка и космос</button>
     </div>
-
-    <div class="gk-filters-panel" id="gk-filters-panel">
-      <div class="gk-frow">
-        <span class="gk-flabel">Подборка:</span>
-        <div class="gk-fpills">
-          <button class="gk-pill active" data-group="audience" data-val="all" data-title="Все картины по номерам и PDF-наборы">Все сюжеты</button>
-          <button class="gk-pill" data-group="audience" data-val="antistress" data-title="Картины по номерам Антистресс">Антистресс и уют</button>
-          <button class="gk-pill" data-group="audience" data-val="girls" data-title="Картины по номерам для девочек">Для девочек</button>
-          <button class="gk-pill" data-group="audience" data-val="boys" data-title="Картины по номерам для мальчиков">Для мальчиков</button>
-          <button class="gk-pill" data-group="audience" data-val="interior" data-title="Интерьерные картины по номерам">В интерьер</button>
-        </div>
-      </div>
-
-      <div class="gk-frow">
-        <span class="gk-flabel">Сюжет:</span>
-        <div class="gk-fpills">
-          <button class="gk-pill active" data-group="topic" data-val="all">Любой</button>
-          <button class="gk-pill" data-group="topic" data-val="city">Города и улочки</button>
-          <button class="gk-pill" data-group="topic" data-val="nature">Море и пейзажи</button>
-          <button class="gk-pill" data-group="topic" data-val="flowers">Цветы</button>
-          <button class="gk-pill" data-group="topic" data-val="animals">Животные</button>
-          <button class="gk-pill" data-group="topic" data-val="kids">Сказка и техника</button>
-        </div>
-      </div>
-
-      <div class="gk-frow">
-        <span class="gk-flabel">Палитра:</span>
-        <div class="gk-fpills">
-          <button class="gk-pill active" data-group="color" data-val="all">Все цвета</button>
-          <button class="gk-pill" data-group="color" data-val="warm"><i class="dot warm"></i>Теплые</button>
-          <button class="gk-pill" data-group="color" data-val="pastel"><i class="dot pastel"></i>Пастельные</button>
-          <button class="gk-pill" data-group="color" data-val="cool"><i class="dot cool"></i>Морские</button>
-          <button class="gk-pill" data-group="color" data-val="bright"><i class="dot bright"></i>Яркие</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="gk-meta-bar">
-      <span>Найдено наборов: <strong id="gk-count">10</strong></span>
-      <button type="button" id="gk-reset" style="display:none;">Сбросить всё</button>
-    </div>
-
-    <div class="gk-grid" id="gk-grid"></div>
-
-    <div id="gk-empty" style="display:none; text-align:center; padding:40px 20px; background:#fff; border-radius:20px; margin-top:20px;">
-      <p style="margin-bottom:14px;">По вашему запросу наборов не найдено — попробуйте изменить запрос или сбросить фильтры.</p>
-      <button type="button" class="gk-btn-primary" onclick="document.getElementById('gk-reset').click()">Показать все наборы</button>
+    <div class="gk-frow"><strong style="font-size:13px;min-width:85px;">Палитра:</strong>
+      <button class="gk-pill active" data-g="color" data-v="all">Все цвета</button>
+      <button class="gk-pill" data-g="color" data-v="warm">Теплые</button>
+      <button class="gk-pill" data-g="color" data-v="pastel">Пастельные</button>
+      <button class="gk-pill" data-g="color" data-v="cool">Морские</button>
+      <button class="gk-pill" data-g="color" data-v="bright">Яркие</button>
     </div>
   </div>
+  <div style="display:flex;justify-content:space-between;margin-bottom:16px;font-size:14px;color:#626d64;">
+    <span>Найдено наборов: <strong id="gk-total">0</strong></span>
+    <button id="gk-reset" style="display:none;background:none;border:none;text-decoration:underline;cursor:pointer;color:#2c4a3e;">Сбросить фильтры</button>
+  </div>
+  <div class="gk-grid" id="gk-grid"></div>
+  <div class="gk-load-more-wrap" id="gk-more-wrap" style="display:none;">
+    <button class="gk-load-btn" id="gk-more-btn">Показать ещё</button>
+  </div>
 </main>
-
-<style>
-  .gk-catalog-page { padding: 36px 16px 80px; }
-  .gk-wrap { max-width: 1180px; margin: 0 auto; }
-  .gk-head { text-align: center; max-width: 680px; margin: 0 auto 28px; }
-  .gk-kicker { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: #8C7A6B; font-weight: 600; margin-bottom: 6px; }
-  .gk-head h1 { font-size: clamp(26px, 4vw, 40px); margin: 0 0 10px; line-height: 1.2; }
-  .gk-sub { font-size: 15px; color: #66605B; line-height: 1.5; }
-
-  .gk-toolbar { display: flex; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
-  .gk-search-box { flex: 1; min-width: 240px; position: relative; display: flex; align-items: center; }
-  .gk-search-box svg { position: absolute; left: 14px; color: #8C7A6B; pointer-events: none; }
-  .gk-search-box input { width: 100%; padding: 12px 14px 12px 40px; border-radius: 14px; border: 1px solid #DFD7CD; background: #fff; font-size: 14px; color: #2C2623; outline: none; }
-  .gk-search-box input:focus { border-color: #C46D4D; }
-
-  .gk-filter-toggle { display: none; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 18px; border-radius: 14px; border: 1px solid #DFD7CD; background: #fff; color: #2C2623; font-size: 14px; font-weight: 500; cursor: pointer; }
-  .gk-filter-toggle.open .gk-arrow { transform: rotate(180deg); }
-
-  .gk-filters-panel { background: #fff; border: 1px solid #EAE3D9; border-radius: 20px; padding: 20px; margin-bottom: 20px; display: flex; flex-direction: column; gap: 14px; }
-  .gk-frow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .gk-flabel { font-size: 13px; font-weight: 600; color: #8C7A6B; min-width: 82px; }
-  .gk-fpills { display: flex; flex-wrap: wrap; gap: 7px; }
-  .gk-pill { border: 1px solid #E5DDD3; background: #FAF8F5; color: #3D352E; padding: 6px 13px; border-radius: 99px; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: 0.15s; }
-  .gk-pill.active { background: #2C2623; color: #fff; border-color: #2C2623; }
-  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-  .dot.warm { background: #E69A50; } .dot.pastel { background: #E8B5C8; } .dot.cool { background: #6BA3BE; } .dot.bright { background: #58B368; }
-
-  @media (max-width: 768px) {
-    .gk-filter-toggle { display: inline-flex; width: 100%; }
-    .gk-filters-panel { display: none; padding: 16px; }
-    .gk-filters-panel.open { display: flex; }
-  }
-
-  .gk-meta-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; font-size: 14px; color: #66605B; }
-  #gk-reset { background: none; border: none; color: #C46D4D; text-decoration: underline; cursor: pointer; font-size: 13px; }
-
-  .gk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 22px; }
-  .gk-card { background: #fff; border-radius: 18px; overflow: hidden; border: 1px solid #EAE3D9; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
-  .gk-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(44,38,35,0.08); }
-  .gk-thumb { position: relative; aspect-ratio: 4/5; background: #F3EEE8; display: block; overflow: hidden; }
-  .gk-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .gk-badge { position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,0.94); padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 600; color: #2C2623; }
-  .gk-body { padding: 16px; display: flex; flex-direction: column; flex-grow: 1; }
-  .gk-tags { font-size: 12px; color: #8C7A6B; margin-bottom: 4px; }
-  .gk-title-link { text-decoration: none; color: #23201E; }
-  .gk-title-link h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.3; }
-  .gk-desc-short { font-size: 13px; color: #66605B; line-height: 1.45; margin: 0 0 14px; flex-grow: 1; }
-  .gk-price-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-top: 10px; border-top: 1px solid #F2ECE4; }
-  .gk-price-val { font-size: 18px; font-weight: 700; color: #23201E; }
-  .gk-format-tag { font-size: 11px; color: #8C7A6B; }
-  .gk-card-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .gk-btn-more { text-align: center; padding: 9px 10px; border-radius: 10px; border: 1px solid #DFD7CD; background: #FAF8F5; color: #2C2623 !important; font-size: 13px; font-weight: 500; text-decoration: none; }
-  .gk-btn-primary { text-align: center; padding: 9px 10px; border-radius: 10px; border: none; background: #C46D4D; color: #fff !important; font-size: 13px; font-weight: 500; text-decoration: none; cursor: pointer; }
-</style>
-
 <script src="products.js"></script>
 <script>
-  const st = { audience: 'all', topic: 'all', color: 'all', q: '' };
-  const gridEl = document.getElementById('gk-grid');
-  const countEl = document.getElementById('gk-count');
-  const resetBtn = document.getElementById('gk-reset');
-  const emptyEl = document.getElementById('gk-empty');
-  const h1El = document.getElementById('catalog-heading');
-  const searchInput = document.getElementById('gk-search');
-  const toggleBtn = document.getElementById('gk-toggle-filters');
-  const panelEl = document.getElementById('gk-filters-panel');
+const ITEMS_PER_PAGE = 12;
+let visibleLimit = ITEMS_PER_PAGE;
+const st = { audience: 'all', topic: 'all', color: 'all', q: '' };
+const grid = document.getElementById('gk-grid');
+const moreWrap = document.getElementById('gk-more-wrap');
+const moreBtn = document.getElementById('gk-more-btn');
 
-  toggleBtn.addEventListener('click', () => {
-    const open = panelEl.classList.toggle('open');
-    toggleBtn.classList.toggle('open', open);
-    toggleBtn.setAttribute('aria-expanded', open);
+function renderCatalog() {
+  const filtered = (window.GK_PRODUCTS || []).filter(p => {
+    const okA = st.audience === 'all' || (p.audience || '').includes(st.audience);
+    const okT = st.topic === 'all' || (p.topic || '').includes(st.topic);
+    const okC = st.color === 'all' || (p.color || '').includes(st.color);
+    const q = st.q.toLowerCase();
+    const okQ = !q || (p.title + ' ' + p.short_desc + ' ' + p.badge).toLowerCase().includes(q);
+    return okA && okT && okC && okQ;
   });
-
-  function render() {
-    const list = (window.GERKILOP_PRODUCTS || []).filter(p => {
-      const okAud = st.audience === 'all' || p.audience.includes(st.audience);
-      const okTop = st.topic === 'all' || p.topic === st.topic;
-      const okCol = st.color === 'all' || p.color === st.color;
-      const hay = (p.title + ' ' + p.tags_text + ' ' + p.short_desc).toLowerCase();
-      const okQ = !st.q || hay.includes(st.q);
-      return okAud && okTop && okCol && okQ;
-    });
-
-    gridEl.innerHTML = list.map(p => `
-      <article class="gk-card">
-        <a href="products/${p.slug}.html" class="gk-thumb">
-          <span class="gk-badge">${p.badge}</span>
-          <img src="${p.img}" onerror="this.src='${p.fallback}'" alt="${p.title} — картина по номерам PDF" loading="lazy">
-        </a>
-        <div class="gk-body">
-          <div class="gk-tags">${p.tags_text}</div>
-          <a href="products/${p.slug}.html" class="gk-title-link"><h3>${p.title}</h3></a>
-          <p class="gk-desc-short">${p.short_desc}</p>
-          <div class="gk-price-row">
-            <span class="gk-price-val">${p.price} ₽</span>
-            <span class="gk-format-tag">PDF А4 / А3</span>
-          </div>
-          <div class="gk-card-btns">
+  document.getElementById('gk-total').textContent = filtered.length;
+  const slice = filtered.slice(0, visibleLimit);
+  grid.innerHTML = slice.map(p => `
+    <article class="gk-card">
+      <a href="products/${p.slug}.html" class="gk-card-img">
+        <span class="gk-card-badge">${p.badge}</span>
+        <img src="${p.images[0]}" alt="${p.title}" loading="lazy">
+      </a>
+      <div class="gk-card-body">
+        <h3><a href="products/${p.slug}.html" style="text-decoration:none;color:inherit;">${p.title}</a></h3>
+        <p>${p.short_desc}</p>
+        <div class="gk-card-foot">
+          <strong style="font-size:17px;color:#2c4a3e;">${p.price} ₽</strong>
+          <div style="display:flex;gap:6px;">
             <a href="products/${p.slug}.html" class="gk-btn-more">Подробнее</a>
-            <a href="${p.buy_url}" class="gk-btn-primary">Купить PDF</a>
+            <a href="${p.buy_url}" class="gk-btn-buy">Купить</a>
           </div>
         </div>
-      </article>
-    `).join('');
-
-    countEl.textContent = list.length;
-    emptyEl.style.display = list.length === 0 ? 'block' : 'none';
-    const active = st.audience !== 'all' || st.topic !== 'all' || st.color !== 'all' || st.q !== '';
-    resetBtn.style.display = active ? 'inline-block' : 'none';
+      </div>
+    </article>
+  `).join('');
+  const rem = filtered.length - slice.length;
+  if (rem > 0) {
+    moreWrap.style.display = 'block';
+    moreBtn.textContent = `Показать ещё (осталось ${rem})`;
+  } else {
+    moreWrap.style.display = 'none';
   }
+  const isF = st.audience !== 'all' || st.topic !== 'all' || st.color !== 'all' || st.q !== '';
+  document.getElementById('gk-reset').style.display = isF ? 'inline-block' : 'none';
+}
 
-  document.querySelectorAll('.gk-pill').forEach(b => b.addEventListener('click', () => {
-    const g = b.dataset.group;
-    document.querySelectorAll(`.gk-pill[data-group="${g}"]`).forEach(x => x.classList.remove('active'));
-    b.classList.add('active');
-    st[g] = b.dataset.val;
-    if (g === 'audience' && b.dataset.title) h1El.textContent = b.dataset.title;
-    render();
-  }));
-
-  searchInput.addEventListener('input', e => {
-    st.q = e.target.value.trim().toLowerCase();
-    render();
-  });
-
-  resetBtn.addEventListener('click', () => {
-    st.audience = st.topic = st.color = 'all'; st.q = '';
-    searchInput.value = '';
-    h1El.textContent = 'Все картины по номерам и PDF-наборы';
-    document.querySelectorAll('.gk-pill').forEach(x => x.classList.toggle('active', x.dataset.val === 'all'));
-    render();
-  });
-
-  render();
+moreBtn.addEventListener('click', () => { visibleLimit += ITEMS_PER_PAGE; renderCatalog(); });
+document.getElementById('gk-search').addEventListener('input', e => { st.q = e.target.value.trim(); visibleLimit = ITEMS_PER_PAGE; renderCatalog(); });
+document.querySelectorAll('.gk-pill').forEach(b => b.addEventListener('click', () => {
+  const g = b.dataset.g;
+  document.querySelectorAll(`.gk-pill[data-g="${g}"]`).forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  st[g] = b.dataset.v;
+  if (g === 'audience' && b.dataset.t) document.getElementById('cat-h1').textContent = b.dataset.t;
+  visibleLimit = ITEMS_PER_PAGE;
+  renderCatalog();
+}));
+document.getElementById('gk-reset').addEventListener('click', () => {
+  st.audience = st.topic = st.color = 'all'; st.q = '';
+  document.getElementById('gk-search').value = '';
+  document.getElementById('cat-h1').textContent = 'Каталог картин по номерам PDF';
+  document.querySelectorAll('.gk-pill').forEach(x => x.classList.toggle('active', x.dataset.v === 'all'));
+  visibleLimit = ITEMS_PER_PAGE;
+  renderCatalog();
+});
+renderCatalog();
 </script>
 <footer class="site-footer"><div class="wrap footer-inner">
     <!-- НАЗВАНИЕ СТУДИИ / STUDIO NAME -->
