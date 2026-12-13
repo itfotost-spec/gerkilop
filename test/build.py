@@ -182,9 +182,10 @@ def format_inline(text):
 
 def render_rich_article(text, matched_prods):
     normalized = text.replace(chr(13) + chr(10), chr(10)).replace(chr(13), chr(10))
-    normalized = re.sub(r'\s*(##\s+)', chr(10) + r'\1', normalized)
-    normalized = re.sub(r'\s+(>\s+)', chr(10) + r'\1', normalized)
-    normalized = re.sub(r'\s+(-\s+)', chr(10) + r'\1', normalized)
+    # Жестко разбиваем по ##, > и - (даже если перед дефисом нет пробела)
+    normalized = re.sub(r'\s*(##\s*)', chr(10) + r'## ', normalized)
+    normalized = re.sub(r'\s*(>\s+)', chr(10) + r'> ', normalized)
+    normalized = re.sub(r'(?:^|\s)-\s+', chr(10) + r'- ', normalized)
 
     blocks = []
     in_list = False
@@ -218,24 +219,9 @@ def render_rich_article(text, matched_prods):
             if in_list:
                 blocks.append("</ul>")
                 in_list = False
-            if len(s) > 420 and chr(10) not in text.strip():
-                sents = re.split(r'(?<=[.!?])\s+', s)
-                chunk = []
-                for sent in sents:
-                    chunk.append(sent)
-                    if len(" ".join(chunk)) > 260:
-                        p_count += 1
-                        cls = ' class="gk-dropcap"' if p_count == 1 else ""
-                        blocks.append(f"<p{cls}>{format_inline(' '.join(chunk))}</p>")
-                        chunk = []
-                if chunk:
-                    p_count += 1
-                    cls = ' class="gk-dropcap"' if p_count == 1 else ""
-                    blocks.append(f"<p{cls}>{format_inline(' '.join(chunk))}</p>")
-            else:
-                p_count += 1
-                cls = ' class="gk-dropcap"' if p_count == 1 else ""
-                blocks.append(f"<p{cls}>{format_inline(s)}</p>")
+            p_count += 1
+            cls = ' class="gk-dropcap"' if p_count == 1 else ""
+            blocks.append(f"<p{cls}>{format_inline(s)}</p>")
 
     if in_list:
         blocks.append("</ul>")
@@ -290,7 +276,7 @@ for idx_a, a in enumerate(articles):
   .gk-crumbs a {{ color: #8A817A; text-decoration: none; }}
   .gk-art-wrap h1 {{ font-family: 'Playfair Display', Georgia, serif; font-size: clamp(28px, 4.2vw, 42px); font-weight: 600; line-height: 1.2; color: #231F1D; margin: 0 0 22px; }}
   .gk-art-cover {{ width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 20px; margin-bottom: 32px; box-shadow: 0 12px 30px rgba(45,41,38,0.08); }}
-  .gk-art-body {{ font-size: 17px; line-height: 1.78; color: #36312D; }}
+  .gk-art-body {{ font-weight: 400; font-size: 17px; line-height: 1.78; color: #36312D; }}
   .gk-art-body p {{ margin-bottom: 18px; }}
   .gk-dropcap::first-letter {{ font-family: 'Playfair Display', Georgia, serif; float: left; font-size: 3.6rem; line-height: 0.85; padding-right: 12px; padding-top: 4px; color: #C86D51; font-weight: 700; }}
   .gk-art-body h2 {{ font-family: 'Playfair Display', Georgia, serif; font-size: 25px; font-weight: 600; color: #231F1D; margin: 34px 0 14px; }}
