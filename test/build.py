@@ -174,59 +174,20 @@ def build_inline_lead_box():
       </form>
     </div>"""
 
-def format_inline(text):
-    t = esc(text)
-    t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
-    t = re.sub(r'\*(.+?)\*', r'<em>\1</em>', t)
-    return t
-
 def render_rich_article(text, matched_prods):
-    normalized = text.replace(chr(13) + chr(10), chr(10)).replace(chr(13), chr(10))
-    # Жестко разбиваем по ##, > и - (даже если перед дефисом нет пробела)
-    normalized = re.sub(r'\s*(##\s*)', chr(10) + r'## ', normalized)
-    normalized = re.sub(r'\s*(>\s+)', chr(10) + r'> ', normalized)
-    normalized = re.sub(r'(?:^|\s)-\s+', chr(10) + r'- ', normalized)
+    raw = text.strip()
+    if "<p>" in raw or "<h2>" in raw or "<ul>" in raw or "<blockquote>" in raw:
+        blocks = [b.strip() for b in raw.split("</p>") if b.strip()]
+        if len(blocks) > 1:
+            blocks = [b + "</p>" if not b.endswith(">") else b for b in blocks]
+    else:
+        # Авто-разбивка, если вставлен обычный текст без тегов
+        paras = [p.strip() for p in raw.splitlines() if p.strip()]
+        blocks = [f"<p>{esc(p)}</p>" for p in paras]
+        if blocks:
+            blocks[0] = blocks[0].replace("<p>", '<p class="gk-dropcap">', 1)
 
-    blocks = []
-    in_list = False
-    p_count = 0
-
-    for raw_line in normalized.splitlines():
-        s = raw_line.strip()
-        if not s:
-            if in_list:
-                blocks.append("</ul>")
-                in_list = False
-            continue
-        if s.startswith("##"):
-            if in_list:
-                blocks.append("</ul>")
-                in_list = False
-            heading = s.lstrip("#").strip()
-            blocks.append(f"<h2>{format_inline(heading)}</h2>")
-        elif s.startswith(">"):
-            if in_list:
-                blocks.append("</ul>")
-                in_list = False
-            quote = s.lstrip(">").strip()
-            blocks.append(f"<blockquote>{format_inline(quote)}</blockquote>")
-        elif s.startswith("- "):
-            if not in_list:
-                blocks.append("<ul>")
-                in_list = True
-            blocks.append(f"<li>{format_inline(s[2:].strip())}</li>")
-        else:
-            if in_list:
-                blocks.append("</ul>")
-                in_list = False
-            p_count += 1
-            cls = ' class="gk-dropcap"' if p_count == 1 else ""
-            blocks.append(f"<p{cls}>{format_inline(s)}</p>")
-
-    if in_list:
-        blocks.append("</ul>")
-
-    mid = max(2, len(blocks) // 2)
+    mid = max(1, len(blocks) // 2)
     if matched_prods:
         blocks.insert(mid, build_inline_product_box(matched_prods[0]))
     if len(matched_prods) > 1:
