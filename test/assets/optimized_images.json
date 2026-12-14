@@ -149,5 +149,15 @@
     "orig_size": 321654,
     "final_size": 136145,
     "saved_kb": 181.2
+  },
+  "img:art-diary.jpg": {
+    "orig_size": 275702,
+    "final_size": 117772,
+    "saved_kb": 154.2
+  },
+  "img:weekly-plan.jpg": {
+    "orig_size": 337782,
+    "final_size": 145044,
+    "saved_kb": 188.2
   }
 }
