@@ -1,3 +1,13 @@
+
+import re as _re_l
+def _linkify_articles(txt, arts):
+    def _r(m):
+        i = int(m.group(1)) - 1
+        if 0 <= i < len(arts):
+            return f'<a href="{arts[i]["slug"]}.html">{m.group(2)}</a>'
+        return m.group(2)
+    return _re_l.sub(r'\[\[статья:(\d+)\|([^\]]+)\]\]', _r, txt)
+
 import os, re, csv, json, urllib.request
 
 PRODUCTS_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSA3hA_lbmdANWQKuumEJKpm8oI9EQfKQ6aZDCSKTdPy-EuTob_jofP3tqkyrS6JB1xRoD-fweE5R_m/pub?gid=1&single=true&output=csv"
@@ -98,8 +108,8 @@ for p in products:
 .gk-art-photo {{ margin: 28px 0; text-align: center; }}
 .gk-art-photo img {{ width: 100%; border-radius: 18px !important; box-shadow: 0 8px 24px rgba(44,42,41,0.08); display: block; object-fit: cover; }}
 .gk-art-photo figcaption {{ font-size: 13px; color: #8C7A6B; margin-top: 10px; font-style: italic; }}
-.gk-art-body a {{ color: #B86B4B !important; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }}
-.gk-art-body a:hover {{ color: #8E4D32 !important; }}
+.gk-art-body p a, .gk-art-body li a {{ color: #B86B4B !important; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }}
+.gk-art-body p a:hover, .gk-art-body li a:hover {{ color: #8E4D32 !important; }}
 
 </style>
 {p_header}
@@ -132,7 +142,7 @@ function openZoom() {{ document.getElementById('gk-zoom-img').src = document.get
 </script>
 {p_footer}"""
     with open(f"products/{p['slug']}.html", "w", encoding="utf-8") as f:
-        f.write(page_html)
+        f.write(_linkify_articles(page_html, articles))
 
 # 2. Красивые статьи с буквицей, шрифтом Playfair и продажей в середине статьи
 raw_articles = fetch_csv(ARTICLES_CSV)
@@ -283,8 +293,8 @@ for idx_a, a in enumerate(articles):
 .gk-art-photo {{ margin: 28px 0; text-align: center; }}
 .gk-art-photo img {{ width: 100%; border-radius: 18px !important; box-shadow: 0 8px 24px rgba(44,42,41,0.08); display: block; object-fit: cover; }}
 .gk-art-photo figcaption {{ font-size: 13px; color: #8C7A6B; margin-top: 10px; font-style: italic; }}
-.gk-art-body a {{ color: #B86B4B !important; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }}
-.gk-art-body a:hover {{ color: #8E4D32 !important; }}
+.gk-art-body p a, .gk-art-body li a {{ color: #B86B4B !important; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }}
+.gk-art-body p a:hover, .gk-art-body li a:hover {{ color: #8E4D32 !important; }}
 
 </style>
 {a_header}
@@ -325,8 +335,8 @@ art_list_html = f"""{art_list_head}
 .gk-art-photo {{ margin: 28px 0; text-align: center; }}
 .gk-art-photo img {{ width: 100%; border-radius: 18px !important; box-shadow: 0 8px 24px rgba(44,42,41,0.08); display: block; object-fit: cover; }}
 .gk-art-photo figcaption {{ font-size: 13px; color: #8C7A6B; margin-top: 10px; font-style: italic; }}
-.gk-art-body a {{ color: #B86B4B !important; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }}
-.gk-art-body a:hover {{ color: #8E4D32 !important; }}
+.gk-art-body p a, .gk-art-body li a {{ color: #B86B4B !important; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }}
+.gk-art-body p a:hover, .gk-art-body li a:hover {{ color: #8E4D32 !important; }}
 
 </style>
 {header_base}
