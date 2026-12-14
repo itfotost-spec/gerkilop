@@ -396,7 +396,25 @@ document.querySelectorAll('.gk-af-btn').forEach(btn => {{
     btn.classList.add('active');
     currentArtCat = btn.dataset.cat;
     artLimit = ART_PER_PAGE;
+    
+document.querySelectorAll('.gk-af-btn').forEach(btn => {{
+  btn.addEventListener('click', () => {{
+    document.querySelectorAll('.gk-af-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentArtCat = btn.dataset.cat;
+    artLimit = ART_PER_PAGE;
     renderArticles();
+  }});
+}});
+const sInput = document.getElementById('gk-art-search');
+if (sInput) {{
+  sInput.addEventListener('input', (e) => {{
+    currentArtQuery = e.target.value.trim().toLowerCase();
+    artLimit = ART_PER_PAGE;
+    renderArticles();
+  }});
+}}
+renderArticles();
   }});
 }});
 
