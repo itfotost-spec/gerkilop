@@ -92,11 +92,13 @@ loadRrweb();
 <script>
 const ART_PER_PAGE = 6;
 let artLimit = ART_PER_PAGE;
+let currentArtCat = 'all';
 const bGrid = document.getElementById('gk-blog-grid');
 const aWrap = document.getElementById('gk-art-more-wrap');
 const aBtn = document.getElementById('gk-art-more-btn');
 function renderArticles() {
-  const all = window.GK_ARTICLES || [];
+  const rawAll = [...(window.GK_ARTICLES || [])].reverse();
+  const all = currentArtCat === 'all' ? rawAll : rawAll.filter(x => x.category === currentArtCat);
   const slice = all.slice(0, artLimit);
   bGrid.innerHTML = slice.map(a => `
     <article class="gk-bcard">
@@ -113,7 +115,29 @@ function renderArticles() {
   if (rem > 0) { aWrap.style.display = 'block'; aBtn.textContent = `Загрузить ещё статьи (осталось ${rem})`; }
   else { aWrap.style.display = 'none'; }
 }
-aBtn.addEventListener('click', () => { artLimit += ART_PER_PAGE; renderArticles(); });
+aBtn.addEventListener('click', () => { artLimit += ART_PER_PAGE; 
+document.querySelectorAll('.gk-af-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.gk-af-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentArtCat = btn.dataset.cat;
+    artLimit = ART_PER_PAGE;
+    renderArticles();
+  });
+});
+
+renderArticles(); });
+
+document.querySelectorAll('.gk-af-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.gk-af-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentArtCat = btn.dataset.cat;
+    artLimit = ART_PER_PAGE;
+    renderArticles();
+  });
+});
+
 renderArticles();
 </script>
 <footer class="site-footer"><div class="wrap footer-inner">
