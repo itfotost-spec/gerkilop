@@ -134,5 +134,20 @@
     "orig_size": 808680,
     "final_size": 202554,
     "saved_kb": 591.9
+  },
+  "img:desk-corner.jpg": {
+    "orig_size": 213382,
+    "final_size": 86884,
+    "saved_kb": 123.5
+  },
+  "img:frame-decor.jpg": {
+    "orig_size": 265750,
+    "final_size": 109252,
+    "saved_kb": 152.8
+  },
+  "img:mistakes-guide.jpg": {
+    "orig_size": 321654,
+    "final_size": 136145,
+    "saved_kb": 181.2
   }
 }
