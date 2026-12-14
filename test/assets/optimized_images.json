@@ -169,5 +169,35 @@
     "orig_size": 394244,
     "final_size": 166772,
     "saved_kb": 222.1
+  },
+  "img:cover-desk.jpg": {
+    "orig_size": 205726,
+    "final_size": 83656,
+    "saved_kb": 119.2
+  },
+  "img:cover-diary.jpg": {
+    "orig_size": 411132,
+    "final_size": 176068,
+    "saved_kb": 229.6
+  },
+  "img:cover-frames.jpg": {
+    "orig_size": 259204,
+    "final_size": 102991,
+    "saved_kb": 152.6
+  },
+  "img:cover-mistakes.jpg": {
+    "orig_size": 202632,
+    "final_size": 82356,
+    "saved_kb": 117.5
+  },
+  "img:cover-plan.jpg": {
+    "orig_size": 259144,
+    "final_size": 108095,
+    "saved_kb": 147.5
+  },
+  "img:cover-relax.jpg": {
+    "orig_size": 289840,
+    "final_size": 119986,
+    "saved_kb": 165.9
   }
 }
