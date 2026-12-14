@@ -1,4 +1,16 @@
 
+import re as _re_art
+def _fix_article_final(html_str, arts):
+    def _rep(m):
+        idx = int(m.group(1)) - 1
+        if 0 <= idx < len(arts):
+            return f'<a href="{arts[idx]["slug"]}.html">{m.group(2)}</a>'
+        return m.group(2)
+    html_str = _re_art.sub(r'\[\[статья:(\d+)\|([^\]]+)\]\]', _rep, html_str)
+    fix_css = '<style>.gk-promo-btn, .gk-lead-btn, a.gk-promo-btn, a.gk-lead-btn { color: #ffffff !important; text-decoration: none !important; }</style>'
+    return html_str.replace('</head>', fix_css + '</head>')
+
+
 import re as _re_l
 def _linkify_articles(txt, arts):
     def _r(m):
@@ -142,7 +154,7 @@ function openZoom() {{ document.getElementById('gk-zoom-img').src = document.get
 </script>
 {p_footer}"""
     with open(f"products/{p['slug']}.html", "w", encoding="utf-8") as f:
-        f.write(_linkify_articles(page_html, articles))
+        f.write(page_html)
 
 # 2. Красивые статьи с буквицей, шрифтом Playfair и продажей в середине статьи
 raw_articles = fetch_csv(ARTICLES_CSV)
@@ -307,7 +319,7 @@ for idx_a, a in enumerate(articles):
 {read_more_html}
 {a_footer}"""
     with open(f"articles/{a['slug']}.html", "w", encoding="utf-8") as f:
-        f.write(art_page)
+        f.write(_fix_article_final(art_page, articles))
 
 # 3. Список статей в том же стиле журнала + кнопка Показать ещё
 with open("articles_data.js", "w", encoding="utf-8") as f:
