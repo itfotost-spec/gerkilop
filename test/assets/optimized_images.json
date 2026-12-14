@@ -159,5 +159,15 @@
     "orig_size": 337782,
     "final_size": 145044,
     "saved_kb": 188.2
+  },
+  "img:cover-kids.jpg": {
+    "orig_size": 269710,
+    "final_size": 108969,
+    "saved_kb": 157.0
+  },
+  "img:cover-paper.jpg": {
+    "orig_size": 394244,
+    "final_size": 166772,
+    "saved_kb": 222.1
   }
 }
