@@ -94,6 +94,13 @@ for p in products:
   .gk-p-buy {{ display: inline-block; background: #c86d51; color: #fff !important; text-decoration: none; padding: 14px 32px; border-radius: 50px; font-weight: 700; font-size: 16px; }}
   .gk-modal {{ display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:9999; align-items:center; justify-content:center; padding:20px; }}
   .gk-modal img {{ max-width:95%; max-height:92vh; border-radius:12px; }}
+
+.gk-art-photo { margin: 28px 0; text-align: center; }
+.gk-art-photo img { width: 100%; border-radius: 18px !important; box-shadow: 0 8px 24px rgba(44,42,41,0.08); display: block; object-fit: cover; }
+.gk-art-photo figcaption { font-size: 13px; color: #8C7A6B; margin-top: 10px; font-style: italic; }
+.gk-art-body a { color: #B86B4B !important; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.gk-art-body a:hover { color: #8E4D32 !important; }
+
 </style>
 {p_header}
 <main class="gk-p-wrap">
@@ -272,6 +279,13 @@ for idx_a, a in enumerate(articles):
   .gk-also-body span {{ font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: #C86D51; font-weight: 700; }}
   .gk-also-body h5 {{ font-family: 'Playfair Display', Georgia, serif; font-size: 18px; margin: 6px 0 8px; color: #231F1D; }}
   .gk-also-body p {{ font-size: 13px; color: #6E665F; margin: 0; line-height: 1.45; }}
+
+.gk-art-photo { margin: 28px 0; text-align: center; }
+.gk-art-photo img { width: 100%; border-radius: 18px !important; box-shadow: 0 8px 24px rgba(44,42,41,0.08); display: block; object-fit: cover; }
+.gk-art-photo figcaption { font-size: 13px; color: #8C7A6B; margin-top: 10px; font-style: italic; }
+.gk-art-body a { color: #B86B4B !important; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.gk-art-body a:hover { color: #8E4D32 !important; }
+
 </style>
 {a_header}
 <article class="gk-art-wrap">
@@ -307,6 +321,13 @@ art_list_html = f"""{art_list_head}
   .gk-bcard-link {{ color: #C86D51; font-weight: 700; text-decoration: none; font-size: 14px; }}
   .gk-load-more-wrap {{ text-align: center; margin-top: 38px; }}
   .gk-load-btn {{ background: #fff; border: 2px solid #C86D51; color: #C86D51; padding: 12px 30px; border-radius: 50px; font-weight: 700; font-size: 15px; cursor: pointer; }}
+
+.gk-art-photo { margin: 28px 0; text-align: center; }
+.gk-art-photo img { width: 100%; border-radius: 18px !important; box-shadow: 0 8px 24px rgba(44,42,41,0.08); display: block; object-fit: cover; }
+.gk-art-photo figcaption { font-size: 13px; color: #8C7A6B; margin-top: 10px; font-style: italic; }
+.gk-art-body a { color: #B86B4B !important; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.gk-art-body a:hover { color: #8E4D32 !important; }
+
 </style>
 {header_base}
 <main class="gk-blog-wrap">
