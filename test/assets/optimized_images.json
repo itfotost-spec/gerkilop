@@ -15,9 +15,9 @@
     "saved_kb": 20.1
   },
   "img:cafe.webp": {
-    "orig_size": 504734,
-    "final_size": 296288,
-    "saved_kb": 203.6
+    "orig_size": 137699,
+    "final_size": 246334,
+    "saved_kb": 0.0
   },
   "img:frames-small.webp": {
     "orig_size": 23556,
@@ -119,5 +119,20 @@
     "final_size": 855329,
     "saved_kb": 812.8,
     "v": 2
+  },
+  "img:evening-relax.jpg": {
+    "orig_size": 443498,
+    "final_size": 181230,
+    "saved_kb": 256.1
+  },
+  "img:kids-evening.jpg": {
+    "orig_size": 268004,
+    "final_size": 108694,
+    "saved_kb": 155.6
+  },
+  "img:paper-guide.jpg": {
+    "orig_size": 808680,
+    "final_size": 202554,
+    "saved_kb": 591.9
   }
 }
