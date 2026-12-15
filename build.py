@@ -34,10 +34,10 @@ except Exception:
 def fetch_csv(url):
     import time, subprocess
     last_err = None
-    for attempt in range(3):
+    for attempt in range(2):
         try:
             res = subprocess.run(
-                ["curl", "-sL", "--fail", "--max-time", "45", "-A", "Mozilla/5.0", url],
+                ["curl", "-sL", "--fail", "--connect-timeout", "8", "--max-time", "15", "-A", "Mozilla/5.0", url],
                 capture_output=True
             )
             if res.returncode == 0 and res.stdout:
