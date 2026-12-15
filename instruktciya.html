@@ -57,7 +57,7 @@
   </header>
   <main class="wrap bonus" id="main" style="max-width:1120px;margin:0 auto;padding:36px 18px 64px;">
     <div style="text-align:center;max-width:680px;margin:0 auto 32px;">
-      <p class="eyebrow" style="margin-bottom:8px;">ОТКРЫТЫЙ ДОСТУП • 3 СХЕМЫ А4</p>
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#B86B4B;"><span style="width:28px;height:1px;background:#D5B8A8;display:inline-block;"></span><span>ОТКРЫТЫЙ ДОСТУП • 3 СХЕМЫ А4</span><span style="width:28px;height:1px;background:#D5B8A8;display:inline-block;"></span></div>
       <h1 style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(26px,4vw,40px);line-height:1.18;margin:0 0 12px;color:#231F1D;">Инструкция по рисованию и 3 дополнительных сюжета</h1>
       <p class="lead" style="font-size:16px;color:#5C544D;line-height:1.55;margin:0;">Пошаговая инструкция по рисованию и 3 готовые схемы картин по номерам формата А4 в одном PDF.</p>
     </div>
@@ -65,8 +65,11 @@
     <style>
       .gk-ins-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 32px; align-items: start; }
       .gk-gift-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-      .gk-gift-item { background: #fff; border: 1px solid #EAE2D7; border-radius: 18px; padding: 10px; box-shadow: 0 8px 24px rgba(45,41,38,0.06); text-align: center; }
-      .gk-gift-item img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 12px; display: block; pointer-events: none; }
+      .gk-gift-item { background: #fff; border: 1px solid #EAE2D7; border-radius: 18px; padding: 10px; box-shadow: 0 8px 24px rgba(45,41,38,0.06); text-align: center; transition: transform 0.28s ease, box-shadow 0.28s ease; }
+      .gk-gift-item:hover { transform: translateY(-5px); box-shadow: 0 14px 32px rgba(45,41,38,0.12); }
+      .gk-gift-img-wrap { overflow: hidden; border-radius: 12px; }
+      .gk-gift-item img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; pointer-events: none; transition: transform 0.35s ease; }
+      .gk-gift-item:hover img { transform: scale(1.045); }
       .gk-gift-item span { display: block; margin-top: 10px; font-weight: 600; font-size: 14px; color: #231F1D; }
       .gk-ins-box { background: #F5EFE6; border: 1px solid #E5DACB; border-radius: 22px; padding: 28px 24px; }
       .gk-ins-box h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; margin: 0 0 8px; color: #231F1D; }
@@ -87,15 +90,15 @@
     <div class="gk-ins-grid">
       <div class="gk-gift-cards">
         <div class="gk-gift-item">
-          <img src="./assets/images/gift-dvorik.jpg" width="600" height="800" alt="Уютный дворик — схема по номерам А4" loading="lazy">
+          <div class="gk-gift-img-wrap"><img src="./assets/images/gift-dvorik.jpg" width="600" height="800" alt="Уютный дворик — схема по номерам А4" loading="lazy"></div></div></div>
           <span>Уютный дворик</span>
         </div>
         <div class="gk-gift-item">
-          <img src="./assets/images/gift-mayak.jpg" width="600" height="800" alt="Морской маяк — схема по номерам А4" loading="lazy">
+          <div class="gk-gift-img-wrap"><img src="./assets/images/gift-mayak.jpg" width="600" height="800" alt="Морской маяк — схема по номерам А4" loading="lazy"></div></div></div>
           <span>Морской маяк</span>
         </div>
         <div class="gk-gift-item">
-          <img src="./assets/images/gift-buket.jpg" width="600" height="800" alt="Цветочный букет — схема по номерам А4" loading="lazy">
+          <div class="gk-gift-img-wrap"><img src="./assets/images/gift-buket.jpg" width="600" height="800" alt="Цветочный букет — схема по номерам А4" loading="lazy"></div></div></div>
           <span>Цветочный букет</span>
         </div>
       </div>
