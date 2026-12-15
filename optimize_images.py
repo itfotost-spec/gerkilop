@@ -51,14 +51,20 @@ def optimize_images(state):
                     ratio = MAX_SIZE / float(max(w, h))
                     img = img.resize((int(w * ratio), int(h * ratio)), Image.Resampling.LANCZOS)
 
+                buf = io.BytesIO()
                 if ext in (".jpg", ".jpeg"):
                     if img.mode in ("RGBA", "P"):
                         img = img.convert("RGB")
-                    img.save(fpath, "JPEG", quality=QUALITY, optimize=True, progressive=True)
+                    img.save(buf, "JPEG", quality=QUALITY, optimize=True, progressive=True)
                 elif ext == ".webp":
-                    img.save(fpath, "WEBP", quality=QUALITY, method=6)
+                    img.save(buf, "WEBP", quality=QUALITY, method=6)
                 elif ext == ".png":
-                    img.save(fpath, "PNG", optimize=True)
+                    img.save(buf, "PNG", optimize=True)
+
+                out_bytes = buf.getvalue()
+                if len(out_bytes) < orig_size:
+                    with open(fpath, "wb") as out_f:
+                        out_f.write(out_bytes)
 
             new_size = os.path.getsize(fpath)
             diff = max(0, orig_size - new_size)
