@@ -7,6 +7,7 @@
   <meta name="description" content="Печатные PDF-коллекции для отдыха и творчества. Раскраски для взрослых, планеры, чек-листы и руководства от независимого издательства АртСтудия Gerkilop.">
   <title>Уютные улочки — АртСтудия Gerkilop — коллекции для печати, отдыха и творчества</title>
   <link rel="stylesheet" href=".././style.css">
+  <script src=".././products.js" defer></script>
   <script src=".././script.js" defer></script>
   <script data-arena-recording="true">(function(){
 "use strict";
@@ -102,10 +103,68 @@ loadRrweb();
     </div>
   </div>
 </main>
-<div class="gk-modal" id="gk-zoom" onclick="this.style.display='none'"><img id="gk-zoom-img" src=""></div>
+<div class="gk-modal" id="gk-zoom" onclick="if(event.target===this)closeZoom()">
+  <button type="button" class="gk-zoom-close" onclick="closeZoom()" aria-label="Закрыть">&times;</button>
+  <button type="button" class="gk-zoom-nav gk-zoom-prev" id="gk-z-prev" onclick="stepZoom(-1)" aria-label="Предыдущее фото">&#8249;</button>
+  <img id="gk-zoom-img" src="" alt="Увеличенное фото">
+  <button type="button" class="gk-zoom-nav gk-zoom-next" id="gk-z-next" onclick="stepZoom(1)" aria-label="Следующее фото">&#8250;</button>
+  <div class="gk-zoom-counter" id="gk-z-count"></div>
+</div>
 <script>
-function setMainImg(el, src) { document.getElementById('gk-main-img').src = src; document.querySelectorAll('.gk-thumb-btn').forEach(b => b.classList.remove('active')); el.classList.add('active'); }
-function openZoom() { document.getElementById('gk-zoom-img').src = document.getElementById('gk-main-img').src; document.getElementById('gk-zoom').style.display = 'flex'; }
+let gkImgs = [];
+let gkCurIdx = 0;
+function initGkGallery() {
+  const thumbs = Array.from(document.querySelectorAll('.gk-thumb-btn'));
+  gkImgs = thumbs.length ? thumbs.map(t => t.src) : [document.getElementById('gk-main-img').src];
+  const showNav = gkImgs.length > 1;
+  document.getElementById('gk-z-prev').style.display = showNav ? 'flex' : 'none';
+  document.getElementById('gk-z-next').style.display = showNav ? 'flex' : 'none';
+  document.getElementById('gk-z-count').style.display = showNav ? 'block' : 'none';
+}
+function setMainImg(el, src) {
+  document.getElementById('gk-main-img').src = src;
+  const thumbs = Array.from(document.querySelectorAll('.gk-thumb-btn'));
+  thumbs.forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  gkCurIdx = Math.max(0, thumbs.indexOf(el));
+}
+function updateZoomView() {
+  if (!gkImgs.length) initGkGallery();
+  document.getElementById('gk-zoom-img').src = gkImgs[gkCurIdx];
+  document.getElementById('gk-z-count').textContent = (gkCurIdx + 1) + ' / ' + gkImgs.length;
+  const thumbs = Array.from(document.querySelectorAll('.gk-thumb-btn'));
+  if (thumbs[gkCurIdx]) setMainImg(thumbs[gkCurIdx], gkImgs[gkCurIdx]);
+}
+function openZoom() {
+  initGkGallery();
+  updateZoomView();
+  document.getElementById('gk-zoom').style.display = 'flex';
+}
+function closeZoom() {
+  document.getElementById('gk-zoom').style.display = 'none';
+}
+function stepZoom(dir) {
+  if (!gkImgs.length) initGkGallery();
+  gkCurIdx = (gkCurIdx + dir + gkImgs.length) % gkImgs.length;
+  updateZoomView();
+}
+document.addEventListener('keydown', e => {
+  const m = document.getElementById('gk-zoom');
+  if (m && m.style.display === 'flex') {
+    if (e.key === 'Escape') closeZoom();
+    if (e.key === 'ArrowRight') stepZoom(1);
+    if (e.key === 'ArrowLeft') stepZoom(-1);
+  }
+});
+let touchStartX = 0;
+const zModal = document.getElementById('gk-zoom');
+if (zModal) {
+  zModal.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, {passive: true});
+  zModal.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(dx) > 40) stepZoom(dx < 0 ? 1 : -1);
+  }, {passive: true});
+}
 </script>
 <footer class="site-footer"><div class="wrap footer-inner">
     <!-- НАЗВАНИЕ СТУДИИ / STUDIO NAME -->

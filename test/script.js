@@ -168,7 +168,9 @@
     all('.save').forEach(button => {
       const id = button.dataset.save;
       button.setAttribute('aria-pressed', String(saved.has(id)));
-      button.setAttribute('aria-label', `${saved.has(id) ? 'Убрать из избранного' : 'Добавить в избранное'} «${products[id].name}»`);
+      const _gkItem = products[id] || (window.GK_PRODUCTS || []).find(x => x.slug === id);
+      const _gkName = _gkItem ? (_gkItem.name || _gkItem.title) : id;
+      button.setAttribute('aria-label', `${saved.has(id) ? 'Убрать из избранного' : 'Добавить в избранное'} «${_gkName}»`);
     });
     if (activePanel === 'saved') {
       const content = saved.size ? Array.from(saved).map(id => productLink(id, true)).join('') :
@@ -182,8 +184,13 @@
     drawSaved();
   }
   function productLink(id, removable = false) {
+    const gk = (window.GK_PRODUCTS || []).find(x => x.slug === id);
+    if (gk) {
+      return `<div class="panel-item"><a href="./products/${gk.slug}.html" data-result="${id}"><img src="./${gk.images[0]}" alt=""><span>${gk.title}<small>${gk.pages} · ${gk.price} ₽</small></span></a>${removable ? `<button class="icon-key remove-saved" type="button" data-save="${id}" aria-label="Убрать «${gk.title}» из избранного">${icon('heart')}</button>` : ''}</div>`;
+    }
     const p = products[id];
-    return `<div class="panel-item"><a href="./index.html#p-${id}" data-result="${id}"><img src="${picture(id)}" alt=""><span>${p.name}<small>${p.kind} · 390 ₽</small></span></a>${removable ? `<button class="icon-key remove-saved" type="button" data-save="${id}" aria-label="Убрать «${p.name}» из избранного">${icon('heart')}</button>` : ''}</div>`;
+    if (!p) return '';
+    return `<div class="panel-item"><a href="./index.html#p-${id}" data-result="${id}"><img src="${picture(id)}" alt=""><span>${p.name}<small>${p.kind} · 190 ₽</small></span></a>${removable ? `<button class="icon-key remove-saved" type="button" data-save="${id}" aria-label="Убрать «${p.name}» из избранного">${icon('heart')}</button>` : ''}</div>`;
   }
   function search(value) {
     const normalize = text => text.toLowerCase().replaceAll('ё','е').replaceAll('-', ' ');
@@ -390,3 +397,23 @@
     window.addEventListener('pageshow', () => { if (hideNotice()) notice.remove(); });
   }
 })();
+
+
+// GK_SAFE_NAV_FALLBACK
+document.addEventListener('DOMContentLoaded', () => {
+  const nav = document.querySelector('#navigation');
+  const tray = document.querySelector('#toolbox');
+  const menuBtn = document.querySelector('[data-panel="menu"]');
+  if (menuBtn && nav && !menuBtn.dataset.gkBound) {
+    menuBtn.dataset.gkBound = '1';
+    menuBtn.addEventListener('click', (e) => {
+      e.stopImmediatePropagation();
+      const willOpen = !nav.classList.contains('is-open');
+      nav.classList.toggle('is-open', willOpen);
+      menuBtn.setAttribute('aria-expanded', String(willOpen));
+      const useEl = menuBtn.querySelector('use');
+      if (useEl) useEl.setAttribute('href', willOpen ? '#i-close' : '#i-menu');
+      if (tray && willOpen) { tray.hidden = true; }
+    }, true);
+  }
+});
