@@ -417,3 +417,92 @@ document.addEventListener('DOMContentLoaded', () => {
     }, true);
   }
 });
+
+
+// === YOOKASSA CHECKOUT MODAL ===
+(function() {
+  const KASSA_API = 'https://script.google.com/macros/s/AKfycbzCRyCKrjIzT3dyo-85bls4m1uJJHSSaXYTA5EWc6TLjBYFgumJPBa0651p9kq59mKyqg/exec';
+  if (document.getElementById('gk-pay-modal')) return;
+
+  const modal = document.createElement('div');
+  modal.id = 'gk-pay-modal';
+  modal.style.cssText = 'display:none;position:fixed;inset:0;background:rgba(35,31,29,0.65);backdrop-filter:blur(4px);z-index:10050;align-items:center;justify-content:center;padding:16px;';
+  modal.innerHTML = `
+    <div style="background:#FAF7F2;border:1px solid #E5DACB;border-radius:24px;max-width:420px;width:100%;padding:28px 24px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,0.2);">
+      <button type="button" id="gk-pay-close" aria-label="Закрыть" style="position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:none;background:#EFE8DF;color:#231F1D;font-size:18px;cursor:pointer;">✕</button>
+      <p style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#B86B4B;margin:0 0 6px;">МГНОВЕННАЯ ДОСТАВКА PDF</p>
+      <h3 id="gk-pay-title" style="font-family:'Playfair Display',Georgia,serif;font-size:24px;margin:0 0 8px;color:#231F1D;">Оформление набора</h3>
+      <p id="gk-pay-price" style="font-size:18px;font-weight:700;color:#C86D51;margin:0 0 16px;"></p>
+      <form id="gk-pay-form" style="display:flex;flex-direction:column;gap:12px;">
+        <input type="email" id="gk-pay-email" placeholder="Введите ваш email для получения PDF" required style="width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid #D9CEC0;background:#fff;font-size:15px;color:#231F1D;box-sizing:border-box;">
+        <label style="display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#5C544D;line-height:1.4;cursor:pointer;">
+          <input type="checkbox" required style="margin-top:2px;accent-color:#C86D51;">
+          <span>Согласен с условиями <a href="/oferta.html" target="_blank" style="color:#C86D51;">Публичной оферты</a> и <a href="/privacy.html" target="_blank" style="color:#C86D51;">Политикой конфиденциальности</a></span>
+        </label>
+        <button type="submit" id="gk-pay-submit" style="width:100%;padding:15px 20px;border-radius:14px;border:none;background:#C86D51;color:#fff;font-weight:700;font-size:16px;cursor:pointer;">Перейти к оплате в ЮKassa →</button>
+        <p id="gk-pay-err" style="display:none;color:#B9382C;font-size:13px;margin:0;text-align:center;"></p>
+      </form>
+      <p style="font-size:12px;color:#8A817A;margin:12px 0 0;text-align:center;">Чек и ссылка на скачивание PDF придут на указанную почту сразу после оплаты.</p>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  let currentSlug = '';
+  document.getElementById('gk-pay-close').onclick = () => { modal.style.display = 'none'; };
+  modal.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('a.primary, a.gk-btn-buy, a.gk-p-buy, a.gk-terracotta-btn');
+    if (!btn) return;
+    const txt = (btn.textContent || '').trim();
+    if (!txt.includes('Купить')) return;
+
+    let slug = '';
+    const href = btn.getAttribute('href') || '';
+    const m = href.match(/products\/([a-z0-9-]+)\.html/i);
+    if (m) slug = m[1];
+    if (!slug) {
+      const pm = window.location.pathname.match(/products\/([a-z0-9-]+)\.html/i);
+      if (pm) slug = pm[1];
+    }
+    if (!slug) return;
+
+    e.preventDefault();
+    currentSlug = slug;
+    const prod = (window.GK_PRODUCTS || []).find(x => x.slug === slug);
+    document.getElementById('gk-pay-title').textContent = prod ? prod.title : 'PDF-набор';
+    document.getElementById('gk-pay-price').textContent = prod ? ('К оплате: ' + prod.price + ' ₽') : '';
+    document.getElementById('gk-pay-err').style.display = 'none';
+    modal.style.display = 'flex';
+    setTimeout(() => document.getElementById('gk-pay-email').focus(), 50);
+  });
+
+  document.getElementById('gk-pay-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('gk-pay-email').value.trim();
+    const submitBtn = document.getElementById('gk-pay-submit');
+    const errBox = document.getElementById('gk-pay-err');
+    errBox.style.display = 'none';
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Создаём платёж...';
+
+    try {
+      const resp = await fetch(KASSA_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'create_payment', slug: currentSlug, email: email })
+      });
+      const data = await resp.json();
+      if (data.confirmation_url) {
+        window.location.href = data.confirmation_url;
+      } else {
+        throw new Error(data.error || 'Не удалось создать ссылку на оплату');
+      }
+    } catch (err) {
+      errBox.textContent = 'Ошибка: ' + err.message + '. Напишите в @Gerkilop_bot, если проблема повторится.';
+      errBox.style.display = 'block';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Перейти к оплате в ЮKassa →';
+    }
+  });
+})();
