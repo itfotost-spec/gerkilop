@@ -40,6 +40,14 @@ loadRrweb();
 .product-meta span { white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; min-width: 0 !important; }
 .product-meta strong { white-space: nowrap !important; flex-shrink: 0 !important; }
 
+
+/* Жесткое выравнивание карточек в каталоге */
+.gk-grid .product, .grid .product { display: flex !important; flex-direction: column !important; min-width: 0 !important; }
+.gk-grid .product h3, .grid .product h3 { min-height: 2.5em; margin-bottom: 6px !important; }
+.gk-grid .product-meta, .grid .product-meta { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 8px !important; width: 100% !important; min-width: 0 !important; margin-top: auto !important; padding-top: 8px !important; }
+.gk-grid .product-meta span, .grid .product-meta span { display: block !important; flex: 1 1 auto !important; min-width: 0 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+.gk-grid .product-meta strong, .grid .product-meta strong { flex: 0 0 auto !important; white-space: nowrap !important; }
+
 </style>
 <style id="gk-compact-cat">
   .gk-grid { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 22px !important; }
