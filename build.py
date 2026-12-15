@@ -552,13 +552,7 @@ new_catalog_sec = """<!-- GK_HOME_BLOCKS_START -->
     <section id="catalog" class="wrap catalog section-space" data-filter-section aria-labelledby="catalog-title">
       <div class="section-head">
         <h2 id="catalog-title">Избранные наборы</h2>
-        <div class="filters" role="group" aria-label="Виды наборов">
-          <button type="button" data-filter="all" aria-pressed="true">Все</button>
-          <button type="button" data-filter="city" aria-pressed="false">Города</button>
-          <button type="button" data-filter="nature" aria-pressed="false">Природа</button>
-          <button type="button" data-filter="flowers" aria-pressed="false">Цветы</button>
-          <button type="button" data-filter="kids" aria-pressed="false">Для детей</button>
-        </div>
+        
       </div>
       <div class="product-grid" aria-live="polite">
 """ + cards_joined + """
