@@ -266,7 +266,7 @@ def build_inline_product_box(mp):
 def build_inline_lead_box():
     return """
     <div class="gk-inline-lead">
-      <h4>Получите 3 бесплатные страницы из этого набора на почту</h4>
+      <h4>Получите 3 пробные схемы из этого набора на почту</h4>
       <p>Отправим пробные контуры формата А4 — распечатайте и попробуйте в удобном темпе.</p>
       <form action="../instruktciya.html" method="get" class="gk-lead-form">
         <input type="email" name="email" placeholder="Введите ваш email" required>
@@ -677,10 +677,10 @@ new_catalog_sec = """<!-- GK_HOME_BLOCKS_START -->
     <section class="wrap gk-home-band" aria-labelledby="trial-title">
       <div class="gk-trial-banner">
         <div>
-          <h2 id="trial-title">Попробуйте бесплатно перед покупкой</h2>
+          <h2 id="trial-title">Оцените качество контуров перед покупкой</h2>
           <p>Отправим 3 пробные страницы формата А4 на ваш email: уютный городской дворик, морской маяк и цветочный букет. Распечатайте и оцените качество контуров.</p>
         </div>
-        <a href="./instruktciya.html" class="gk-trial-cta">Скачать 3 бесплатные страницы</a>
+        <a href="./instruktciya.html" class="gk-trial-cta">Скачать 3 пробные схемы</a>
       </div>
     </section>
 <!-- GK_HOME_BLOCKS_END -->"""
