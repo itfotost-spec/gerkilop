@@ -69,7 +69,7 @@
       <section class="signup bonus-signup" aria-labelledby="bonus-question">
         <h2 id="bonus-question">Куда отправить <span class="nowrap">PDF-файл?</span></h2>
         <!-- Форма только для браузера: адрес никуда не уходит / Front end only. The local file is assets/print/bonus.pdf -->
-        <p style="font-size:15px;color:#5C544D;line-height:1.55;margin:0 0 18px;">Материалы придут на почту автоматически через 1 минуту — бесплатно для читателей и покупателей.</p>
+        <p style="font-size:15px;color:#5C544D;line-height:1.55;margin:0 0 18px;">Материалы придут на почту автоматически через 1 минуту — без оплаты для читателей и покупателей.</p>
 <div class="gk-legacy-form-wrap">
   <form
       id="estis-form"
@@ -105,7 +105,11 @@
         >
       </div>
 
-      <button type="submit" class="btn-primary">
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:#5C544D;line-height:1.45;margin:4px 0 8px;cursor:pointer;">
+  <input type="checkbox" required checked style="margin-top:3px;accent-color:#C86D51;">
+  <span>Согласен на обработку данных (<a href="./privacy.html" style="color:#C86D51;">Политика</a>) и получение писем и рекламных материалов от АртСтудии Gerkilop</span>
+</label>
+<button type="submit" class="btn-primary">
         Получить инструкцию и 3 схемы →
       </button>
     </form>
