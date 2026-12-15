@@ -2,7 +2,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "uyutnye-ulochki",
     "title": "Уютные улочки",
-    "price": "190",
+    "price": "89",
     "badge": "Хит • 24 цвета",
     "audience": "antistress interior",
     "topic": "city",
@@ -19,7 +19,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "mayak-na-skale",
     "title": "Маяк на скале",
-    "price": "190",
+    "price": "49",
     "badge": "20 цветов",
     "audience": "antistress interior boys",
     "topic": "nature",
@@ -36,7 +36,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "nezhnyy-buket-tsvetov",
     "title": "Нежный букет цветов",
-    "price": "190",
+    "price": "39",
     "badge": "18 цветов",
     "audience": "antistress girls interior",
     "topic": "flowers",
@@ -53,7 +53,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "toskanskiy-zakat",
     "title": "Тосканский закат",
-    "price": "190",
+    "price": "43",
     "badge": "26 цветов",
     "audience": "antistress interior",
     "topic": "nature",
@@ -70,7 +70,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "ryzhiy-kot-na-podokonnike",
     "title": "Рыжий кот на подоконнике",
-    "price": "190",
+    "price": "25",
     "badge": "Легко • 15 цветов",
     "audience": "antistress girls",
     "topic": "animals",
@@ -87,7 +87,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "lavandovoe-pole-provansa",
     "title": "Лавандовое поле Прованса",
-    "price": "190",
+    "price": "25",
     "badge": "22 цвета",
     "audience": "girls interior",
     "topic": "flowers",
@@ -104,7 +104,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "puteshestvie-k-zvezdam",
     "title": "Путешествие к звездам",
-    "price": "190",
+    "price": "20",
     "badge": "Для детей • 12 цветов",
     "audience": "boys",
     "topic": "kids",
@@ -124,7 +124,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "volshebnyy-edinorog",
     "title": "Волшебный единорог",
-    "price": "190",
+    "price": "20",
     "badge": "Для детей • 14 цветов",
     "audience": "girls",
     "topic": "kids",
@@ -141,7 +141,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "zateryannyy-mir-dinozavrov",
     "title": "Затерянный мир динозавров",
-    "price": "190",
+    "price": "20",
     "badge": "Для детей • 14 цветов",
     "audience": "boys",
     "topic": "kids",
@@ -158,7 +158,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "ogni-nochnogo-parizha",
     "title": "Огни ночного Парижа",
-    "price": "190",
+    "price": "39",
     "badge": "25 цветов",
     "audience": "antistress interior",
     "topic": "city",
