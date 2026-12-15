@@ -171,22 +171,5 @@ window.GK_PRODUCTS = [
       "assets/images/week.webp"
     ],
     "buy_url": "bonus.html"
-  },
-  {
-    "slug": "tochno-proverit",
-    "title": "ТОЧНО ПРОВЕРИТЬ",
-    "price": "2000",
-    "badge": "90 свечей",
-    "audience": "interior",
-    "topic": "city flowers",
-    "color": "pastel warm bright cool",
-    "difficulty": "Высокая, Легкая, Средняя",
-    "pages": "20 страниц • PDF А4/А3",
-    "short_desc": "ПРОШЛИ ВРЕМЕНА",
-    "full_desc": "ДА ДА И ЭТО БЫЛО",
-    "images": [
-      "assets/images/kosmos-1.jpg"
-    ],
-    "buy_url": "https://gerkilop.ru/test/products/puteshestvie-k-zvezdam.html"
   }
 ];

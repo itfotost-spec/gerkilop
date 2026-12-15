@@ -437,68 +437,177 @@ with open("articles.html", "w", encoding="utf-8") as f:
     f.write(art_list_html)
 
 # === SYNC_INDEX_HOME ===
-import shutil
-shutil.copy2("index.html", "index.html.bak")
-
 with open("index.html", "r", encoding="utf-8") as f:
     home_html = f.read()
 
-real_products = [p for p in products if p["slug"] != "tochno-proverit" and "placehold.co" not in p["images"][0]]
-if not real_products:
-    real_products = [p for p in products if p["slug"] != "tochno-proverit"]
+target_slugs = [
+    ("uyutnye-ulochki", "city", "Города и улочки"),
+    ("mayak-na-skale", "nature", "Природа и море"),
+    ("nezhnyy-buket-tsvetov", "flowers", "Цветы и ботаника"),
+    ("puteshestvie-k-zvezdam", "kids", "Для детей")
+]
 
-featured = real_products[:8]
-
-def get_cat_meta(p):
-    aud = p.get("audience", "")
-    top = p.get("topic", "")
-    if "kids" in top:
-        return "kids", "Для детей"
-    if "interior" in aud and "antistress" not in aud:
-        return "interior", "Для интерьера"
-    if "city" in top:
-        return "city", "Города и путешествия"
-    if "flowers" in top or "nature" in top:
-        return "nature", "Природа и цветы"
-    return "antistress", "Антистресс и отдых"
-
+rub = "\u20bd"
 cards_html = []
-for p in featured:
-    kind_slug, kind_label = get_cat_meta(p)
+for slug, kind_slug, kind_label in target_slugs:
+    p = prod_map.get(slug)
+    if not p:
+        continue
     img_src = p["images"][0]
     if not img_src.startswith(("http", "./")):
         img_src = "./" + img_src
-    prod_url = f"./products/{esc(p['slug'])}.html"
-    cards_html.append(f"""        <article class="product" id="p-{esc(p['slug'])}" data-kind="{kind_slug}">
-          <div class="cover">
-            <a class="cover-link" href="{prod_url}" aria-label="Посмотреть набор «{esc(p['title'])}»"><img src="{esc(img_src)}" width="750" height="1000" loading="lazy" alt="Обложка картины по номерам «{esc(p['title'])}»"></a>
-            <button type="button" class="save" data-save="{esc(p['slug'])}" aria-pressed="false" aria-label="Сохранить «{esc(p['title'])}»"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
-          </div>
-          <p class="category">{esc(kind_label)}</p>
-          <h3><a href="{prod_url}" style="text-decoration:none;color:inherit;">{esc(p['title'])}</a></h3>
-          <div class="product-meta"><span>{esc(p['pages'])}</span><strong>{esc(p['price'])} ₽</strong></div>
-          <div class="product-actions">
-            <a class="button primary" href="{prod_url}">Купить PDF</a>
-            <a class="button outline" href="{prod_url}">Подробнее</a>
-          </div>
-        </article>""")
+    prod_url = "./products/" + esc(p["slug"]) + ".html"
+    card = (
+        '        <article class="product" id="p-' + esc(p["slug"]) + '" data-kind="' + kind_slug + '">\n'
+        '          <div class="cover">\n'
+        '            <a class="cover-link" href="' + prod_url + '" aria-label="Посмотреть набор ' + esc(p["title"]) + '"><img src="' + esc(img_src) + '" width="750" height="1000" loading="lazy" alt="Обложка картины по номерам ' + esc(p["title"]) + '"></a>\n'
+        '            <button type="button" class="save" data-save="' + esc(p["slug"]) + '" aria-pressed="false" aria-label="Сохранить ' + esc(p["title"]) + '"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>\n'
+        '          </div>\n'
+        '          <p class="category">' + esc(kind_label) + '</p>\n'
+        '          <h3><a href="' + prod_url + '" style="text-decoration:none;color:inherit;">' + esc(p["title"]) + '</a></h3>\n'
+        '          <div class="product-meta"><span>' + esc(p["pages"]) + '</span><strong>' + esc(p["price"]) + ' ' + rub + '</strong></div>\n'
+        '          <div class="product-actions">\n'
+        '            <a class="button primary" href="' + prod_url + '">Купить PDF</a>\n'
+        '            <a class="button outline" href="' + prod_url + '">Подробнее</a>\n'
+        '          </div>\n'
+        '        </article>'
+    )
+    cards_html.append(card)
 
-new_catalog_sec = f"""    <section id="catalog" class="wrap catalog section-space" data-filter-section aria-labelledby="catalog-title">
+total_real = str(len([p for p in products if p["slug"] != "tochno-proverit"]))
+cards_joined = "\n".join(cards_html)
+
+new_catalog_sec = """    <section id="catalog" class="wrap catalog section-space" data-filter-section aria-labelledby="catalog-title">
       <div class="section-head">
         <h2 id="catalog-title">Избранные наборы</h2>
         <div class="filters" role="group" aria-label="Виды наборов">
           <button type="button" data-filter="all" aria-pressed="true">Все</button>
-          <button type="button" data-filter="antistress" aria-pressed="false">Антистресс</button>
-          <button type="button" data-filter="nature" aria-pressed="false">Природа и цветы</button>
           <button type="button" data-filter="city" aria-pressed="false">Города</button>
+          <button type="button" data-filter="nature" aria-pressed="false">Природа</button>
+          <button type="button" data-filter="flowers" aria-pressed="false">Цветы</button>
           <button type="button" data-filter="kids" aria-pressed="false">Для детей</button>
         </div>
       </div>
       <div class="product-grid" aria-live="polite">
-{chr(10).join(cards_html)}
+""" + cards_joined + """
       </div>
-      <div style="text-align:center;margin-top:32px;">
-        <a class="button outline" href="./catalog.html" style="display:inline-flex;align-items:center;gap:8px;padding:13px 28px;">Смотреть весь каталог ({len([p for p in products if p['slug'] != 'tochno-proverit'])} наборов) →</a>
+      <div style="text-align:center;margin-top:28px;">
+        <a class="button outline" href="./catalog.html" style="display:inline-flex;align-items:center;gap:8px;padding:13px 28px;">Смотреть весь каталог (""" + total_real + """ наборов) &rarr;</a>
+      </div>
+    </section>
+
+    <style>
+      .gk-home-band { margin-top: 56px; }
+      .gk-hhead { margin-bottom: 24px; }
+      .gk-hhead h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(24px, 3.2vw, 34px); color: #231F1D; margin: 0 0 8px; }
+      .gk-hhead p { color: #6E665F; font-size: 15px; margin: 0; max-width: 620px; }
+      .gk-inside-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      .gk-inside-card { background: #FFFFFF; border: 1px solid #EAE2D7; border-radius: 18px; padding: 20px 18px; }
+      .gk-inside-num { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 10px; background: #F4EBE4; color: #C86D51; font-weight: 700; font-size: 14px; margin-bottom: 12px; }
+      .gk-inside-card h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 18px; margin: 0 0 8px; color: #231F1D; }
+      .gk-inside-card p { font-size: 14px; line-height: 1.55; color: #6E665F; margin: 0; }
+      .gk-quiz-box { background: #F5EFE6; border: 1px solid #E5DACB; border-radius: 24px; padding: 32px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+      .gk-quiz-text { max-width: 440px; }
+      .gk-quiz-text h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(22px, 3vw, 30px); margin: 0 0 8px; color: #231F1D; }
+      .gk-quiz-text p { font-size: 15px; color: #5C544D; margin: 0; line-height: 1.55; }
+      .gk-quiz-btns { display: flex; flex-wrap: wrap; gap: 12px; flex: 1; justify-content: flex-end; }
+      .gk-quiz-btn { background: #FFFFFF; border: 1.5px solid #D9CEC0; border-radius: 16px; padding: 14px 18px; text-decoration: none; color: #231F1D; font-weight: 600; font-size: 14px; transition: all .2s ease; display: flex; flex-direction: column; gap: 4px; min-width: 190px; }
+      .gk-quiz-btn span { font-size: 12px; font-weight: 400; color: #8A817A; }
+      .gk-quiz-btn:hover { border-color: #C86D51; transform: translateY(-2px); }
+      .gk-wall-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+      .gk-wall-card { background: #FFFFFF; border: 1px solid #EAE2D7; border-radius: 18px; overflow: hidden; }
+      .gk-wall-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+      .gk-wall-cap { padding: 14px 16px; font-size: 13px; color: #5C544D; line-height: 1.5; }
+      .gk-wall-cap strong { display: block; color: #231F1D; font-size: 15px; margin-bottom: 3px; }
+      .gk-trial-banner { background: linear-gradient(135deg, #2D2622 0%, #433730 100%); color: #FAF7F2; border-radius: 24px; padding: 34px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+      .gk-trial-banner h2 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(23px, 3.2vw, 32px); margin: 0 0 10px; color: #FFFFFF; }
+      .gk-trial-banner p { color: #E2D9CE; font-size: 15px; margin: 0; max-width: 540px; line-height: 1.6; }
+      .gk-trial-cta { background: #C86D51; color: #FFFFFF !important; text-decoration: none; padding: 15px 28px; border-radius: 50px; font-weight: 700; font-size: 15px; white-space: nowrap; display: inline-block; }
+      @media (max-width: 900px) {
+        .gk-inside-grid { grid-template-columns: repeat(2, 1fr); }
+        .gk-quiz-btns { justify-content: flex-start; }
+      }
+      @media (max-width: 640px) {
+        .gk-inside-grid { grid-template-columns: 1fr; gap: 12px; }
+        .gk-wall-grid { grid-template-columns: 1fr; gap: 14px; }
+        .gk-quiz-box { padding: 24px 20px; }
+        .gk-quiz-btn { width: 100%; }
+        .gk-trial-banner { padding: 26px 20px; }
+        .gk-trial-cta { width: 100%; text-align: center; }
+      }
+    </style>
+
+    <section class="wrap gk-home-band" aria-labelledby="inside-title">
+      <div class="gk-hhead">
+        <h2 id="inside-title">Что входит в каждый PDF-набор</h2>
+        <p>Вы получаете продуманный цифровой комплект, который легко распечатать на обычном домашнем принтере.</p>
+      </div>
+      <div class="gk-inside-grid">
+        <div class="gk-inside-card">
+          <div class="gk-inside-num">01</div>
+          <h3>Листы формата А4</h3>
+          <p>Чёткие серые контуры и читаемые цифры — удобно раскрашивать карандашами, маркерами или красками.</p>
+        </div>
+        <div class="gk-inside-card">
+          <div class="gk-inside-num">02</div>
+          <h3>Большой формат А3</h3>
+          <p>Увеличенная версия на двух листах А4 со стыковкой — для большой работы в рамку на стену.</p>
+        </div>
+        <div class="gk-inside-card">
+          <div class="gk-inside-num">03</div>
+          <h3>Таблица оттенков</h3>
+          <p>Удобная палитра с номерами и подсказками по тонам, чтобы не путаться в похожих цветах.</p>
+        </div>
+        <div class="gk-inside-card">
+          <div class="gk-inside-num">04</div>
+          <h3>Контрольный лист</h3>
+          <p>Готовый цветной образец и схема-шпаргалка на случай, если случайно закрасили цифру.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap gk-home-band" aria-labelledby="quiz-title">
+      <div class="gk-quiz-box">
+        <div class="gk-quiz-text">
+          <h2 id="quiz-title">Не знаете, с чего начать?</h2>
+          <p>Выберите цель на ближайший вечер — откроем подборку сюжетов подходящей сложности и палитры.</p>
+        </div>
+        <div class="gk-quiz-btns">
+          <a href="./catalog.html" class="gk-quiz-btn">Расслабиться после работы<span>Спокойные сюжеты • 18–24 цвета</span></a>
+          <a href="./catalog.html" class="gk-quiz-btn">Украсить комнату в рамку<span>Пейзажи и цветы • формат А4/А3</span></a>
+          <a href="./catalog.html" class="gk-quiz-btn">Занять ребёнка без экрана<span>Крупные контуры • 12–14 цветов</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap gk-home-band" aria-labelledby="wall-title">
+      <div class="gk-hhead">
+        <h2 id="wall-title">Как это выглядит на столе и на стене</h2>
+        <p>Реальные сценарии использования наборов после домашней печати.</p>
+      </div>
+      <div class="gk-wall-grid">
+        <div class="gk-wall-card">
+          <img src="./assets/images/evening-relax.jpg" alt="Раскрашивание картины по номерам вечером за чашкой чая" loading="lazy">
+          <div class="gk-wall-cap"><strong>Вечерний отдых без экрана</strong>Бумага 160 г/м², акварельные карандаши и 20 минут тишины.</div>
+        </div>
+        <div class="gk-wall-card">
+          <img src="./assets/images/frame-decor.jpg" alt="Картины по номерам в деревянных рамках на стене" loading="lazy">
+          <div class="gk-wall-cap"><strong>Готовый декор в рамке</strong>Лист А4 в раме 30×40 см с белым паспарту смотрится как галерейный постер.</div>
+        </div>
+        <div class="gk-wall-card">
+          <img src="./assets/images/kids-evening.jpg" alt="Ребенок раскрашивает картину по номерам дома" loading="lazy">
+          <div class="gk-wall-cap"><strong>Творчество с детьми</strong>Крупные секторы и понятные цифры — ребёнок справляется сам.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap gk-home-band" aria-labelledby="trial-title">
+      <div class="gk-trial-banner">
+        <div>
+          <h2 id="trial-title">Попробуйте бесплатно перед покупкой</h2>
+          <p>Отправим 3 пробные страницы формата А4 на ваш email: уютный городской дворик, морской маяк и цветочный букет. Распечатайте и оцените качество контуров.</p>
+        </div>
+        <a href="./bonus.html" class="gk-trial-cta">Скачать 3 бесплатные страницы</a>
       </div>
     </section>"""
 
@@ -517,15 +626,18 @@ if pop_articles:
         acov = a["cover_img"]
         if not acov.startswith(("http", "./")):
             acov = "./" + acov
-        story_cards.append(f"""          <a class="story-card" href="./articles/{esc(a['slug'])}.html">
-            <div class="story-picture"><img src="{esc(acov)}" width="654" height="436" alt="{esc(a['title'])}" loading="lazy"></div>
-            <p class="category">{esc(a['category'])}</p><h3>{esc(a['title'])}</h3>
-          </a>""")
-    new_popular_sec = f"""    <section class="popular section-space" aria-labelledby="popular-title">
+        story_cards.append(
+            '          <a class="story-card" href="./articles/' + esc(a["slug"]) + '.html">\n'
+            '            <div class="story-picture"><img src="' + esc(acov) + '" width="654" height="436" alt="' + esc(a["title"]) + '" loading="lazy"></div>\n'
+            '            <p class="category">' + esc(a["category"]) + '</p><h3>' + esc(a["title"]) + '</h3>\n'
+            '          </a>'
+        )
+    cards_art_joined = "\n".join(story_cards)
+    new_popular_sec = """    <section class="popular section-space" aria-labelledby="popular-title">
       <div class="wrap">
         <div class="section-head"><h2 id="popular-title">Популярные статьи</h2><a class="text-link" href="./articles.html">Все статьи <svg class="icon arrow" aria-hidden="true"><use href="#i-right"/></svg></a></div>
         <div class="story-grid">
-{chr(10).join(story_cards)}
+""" + cards_art_joined + """
         </div>
       </div>
     </section>"""
