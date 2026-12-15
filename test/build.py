@@ -436,6 +436,110 @@ renderArticles();
 with open("articles.html", "w", encoding="utf-8") as f:
     f.write(art_list_html)
 
+# === SYNC_INDEX_HOME ===
+import shutil
+shutil.copy2("index.html", "index.html.bak")
+
+with open("index.html", "r", encoding="utf-8") as f:
+    home_html = f.read()
+
+real_products = [p for p in products if p["slug"] != "tochno-proverit" and "placehold.co" not in p["images"][0]]
+if not real_products:
+    real_products = [p for p in products if p["slug"] != "tochno-proverit"]
+
+featured = real_products[:8]
+
+def get_cat_meta(p):
+    aud = p.get("audience", "")
+    top = p.get("topic", "")
+    if "kids" in top:
+        return "kids", "Для детей"
+    if "interior" in aud and "antistress" not in aud:
+        return "interior", "Для интерьера"
+    if "city" in top:
+        return "city", "Города и путешествия"
+    if "flowers" in top or "nature" in top:
+        return "nature", "Природа и цветы"
+    return "antistress", "Антистресс и отдых"
+
+cards_html = []
+for p in featured:
+    kind_slug, kind_label = get_cat_meta(p)
+    img_src = p["images"][0]
+    if not img_src.startswith(("http", "./")):
+        img_src = "./" + img_src
+    prod_url = f"./products/{esc(p['slug'])}.html"
+    cards_html.append(f"""        <article class="product" id="p-{esc(p['slug'])}" data-kind="{kind_slug}">
+          <div class="cover">
+            <a class="cover-link" href="{prod_url}" aria-label="Посмотреть набор «{esc(p['title'])}»"><img src="{esc(img_src)}" width="750" height="1000" loading="lazy" alt="Обложка картины по номерам «{esc(p['title'])}»"></a>
+            <button type="button" class="save" data-save="{esc(p['slug'])}" aria-pressed="false" aria-label="Сохранить «{esc(p['title'])}»"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+          </div>
+          <p class="category">{esc(kind_label)}</p>
+          <h3><a href="{prod_url}" style="text-decoration:none;color:inherit;">{esc(p['title'])}</a></h3>
+          <div class="product-meta"><span>{esc(p['pages'])}</span><strong>{esc(p['price'])} ₽</strong></div>
+          <div class="product-actions">
+            <a class="button primary" href="{prod_url}">Купить PDF</a>
+            <a class="button outline" href="{prod_url}">Подробнее</a>
+          </div>
+        </article>""")
+
+new_catalog_sec = f"""    <section id="catalog" class="wrap catalog section-space" data-filter-section aria-labelledby="catalog-title">
+      <div class="section-head">
+        <h2 id="catalog-title">Избранные наборы</h2>
+        <div class="filters" role="group" aria-label="Виды наборов">
+          <button type="button" data-filter="all" aria-pressed="true">Все</button>
+          <button type="button" data-filter="antistress" aria-pressed="false">Антистресс</button>
+          <button type="button" data-filter="nature" aria-pressed="false">Природа и цветы</button>
+          <button type="button" data-filter="city" aria-pressed="false">Города</button>
+          <button type="button" data-filter="kids" aria-pressed="false">Для детей</button>
+        </div>
+      </div>
+      <div class="product-grid" aria-live="polite">
+{chr(10).join(cards_html)}
+      </div>
+      <div style="text-align:center;margin-top:32px;">
+        <a class="button outline" href="./catalog.html" style="display:inline-flex;align-items:center;gap:8px;padding:13px 28px;">Смотреть весь каталог ({len([p for p in products if p['slug'] != 'tochno-proverit'])} наборов) →</a>
+      </div>
+    </section>"""
+
+home_html = re.sub(
+    r'<section id="catalog"[^>]*>.*?</section>',
+    new_catalog_sec,
+    home_html,
+    count=1,
+    flags=re.DOTALL
+)
+
+pop_articles = list(reversed(articles))[:3]
+if pop_articles:
+    story_cards = []
+    for a in pop_articles:
+        acov = a["cover_img"]
+        if not acov.startswith(("http", "./")):
+            acov = "./" + acov
+        story_cards.append(f"""          <a class="story-card" href="./articles/{esc(a['slug'])}.html">
+            <div class="story-picture"><img src="{esc(acov)}" width="654" height="436" alt="{esc(a['title'])}" loading="lazy"></div>
+            <p class="category">{esc(a['category'])}</p><h3>{esc(a['title'])}</h3>
+          </a>""")
+    new_popular_sec = f"""    <section class="popular section-space" aria-labelledby="popular-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="popular-title">Популярные статьи</h2><a class="text-link" href="./articles.html">Все статьи <svg class="icon arrow" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+        <div class="story-grid">
+{chr(10).join(story_cards)}
+        </div>
+      </div>
+    </section>"""
+    home_html = re.sub(
+        r'<section class="popular section-space"[^>]*>.*?</section>',
+        new_popular_sec,
+        home_html,
+        count=1,
+        flags=re.DOTALL
+    )
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(home_html)
+
 base_url = "https://gerkilop.ru/test"
 urls = [f"{base_url}/", f"{base_url}/catalog.html", f"{base_url}/articles.html", f"{base_url}/bonus.html"]
 for p in products:

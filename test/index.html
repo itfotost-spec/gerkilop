@@ -93,96 +93,143 @@ loadRrweb();
       </ol>
     </div>
 
-    <section id="catalog" class="wrap catalog section-space" data-filter-section aria-labelledby="catalog-title">
+            <section id="catalog" class="wrap catalog section-space" data-filter-section aria-labelledby="catalog-title">
       <div class="section-head">
         <h2 id="catalog-title">Избранные наборы</h2>
         <div class="filters" role="group" aria-label="Виды наборов">
           <button type="button" data-filter="all" aria-pressed="true">Все</button>
-          <button type="button" data-filter="color" aria-pressed="false">Раскраски</button>
-          <button type="button" data-filter="planner" aria-pressed="false">Планеры</button>
-          <button type="button" data-filter="check" aria-pressed="false">Чек-листы</button>
-          <button type="button" data-filter="guide" aria-pressed="false">Руководства</button>
+          <button type="button" data-filter="antistress" aria-pressed="false">Антистресс</button>
+          <button type="button" data-filter="nature" aria-pressed="false">Природа и цветы</button>
+          <button type="button" data-filter="city" aria-pressed="false">Города</button>
+          <button type="button" data-filter="kids" aria-pressed="false">Для детей</button>
         </div>
       </div>
-      <!-- ТОВАРЫ / PRODUCTS. Замените обложки (3:4) и тексты здесь, данные предпросмотра — в products в script.js.
-           Replace cover images, copy and prices here; edit product details and preview pages in script.js.
-           Оплата: у каждой метки замените href="#payment" на ссылку Prodamus / Paste your Prodamus URL into href below each marker. -->
       <div class="product-grid" aria-live="polite">
-        <article class="product" id="p-streets" data-kind="color">
+        <article class="product" id="p-uyutnye-ulochki" data-kind="city">
           <div class="cover">
-            <button type="button" class="cover-link" data-preview="streets" aria-label="Посмотреть страницы «Уютные улочки»"><img src="./assets/images/streets.webp" width="750" height="1000" loading="lazy" alt="Обложка раскраски «Уютные улочки»"></button>
-            <button type="button" class="save" data-save="streets" aria-pressed="false" aria-label="Сохранить «Уютные улочки»"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+            <a class="cover-link" href="./products/uyutnye-ulochki.html" aria-label="Посмотреть набор «Уютные улочки»"><img src="./assets/images/streets.webp" width="750" height="1000" loading="lazy" alt="Обложка картины по номерам «Уютные улочки»"></a>
+            <button type="button" class="save" data-save="uyutnye-ulochki" aria-pressed="false" aria-label="Сохранить «Уютные улочки»"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
           </div>
-          <p class="category">Раскраски</p>
-          <h3>Уютные улочки</h3>
-          <div class="product-meta"><span>30 страниц • PDF А4</span><strong>390 ₽</strong></div>
+          <p class="category">Города и путешествия</p>
+          <h3><a href="./products/uyutnye-ulochki.html" style="text-decoration:none;color:inherit;">Уютные улочки</a></h3>
+          <div class="product-meta"><span>30 страниц • PDF А4/А3</span><strong>190 ₽</strong></div>
           <div class="product-actions">
-            <!-- PRODUMUS LINK -->
-            <a class="button primary" href="#payment" data-buy="streets">Купить PDF</a>
-            <button type="button" class="button outline" data-preview="streets">Подробнее</button>
+            <a class="button primary" href="./products/uyutnye-ulochki.html">Купить PDF</a>
+            <a class="button outline" href="./products/uyutnye-ulochki.html">Подробнее</a>
           </div>
         </article>
-        <article class="product" id="p-week" data-kind="planner">
+        <article class="product" id="p-mayak-na-skale" data-kind="nature">
           <div class="cover">
-            <button type="button" class="cover-link" data-preview="week" aria-label="Посмотреть страницы «Моя неделя»"><img src="./assets/images/week.webp" width="750" height="1000" loading="lazy" alt="Обложка планера «Моя неделя» с веточками эвкалипта"></button>
-            <button type="button" class="save" data-save="week" aria-pressed="false" aria-label="Сохранить «Моя неделя»"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+            <a class="cover-link" href="./products/mayak-na-skale.html" aria-label="Посмотреть набор «Маяк на скале»"><img src="./assets/images/cafe.webp" width="750" height="1000" loading="lazy" alt="Обложка картины по номерам «Маяк на скале»"></a>
+            <button type="button" class="save" data-save="mayak-na-skale" aria-pressed="false" aria-label="Сохранить «Маяк на скале»"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
           </div>
-          <p class="category">Планеры</p>
-          <h3>Моя неделя</h3>
-          <div class="product-meta"><span>30 страниц • PDF А4</span><strong>390 ₽</strong></div>
+          <p class="category">Природа и цветы</p>
+          <h3><a href="./products/mayak-na-skale.html" style="text-decoration:none;color:inherit;">Маяк на скале</a></h3>
+          <div class="product-meta"><span>18 страниц • PDF А4/А3</span><strong>190 ₽</strong></div>
           <div class="product-actions">
-            <!-- PRODUMUS LINK -->
-            <a class="button primary" href="#payment" data-buy="week">Купить PDF</a>
-            <button type="button" class="button outline" data-preview="week">Подробнее</button>
+            <a class="button primary" href="./products/mayak-na-skale.html">Купить PDF</a>
+            <a class="button outline" href="./products/mayak-na-skale.html">Подробнее</a>
           </div>
         </article>
-        <article class="product" id="p-order" data-kind="check">
+        <article class="product" id="p-nezhnyy-buket-tsvetov" data-kind="nature">
           <div class="cover">
-            <button type="button" class="cover-link" data-preview="order" aria-label="Посмотреть страницы «Дом в порядке»"><img src="./assets/images/order.webp" width="750" height="1000" loading="lazy" alt="Обложка чек-листов «Дом в порядке» с уютным креслом"></button>
-            <button type="button" class="save" data-save="order" aria-pressed="false" aria-label="Сохранить «Дом в порядке»"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+            <a class="cover-link" href="./products/nezhnyy-buket-tsvetov.html" aria-label="Посмотреть набор «Нежный букет цветов»"><img src="./assets/images/paint.webp" width="750" height="1000" loading="lazy" alt="Обложка картины по номерам «Нежный букет цветов»"></a>
+            <button type="button" class="save" data-save="nezhnyy-buket-tsvetov" aria-pressed="false" aria-label="Сохранить «Нежный букет цветов»"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
           </div>
-          <p class="category">Чек-листы</p>
-          <h3>Дом в порядке</h3>
-          <div class="product-meta"><span>30 страниц • PDF А4</span><strong>390 ₽</strong></div>
+          <p class="category">Природа и цветы</p>
+          <h3><a href="./products/nezhnyy-buket-tsvetov.html" style="text-decoration:none;color:inherit;">Нежный букет цветов</a></h3>
+          <div class="product-meta"><span>16 страниц • PDF А4/А3</span><strong>190 ₽</strong></div>
           <div class="product-actions">
-            <!-- PRODUMUS LINK -->
-            <a class="button primary" href="#payment" data-buy="order">Купить PDF</a>
-            <button type="button" class="button outline" data-preview="order">Подробнее</button>
+            <a class="button primary" href="./products/nezhnyy-buket-tsvetov.html">Купить PDF</a>
+            <a class="button outline" href="./products/nezhnyy-buket-tsvetov.html">Подробнее</a>
           </div>
         </article>
-        <article class="product" id="p-paint" data-kind="guide">
+        <article class="product" id="p-toskanskiy-zakat" data-kind="nature">
           <div class="cover">
-            <button type="button" class="cover-link" data-preview="paint" aria-label="Посмотреть страницы «Акварель с нуля»"><img src="./assets/images/paint.webp" width="750" height="1000" loading="lazy" alt="Обложка руководства «Акварель с нуля» с полевыми цветами"></button>
-            <button type="button" class="save" data-save="paint" aria-pressed="false" aria-label="Сохранить «Акварель с нуля»"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+            <a class="cover-link" href="./products/toskanskiy-zakat.html" aria-label="Посмотреть набор «Тосканский закат»"><img src="./assets/images/home-small.webp" width="750" height="1000" loading="lazy" alt="Обложка картины по номерам «Тосканский закат»"></a>
+            <button type="button" class="save" data-save="toskanskiy-zakat" aria-pressed="false" aria-label="Сохранить «Тосканский закат»"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
           </div>
-          <p class="category">Руководства</p>
-          <h3>Акварель с нуля</h3>
-          <div class="product-meta"><span>30 страниц • PDF А4</span><strong>390 ₽</strong></div>
+          <p class="category">Природа и цветы</p>
+          <h3><a href="./products/toskanskiy-zakat.html" style="text-decoration:none;color:inherit;">Тосканский закат</a></h3>
+          <div class="product-meta"><span>22 страницы • PDF А4/А3</span><strong>190 ₽</strong></div>
           <div class="product-actions">
-            <!-- PRODUMUS LINK -->
-            <a class="button primary" href="#payment" data-buy="paint">Купить PDF</a>
-            <button type="button" class="button outline" data-preview="paint">Подробнее</button>
+            <a class="button primary" href="./products/toskanskiy-zakat.html">Купить PDF</a>
+            <a class="button outline" href="./products/toskanskiy-zakat.html">Подробнее</a>
           </div>
         </article>
+        <article class="product" id="p-ryzhiy-kot-na-podokonnike" data-kind="antistress">
+          <div class="cover">
+            <a class="cover-link" href="./products/ryzhiy-kot-na-podokonnike.html" aria-label="Посмотреть набор «Рыжий кот на подоконнике»"><img src="./assets/images/order.webp" width="750" height="1000" loading="lazy" alt="Обложка картины по номерам «Рыжий кот на подоконнике»"></a>
+            <button type="button" class="save" data-save="ryzhiy-kot-na-podokonnike" aria-pressed="false" aria-label="Сохранить «Рыжий кот на подоконнике»"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+          </div>
+          <p class="category">Антистресс и отдых</p>
+          <h3><a href="./products/ryzhiy-kot-na-podokonnike.html" style="text-decoration:none;color:inherit;">Рыжий кот на подоконнике</a></h3>
+          <div class="product-meta"><span>14 страниц • PDF А4/А3</span><strong>190 ₽</strong></div>
+          <div class="product-actions">
+            <a class="button primary" href="./products/ryzhiy-kot-na-podokonnike.html">Купить PDF</a>
+            <a class="button outline" href="./products/ryzhiy-kot-na-podokonnike.html">Подробнее</a>
+          </div>
+        </article>
+        <article class="product" id="p-lavandovoe-pole-provansa" data-kind="interior">
+          <div class="cover">
+            <a class="cover-link" href="./products/lavandovoe-pole-provansa.html" aria-label="Посмотреть набор «Лавандовое поле Прованса»"><img src="./assets/images/botany-small.webp" width="750" height="1000" loading="lazy" alt="Обложка картины по номерам «Лавандовое поле Прованса»"></a>
+            <button type="button" class="save" data-save="lavandovoe-pole-provansa" aria-pressed="false" aria-label="Сохранить «Лавандовое поле Прованса»"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+          </div>
+          <p class="category">Для интерьера</p>
+          <h3><a href="./products/lavandovoe-pole-provansa.html" style="text-decoration:none;color:inherit;">Лавандовое поле Прованса</a></h3>
+          <div class="product-meta"><span>18 страниц • PDF А4/А3</span><strong>190 ₽</strong></div>
+          <div class="product-actions">
+            <a class="button primary" href="./products/lavandovoe-pole-provansa.html">Купить PDF</a>
+            <a class="button outline" href="./products/lavandovoe-pole-provansa.html">Подробнее</a>
+          </div>
+        </article>
+        <article class="product" id="p-puteshestvie-k-zvezdam" data-kind="kids">
+          <div class="cover">
+            <a class="cover-link" href="./products/puteshestvie-k-zvezdam.html" aria-label="Посмотреть набор «Путешествие к звездам»"><img src="./assets/images/kosmos-1.jpg" width="750" height="1000" loading="lazy" alt="Обложка картины по номерам «Путешествие к звездам»"></a>
+            <button type="button" class="save" data-save="puteshestvie-k-zvezdam" aria-pressed="false" aria-label="Сохранить «Путешествие к звездам»"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+          </div>
+          <p class="category">Для детей</p>
+          <h3><a href="./products/puteshestvie-k-zvezdam.html" style="text-decoration:none;color:inherit;">Путешествие к звездам</a></h3>
+          <div class="product-meta"><span>12 страниц • PDF А4</span><strong>190 ₽</strong></div>
+          <div class="product-actions">
+            <a class="button primary" href="./products/puteshestvie-k-zvezdam.html">Купить PDF</a>
+            <a class="button outline" href="./products/puteshestvie-k-zvezdam.html">Подробнее</a>
+          </div>
+        </article>
+        <article class="product" id="p-ogni-nochnogo-parizha" data-kind="city">
+          <div class="cover">
+            <a class="cover-link" href="./products/ogni-nochnogo-parizha.html" aria-label="Посмотреть набор «Огни ночного Парижа»"><img src="./assets/images/week.webp" width="750" height="1000" loading="lazy" alt="Обложка картины по номерам «Огни ночного Парижа»"></a>
+            <button type="button" class="save" data-save="ogni-nochnogo-parizha" aria-pressed="false" aria-label="Сохранить «Огни ночного Парижа»"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+          </div>
+          <p class="category">Города и путешествия</p>
+          <h3><a href="./products/ogni-nochnogo-parizha.html" style="text-decoration:none;color:inherit;">Огни ночного Парижа</a></h3>
+          <div class="product-meta"><span>20 страниц • PDF А4/А3</span><strong>190 ₽</strong></div>
+          <div class="product-actions">
+            <a class="button primary" href="./products/ogni-nochnogo-parizha.html">Купить PDF</a>
+            <a class="button outline" href="./products/ogni-nochnogo-parizha.html">Подробнее</a>
+          </div>
+        </article>
+      </div>
+      <div style="text-align:center;margin-top:32px;">
+        <a class="button outline" href="./catalog.html" style="display:inline-flex;align-items:center;gap:8px;padding:13px 28px;">Смотреть весь каталог (10 наборов) →</a>
       </div>
     </section>
 
-    <section class="popular section-space" aria-labelledby="popular-title">
+            <section class="popular section-space" aria-labelledby="popular-title">
       <div class="wrap">
         <div class="section-head"><h2 id="popular-title">Популярные статьи</h2><a class="text-link" href="./articles.html">Все статьи <svg class="icon arrow" aria-hidden="true"><use href="#i-right"/></svg></a></div>
-        <!-- Статьи / Article cards. Same IDs as in articles.html and script.js. -->
         <div class="story-grid">
-          <a class="story-card" href="./article-sample.html">
-            <div class="story-picture"><img src="./assets/images/botany-small.webp" width="654" height="436" alt="Раскраска с пионами и цветные карандаши" loading="lazy"></div>
-            <p class="category">Антистресс и отдых</p><h3>Раскраски для взрослых: как отдохнуть за 15 минут</h3>
+          <a class="story-card" href="./articles/kak-splanirovat-nedelyu-i-ostavit-svobodnoe-vremya-dlya-sebya-3-prostyh-shaga.html">
+            <div class="story-picture"><img src="./assets/images/cover-plan.jpg" width="654" height="436" alt="Как спланировать неделю и оставить свободное время для себя: 3 простых шага" loading="lazy"></div>
+            <p class="category">Планирование</p><h3>Как спланировать неделю и оставить свободное время для себя: 3 простых шага</h3>
           </a>
-          <a class="story-card" href="./article-sample.html?article=week">
-            <div class="story-picture"><img src="./assets/images/planning-small.webp" width="654" height="436" alt="Недельный планер и чашка кофе" loading="lazy"></div>
-            <p class="category">Планирование</p><h3>Как спланировать неделю и оставить время для себя</h3>
+          <a class="story-card" href="./articles/kak-vesti-art-dnevnik-kazhdyy-den-3-prostyh-sposoba-nayti-10-minut-na-zarisovki.html">
+            <div class="story-picture"><img src="./assets/images/cover-diary.jpg" width="654" height="436" alt="Как вести арт-дневник каждый день: 3 простых способа найти 10 минут на зарисовки" loading="lazy"></div>
+            <p class="category">Планирование, Антистресс и уют</p><h3>Как вести арт-дневник каждый день: 3 простых способа найти 10 минут на зарисовки</h3>
           </a>
-          <a class="story-card" href="./article-sample.html?article=home">
-            <div class="story-picture"><img src="./assets/images/home-small.webp" width="654" height="436" alt="Светлый рабочий уголок у окна" loading="lazy"></div>
-            <p class="category">Идеи для дома</p><h3>Порядок на рабочем столе: с чего начать</h3>
+          <a class="story-card" href="./articles/kak-organizovat-udobnoe-mesto-dlya-risovaniya-doma-esli-net-otdelnogo-stola.html">
+            <div class="story-picture"><img src="./assets/images/cover-desk.jpg" width="654" height="436" alt="Как организовать удобное место для рисования дома, если нет отдельного стола" loading="lazy"></div>
+            <p class="category">Идеи для дома</p><h3>Как организовать удобное место для рисования дома, если нет отдельного стола</h3>
           </a>
         </div>
       </div>

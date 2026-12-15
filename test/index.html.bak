@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fafafa">
+  <meta name="description" content="Печатные PDF-коллекции для отдыха и творчества. Раскраски для взрослых, планеры, чек-листы и руководства от независимого издательства АртСтудия Gerkilop.">
+  <title>АртСтудия Gerkilop — коллекции для печати, отдыха и творчества</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+  <script data-arena-recording="true">(function(){
+"use strict";
+var SK="__arena_rec",RRWEB_CDN="https://cdn.jsdelivr.net/npm/rrweb@2.0.0-alpha.4/dist/rrweb.min.js";
+var MAX_RECORDING_MS=600000,MAX_RRWEB_EVENTS=30000,MAX_INTERACTIONS=5000,MAX_CURSOR_POINTS=10000,recStopped=false;
+var stored=null;try{var raw=sessionStorage.getItem(SK);if(raw)stored=JSON.parse(raw);}catch(ex){}
+var meta=stored?stored.m||null:null,rrwebEvents=stored?stored.r||[]:[],rrwebStarted=false,startTime=stored?stored.st||Date.now():Date.now();
+var interactions=stored?stored.i||[]:[],cursorPath=stored?stored.c||[]:[],lastCursorSample=0,lastScrollSample=0;
+var pageHeight=document.documentElement.scrollHeight;
+var viewport={width:window.innerWidth,height:window.innerHeight};
+function isCapped(){if(recStopped)return true;if(Date.now()-startTime>=MAX_RECORDING_MS){recStopped=true;return true;}return false;}
+function persist(){try{var d=JSON.stringify({r:rrwebEvents,i:interactions,c:cursorPath,m:meta,st:startTime});sessionStorage.setItem(SK,d);}catch(ex){rrwebEvents=rrwebEvents.slice(Math.floor(rrwebEvents.length/2));try{sessionStorage.setItem(SK,JSON.stringify({r:rrwebEvents,i:interactions,c:cursorPath,m:meta,st:startTime}));}catch(ex2){}}}
+setInterval(persist,5000);
+window.addEventListener("resize",function(){viewport={width:window.innerWidth,height:window.innerHeight};pageHeight=document.documentElement.scrollHeight;});
+document.addEventListener("click",function(e){if(isCapped()||interactions.length>=MAX_INTERACTIONS)return;var el=e.target;var tag=el.tagName?el.tagName.toLowerCase():"";var text=(el.textContent||"").trim().substring(0,80);var classes=el.className&&typeof el.className==="string"?el.className.substring(0,120):"";interactions.push({type:"click",t:Date.now()-startTime,x:Math.round(e.clientX),y:Math.round(e.clientY),element:{tag:tag,text:text,classes:classes}});},true);
+window.addEventListener("scroll",function(){if(isCapped()||interactions.length>=MAX_INTERACTIONS)return;var now=Date.now();if(now-lastScrollSample<200)return;lastScrollSample=now;var scrollY=Math.round(window.scrollY||window.pageYOffset||0);var depthPct=pageHeight>viewport.height?Math.min(100,Math.round(((scrollY+viewport.height)/pageHeight)*100)):100;interactions.push({type:"scroll",t:now-startTime,y:scrollY,depth_pct:depthPct});},{passive:true});
+document.addEventListener("mousemove",function(e){if(isCapped()||cursorPath.length>=MAX_CURSOR_POINTS)return;var now=Date.now();if(now-lastCursorSample<250)return;lastCursorSample=now;cursorPath.push([Math.round(e.clientX),Math.round(e.clientY),now-startTime]);},{passive:true});
+document.addEventListener("keydown",function(e){if(isCapped()||interactions.length>=MAX_INTERACTIONS)return;if(e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"))return;interactions.push({type:"keydown",t:Date.now()-startTime,key:e.key});},true);
+function buildAnalytics(){if(!meta)return null;var ph=document.documentElement.scrollHeight;var maxScroll=0,clickElements={},firstClick=null,firstScroll=null,totalDistance=0;for(var i=0;i<interactions.length;i++){var ev=interactions[i];if(ev.type==="scroll"){if(ev.depth_pct>maxScroll)maxScroll=ev.depth_pct;if(!firstScroll)firstScroll=ev.t;}if(ev.type==="click"){if(!firstClick)firstClick=ev.t;var key=ev.element.tag+":"+ev.element.text.substring(0,30);clickElements[key]=true;}}for(var j=1;j<cursorPath.length;j++){var dx=cursorPath[j][0]-cursorPath[j-1][0];var dy=cursorPath[j][1]-cursorPath[j-1][1];totalDistance+=Math.sqrt(dx*dx+dy*dy);}var duration=Date.now()-startTime;var clickHeatmap=[];for(var k=0;k<interactions.length;k++){if(interactions[k].type==="click")clickHeatmap.push([interactions[k].x,interactions[k].y]);}return{generation_id:meta.generationId,tournament_id:meta.tournamentId,started_at:new Date(startTime).toISOString(),ended_at:new Date().toISOString(),duration_ms:duration,viewport:viewport,page_height:ph,interactions:interactions,cursor_path:cursorPath,click_heatmap:clickHeatmap,summary:{total_clicks:clickHeatmap.length,total_scrolls:interactions.filter(function(e){return e.type==="scroll";}).length,max_scroll_depth_pct:maxScroll,unique_elements_clicked:Object.keys(clickElements).length,time_to_first_click_ms:firstClick,time_to_first_scroll_ms:firstScroll,cursor_distance_px:Math.round(totalDistance),active_time_ms:duration}};}
+function loadRrweb(){if(rrwebStarted)return;rrwebStarted=true;var s=document.createElement("script");s.src=RRWEB_CDN;s.onload=function(){var rec=(window.rrweb&&window.rrweb.record)||window.rrwebRecord;if(!rec)return;rec({emit:function(event){if(rrwebEvents.length>=MAX_RRWEB_EVENTS||isCapped())return;rrwebEvents.push(event);}});};s.onerror=function(){};document.head.appendChild(s);}
+window.addEventListener("message",function(e){if(!e.data||typeof e.data.type!=="string")return;if(e.data.type==="arena:init"){if(!meta)startTime=Date.now();meta={generationId:e.data.generationId||e.data.modelId,tournamentId:e.data.tournamentId};persist();loadRrweb();if(e.source)e.source.postMessage({type:"arena:init-ack",generationId:meta.generationId},"*");}if(e.data.type==="arena:flush"){var resp={type:"arena:recording-data",generationId:meta?meta.generationId:null,rrwebEvents:rrwebEvents,analytics:buildAnalytics()};try{sessionStorage.removeItem(SK);}catch(ex){}if(e.source)e.source.postMessage(resp,"*");}});
+loadRrweb();
+})();</script>
+  <script data-arena-views="true">(function(){var isTop=false;try{isTop=window.self===window.top;}catch(e){}if(!isTop)return;window.__ARENA_META={generationId:"gpt-6.3-astra-max",tournamentId:"b672f431-cbac-4385-9677-1b7dd7234e02"};var payload={tournamentId:"b672f431-cbac-4385-9677-1b7dd7234e02",modelId:"gpt-6.3-astra-max"};try{var r=document.referrer;if(r){var u=new URL(r);payload.referrerDomain=u.hostname;}}catch(e){}try{var vid=null;try{vid=localStorage.getItem('arena_vid');}catch(e){}if(!vid){vid=typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2)).slice(0,32);try{localStorage.setItem('arena_vid',vid);}catch(e){}}if(vid)payload.viewerId=vid;}catch(e){}try{fetch("https://www.designarena.ai/api/agon/page-views",{"method":"POST","headers":{"Content-Type":"application/json"},"body":JSON.stringify(payload),"keepalive":true});}catch(e){}})();</script>
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABB0lEQVR42u3bWw6CUAyE4W7QpbhLt2RifMEFGFGB6dD2J+GV43xEPZc2Yud1u14W5x1ZlzuoDaZa8EMhqoffhdAl/CaEbuH/Quga/ieE7uFXEaaE/4gwGmBa+DcEAADIG/T5uK/eLQG+hXZhyAG2Bs+CkIU/KngGRFQJr0KISuEVCJEdPus5qQCKD5yFEGf/X1c/XwqQ8fWyAmT+WqvGkgBkT6wsAI6Zm2LMqPL2VeOWAzjFTLBLeAAAAMAP4F4lAgAAAN6JkHuXiKkwiyGWw2yIsCXGpijb4hyMcDTG4ejU4/HxBRKUyFAkRZkcAOMBqBYHgIYJWmZomqJtjsZJWmdpnh7YPv8CSnqLD2SXBXcAAAAASUVORK5CYII=">
+</head>
+<body id="top">
+  <a href="#main" class="skip">К содержанию</a>
+  <header class="site-header">
+    <div class="wrap masthead">
+      <!-- НАЗВАНИЕ СТУДИИ: замените здесь и в подвале всех страниц / STUDIO NAME: edit in each header and footer -->
+      <a href="./index.html" class="brand"><img src="./assets/brand.svg" width="44" height="44" alt=""><span>АртСтудия <b>Gerkilop</b></span></a>
+      <nav class="top-nav" id="navigation" aria-label="Основное меню">
+        <a href="catalog.html">Каталог</a>
+        <a href="./articles.html">Статьи</a>
+        <a href="./bonus.html">Бесплатно</a>
+        <a href="#how">Как скачать</a>
+      </nav>
+      <div class="tools">
+        <button type="button" class="icon-key" data-panel="search" aria-label="Поиск" aria-controls="toolbox" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+        <button type="button" class="icon-key" data-panel="saved" aria-label="Избранное" aria-controls="toolbox" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="saved-count" hidden></span></button>
+        <button type="button" class="icon-key mobile-menu" data-panel="menu" aria-label="Меню" aria-controls="navigation" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      </div>
+      <div id="toolbox" class="toolbox" hidden></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <!-- Главное фото и его версия для телефона / Replace both image sizes; keep subject to the right -->
+      <picture class="hero-art">
+        <source media="(max-width: 620px)" srcset="./assets/images/cafe-small.webp">
+        <img src="./assets/images/cafe.webp" width="1536" height="1024" fetchpriority="high" alt="Страница раскраски с уличным кафе, цветные карандаши и чашка кофе">
+      </picture>
+      <!-- Тексты обложки можно менять здесь / Edit the hero copy here -->
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Независимое издательство</p>
+          <h1 id="hero-title">PDF-коллекции<br>для отдыха<br><em>и творчества<svg class="flourish" viewBox="0 0 54 50" aria-hidden="true"><path d="M7 26Q10 15 16 5M19 33Q30 22 43 17M24 44Q36 40 49 41"/></svg></em></h1>
+          <p class="intro">Раскраски для взрослых, планеры, <span class="nowrap">чек-листы</span> и&nbsp;руководства, которые легко распечатать дома.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="catalog.html">Смотреть каталог <svg class="icon arrow" aria-hidden="true"><use href="#i-right"/></svg></a>
+            <!-- Бесплатный файл / Replace the local three-page sample PDF here -->
+            <a href="bonus.html" class="hero-btn-sample" style="display:inline-flex !important;align-items:center !important;justify-content:center !important;gap:10px !important;padding:15px 26px !important;border:1.5px solid #D5CBC0 !important;border-radius:14px !important;background:#FAF8F5 !important;color:#2C2623 !important;font-family:inherit !important;font-size:15px !important;font-weight:500 !important;line-height:1 !important;text-decoration:none !important;white-space:nowrap !important;box-shadow:0 2px 6px rgba(44,38,35,0.05) !important;cursor:pointer !important;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Скачать пробный набор</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="benefits">
+      <ol class="wrap benefit-row" aria-label="Преимущества PDF-коллекций">
+        <li>
+          <span class="benefit-symbol"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6.5 11v-1a3 3 0 0 1 3-3h21a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3h-21a3 3 0 0 1-3-2M7 9l11.6 9a2.3 2.3 0 0 0 2.8 0L33 9M2 14h9M1 19h7M3 24h7"/></svg></span>
+          <span><strong>1. Мгновенная доставка</strong> на email</span>
+        </li>
+        <li>
+          <span class="benefit-symbol"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M9.5 12V3.5h17V12M9 26H6a3 3 0 0 1-3-3v-8a3 3 0 0 1 3-3h24a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-3"/><rect x="9" y="20" width="18" height="12.5" rx="1"/><path d="M27 16h1M13.5 24.3h9M13.5 28h6"/></svg></span>
+          <span><strong>2. Формат А4</strong> для любого принтера</span>
+        </li>
+        <li>
+          <span class="benefit-symbol"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 18c-3.3-4.5-5.6-7.4-9.2-7.4A7.2 7.2 0 0 0 2 18a7.2 7.2 0 0 0 6.8 7.4c3.6 0 5.9-2.9 9.2-7.4s5.6-7.4 9.2-7.4A7.2 7.2 0 0 1 34 18a7.2 7.2 0 0 1-6.8 7.4c-3.6 0-5.9-2.9-9.2-7.4Z"/></svg></span>
+          <span><strong>3. Печатайте</strong> неограниченное число раз</span>
+        </li>
+      </ol>
+    </div>
+
+        <section id="catalog" class="wrap catalog section-space" data-filter-section aria-labelledby="catalog-title">
+      <div class="section-head">
+        <h2 id="catalog-title">Избранные наборы</h2>
+        <div class="filters" role="group" aria-label="Виды наборов">
+          <button type="button" data-filter="all" aria-pressed="true">Все</button>
+          <button type="button" data-filter="antistress" aria-pressed="false">Антистресс</button>
+          <button type="button" data-filter="nature" aria-pressed="false">Природа и цветы</button>
+          <button type="button" data-filter="city" aria-pressed="false">Города</button>
+          <button type="button" data-filter="kids" aria-pressed="false">Для детей</button>
+        </div>
+      </div>
+      <div class="product-grid" aria-live="polite">
+        <article class="product" id="p-uyutnye-ulochki" data-kind="city">
+          <div class="cover">
+            <a class="cover-link" href="./products/uyutnye-ulochki.html" aria-label="Посмотреть набор «Уютные улочки»"><img src="./assets/images/streets.webp" width="750" height="1000" loading="lazy" alt="Обложка картины по номерам «Уютные улочки»"></a>
+            <button type="button" class="save" data-save="uyutnye-ulochki" aria-pressed="false" aria-label="Сохранить «Уютные улочки»"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+          </div>
+          <p class="category">Города и путешествия</p>
+          <h3><a href="./products/uyutnye-ulochki.html" style="text-decoration:none;color:inherit;">Уютные улочки</a></h3>
+          <div class="product-meta"><span>30 страниц • PDF А4/А3</span><strong>190 ₽</strong></div>
+          <div class="product-actions">
+            <a class="button primary" href="./products/uyutnye-ulochki.html">Купить PDF</a>
+            <a class="button outline" href="./products/uyutnye-ulochki.html">Подробнее</a>
+          </div>
+        </article>
+        <article class="product" id="p-mayak-na-skale" data-kind="nature">
+          <div class="cover">
+            <a class="cover-link" href="./products/mayak-na-skale.html" aria-label="Посмотреть набор «Маяк на скале»"><img src="./assets/images/cafe.webp" width="750" height="1000" loading="lazy" alt="Обложка картины по номерам «Маяк на скале»"></a>
+            <button type="button" class="save" data-save="mayak-na-skale" aria-pressed="false" aria-label="Сохранить «Маяк на скале»"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+          </div>
+          <p class="category">Природа и цветы</p>
+          <h3><a href="./products/mayak-na-skale.html" style="text-decoration:none;color:inherit;">Маяк на скале</a></h3>
+          <div class="product-meta"><span>18 страниц • PDF А4/А3</span><strong>190 ₽</strong></div>
+          <div class="product-actions">
+            <a class="button primary" href="./products/mayak-na-skale.html">Купить PDF</a>
+            <a class="button outline" href="./products/mayak-na-skale.html">Подробнее</a>
+          </div>
+        </article>
+        <article class="product" id="p-nezhnyy-buket-tsvetov" data-kind="nature">
+          <div class="cover">
+            <a class="cover-link" href="./products/nezhnyy-buket-tsvetov.html" aria-label="Посмотреть набор «Нежный букет цветов»"><img src="./assets/images/paint.webp" width="750" height="1000" loading="lazy" alt="Обложка картины по номерам «Нежный букет цветов»"></a>
+            <button type="button" class="save" data-save="nezhnyy-buket-tsvetov" aria-pressed="false" aria-label="Сохранить «Нежный букет цветов»"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+          </div>
+          <p class="category">Природа и цветы</p>
+          <h3><a href="./products/nezhnyy-buket-tsvetov.html" style="text-decoration:none;color:inherit;">Нежный букет цветов</a></h3>
+          <div class="product-meta"><span>16 страниц • PDF А4/А3</span><strong>190 ₽</strong></div>
+          <div class="product-actions">
+            <a class="button primary" href="./products/nezhnyy-buket-tsvetov.html">Купить PDF</a>
+            <a class="button outline" href="./products/nezhnyy-buket-tsvetov.html">Подробнее</a>
+          </div>
+        </article>
+        <article class="product" id="p-toskanskiy-zakat" data-kind="nature">
+          <div class="cover">
+            <a class="cover-link" href="./products/toskanskiy-zakat.html" aria-label="Посмотреть набор «Тосканский закат»"><img src="./assets/images/home-small.webp" width="750" height="1000" loading="lazy" alt="Обложка картины по номерам «Тосканский закат»"></a>
+            <button type="button" class="save" data-save="toskanskiy-zakat" aria-pressed="false" aria-label="Сохранить «Тосканский закат»"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+          </div>
+          <p class="category">Природа и цветы</p>
+          <h3><a href="./products/toskanskiy-zakat.html" style="text-decoration:none;color:inherit;">Тосканский закат</a></h3>
+          <div class="product-meta"><span>22 страницы • PDF А4/А3</span><strong>190 ₽</strong></div>
+          <div class="product-actions">
+            <a class="button primary" href="./products/toskanskiy-zakat.html">Купить PDF</a>
+            <a class="button outline" href="./products/toskanskiy-zakat.html">Подробнее</a>
+          </div>
+        </article>
+        <article class="product" id="p-ryzhiy-kot-na-podokonnike" data-kind="antistress">
+          <div class="cover">
+            <a class="cover-link" href="./products/ryzhiy-kot-na-podokonnike.html" aria-label="Посмотреть набор «Рыжий кот на подоконнике»"><img src="./assets/images/order.webp" width="750" height="1000" loading="lazy" alt="Обложка картины по номерам «Рыжий кот на подоконнике»"></a>
+            <button type="button" class="save" data-save="ryzhiy-kot-na-podokonnike" aria-pressed="false" aria-label="Сохранить «Рыжий кот на подоконнике»"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+          </div>
+          <p class="category">Антистресс и отдых</p>
+          <h3><a href="./products/ryzhiy-kot-na-podokonnike.html" style="text-decoration:none;color:inherit;">Рыжий кот на подоконнике</a></h3>
+          <div class="product-meta"><span>14 страниц • PDF А4/А3</span><strong>190 ₽</strong></div>
+          <div class="product-actions">
+            <a class="button primary" href="./products/ryzhiy-kot-na-podokonnike.html">Купить PDF</a>
+            <a class="button outline" href="./products/ryzhiy-kot-na-podokonnike.html">Подробнее</a>
+          </div>
+        </article>
+        <article class="product" id="p-lavandovoe-pole-provansa" data-kind="interior">
+          <div class="cover">
+            <a class="cover-link" href="./products/lavandovoe-pole-provansa.html" aria-label="Посмотреть набор «Лавандовое поле Прованса»"><img src="./assets/images/botany-small.webp" width="750" height="1000" loading="lazy" alt="Обложка картины по номерам «Лавандовое поле Прованса»"></a>
+            <button type="button" class="save" data-save="lavandovoe-pole-provansa" aria-pressed="false" aria-label="Сохранить «Лавандовое поле Прованса»"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+          </div>
+          <p class="category">Для интерьера</p>
+          <h3><a href="./products/lavandovoe-pole-provansa.html" style="text-decoration:none;color:inherit;">Лавандовое поле Прованса</a></h3>
+          <div class="product-meta"><span>18 страниц • PDF А4/А3</span><strong>190 ₽</strong></div>
+          <div class="product-actions">
+            <a class="button primary" href="./products/lavandovoe-pole-provansa.html">Купить PDF</a>
+            <a class="button outline" href="./products/lavandovoe-pole-provansa.html">Подробнее</a>
+          </div>
+        </article>
+        <article class="product" id="p-puteshestvie-k-zvezdam" data-kind="kids">
+          <div class="cover">
+            <a class="cover-link" href="./products/puteshestvie-k-zvezdam.html" aria-label="Посмотреть набор «Путешествие к звездам»"><img src="./assets/images/kosmos-1.jpg" width="750" height="1000" loading="lazy" alt="Обложка картины по номерам «Путешествие к звездам»"></a>
+            <button type="button" class="save" data-save="puteshestvie-k-zvezdam" aria-pressed="false" aria-label="Сохранить «Путешествие к звездам»"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+          </div>
+          <p class="category">Для детей</p>
+          <h3><a href="./products/puteshestvie-k-zvezdam.html" style="text-decoration:none;color:inherit;">Путешествие к звездам</a></h3>
+          <div class="product-meta"><span>12 страниц • PDF А4</span><strong>190 ₽</strong></div>
+          <div class="product-actions">
+            <a class="button primary" href="./products/puteshestvie-k-zvezdam.html">Купить PDF</a>
+            <a class="button outline" href="./products/puteshestvie-k-zvezdam.html">Подробнее</a>
+          </div>
+        </article>
+        <article class="product" id="p-ogni-nochnogo-parizha" data-kind="city">
+          <div class="cover">
+            <a class="cover-link" href="./products/ogni-nochnogo-parizha.html" aria-label="Посмотреть набор «Огни ночного Парижа»"><img src="./assets/images/week.webp" width="750" height="1000" loading="lazy" alt="Обложка картины по номерам «Огни ночного Парижа»"></a>
+            <button type="button" class="save" data-save="ogni-nochnogo-parizha" aria-pressed="false" aria-label="Сохранить «Огни ночного Парижа»"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+          </div>
+          <p class="category">Города и путешествия</p>
+          <h3><a href="./products/ogni-nochnogo-parizha.html" style="text-decoration:none;color:inherit;">Огни ночного Парижа</a></h3>
+          <div class="product-meta"><span>20 страниц • PDF А4/А3</span><strong>190 ₽</strong></div>
+          <div class="product-actions">
+            <a class="button primary" href="./products/ogni-nochnogo-parizha.html">Купить PDF</a>
+            <a class="button outline" href="./products/ogni-nochnogo-parizha.html">Подробнее</a>
+          </div>
+        </article>
+      </div>
+      <div style="text-align:center;margin-top:32px;">
+        <a class="button outline" href="./catalog.html" style="display:inline-flex;align-items:center;gap:8px;padding:13px 28px;">Смотреть весь каталог (10 наборов) →</a>
+      </div>
+    </section>
+
+        <section class="popular section-space" aria-labelledby="popular-title">
+      <div class="wrap">
+        <div class="section-head"><h2 id="popular-title">Популярные статьи</h2><a class="text-link" href="./articles.html">Все статьи <svg class="icon arrow" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+        <div class="story-grid">
+          <a class="story-card" href="./articles/kak-splanirovat-nedelyu-i-ostavit-svobodnoe-vremya-dlya-sebya-3-prostyh-shaga.html">
+            <div class="story-picture"><img src="./assets/images/cover-plan.jpg" width="654" height="436" alt="Как спланировать неделю и оставить свободное время для себя: 3 простых шага" loading="lazy"></div>
+            <p class="category">Планирование</p><h3>Как спланировать неделю и оставить свободное время для себя: 3 простых шага</h3>
+          </a>
+          <a class="story-card" href="./articles/kak-vesti-art-dnevnik-kazhdyy-den-3-prostyh-sposoba-nayti-10-minut-na-zarisovki.html">
+            <div class="story-picture"><img src="./assets/images/cover-diary.jpg" width="654" height="436" alt="Как вести арт-дневник каждый день: 3 простых способа найти 10 минут на зарисовки" loading="lazy"></div>
+            <p class="category">Планирование, Антистресс и уют</p><h3>Как вести арт-дневник каждый день: 3 простых способа найти 10 минут на зарисовки</h3>
+          </a>
+          <a class="story-card" href="./articles/kak-organizovat-udobnoe-mesto-dlya-risovaniya-doma-esli-net-otdelnogo-stola.html">
+            <div class="story-picture"><img src="./assets/images/cover-desk.jpg" width="654" height="436" alt="Как организовать удобное место для рисования дома, если нет отдельного стола" loading="lazy"></div>
+            <p class="category">Идеи для дома</p><h3>Как организовать удобное место для рисования дома, если нет отдельного стола</h3>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="wrap how section-space" aria-labelledby="how-title">
+      <div>
+        <h2 id="how-title">Как скачать</h2>
+        <p>Сначала можно попробовать три разные страницы: раскраску, планер и чек-лист.</p>
+        <a href="bonus.html" class="hero-btn-sample" style="display:inline-flex !important;align-items:center !important;justify-content:center !important;gap:10px !important;padding:15px 26px !important;border:1.5px solid #D5CBC0 !important;border-radius:14px !important;background:#FAF8F5 !important;color:#2C2623 !important;font-family:inherit !important;font-size:15px !important;font-weight:500 !important;line-height:1 !important;text-decoration:none !important;white-space:nowrap !important;box-shadow:0 2px 6px rgba(44,38,35,0.05) !important;cursor:pointer !important;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Скачать пробный набор</span></a>
+      </div>
+      <div class="answers">
+        <details open><summary>Как получить PDF после покупки?</summary><p>Выберите набор и нажмите «Купить PDF». Укажите при оплате свой email. Ссылка для скачивания придёт на этот адрес. Если письма не видно, проверьте папку «Спам».</p></details>
+        <details><summary>Как сохранить файл на телефоне?</summary><p>Откройте ссылку в браузере. На iPhone нажмите «Поделиться» и выберите «Сохранить в Файлы». На Android нажмите значок загрузки или выберите «Скачать» в меню браузера. PDF появится в папке загрузок.</p></details>
+        <details><summary>Как распечатать нужные страницы?</summary><p>Откройте сохранённый PDF и выберите «Печать». Укажите номера страниц, бумагу А4 и масштаб «Вписать в область печати». Сперва распечатайте один лист для проверки.</p></details>
+        <details><summary>Сколько раз можно печатать набор?</summary><p>Для личного использования — сколько угодно. Сохраните файл на устройстве, чтобы возвращаться к любимым страницам.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner">
+    <!-- НАЗВАНИЕ СТУДИИ / STUDIO NAME -->
+    <a href="./index.html" class="brand"><img src="./assets/brand.svg" width="44" height="44" alt=""><span>АртСтудия <b>Gerkilop</b></span></a>
+    <nav aria-label="Меню в подвале"><a href="./index.html#catalog">Каталог</a><a href="./articles.html">Статьи</a><a href="./bonus.html">Бесплатно</a><a href="./index.html#how">Как скачать</a></nav>
+    <a class="back-top" href="#top">Наверх <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+    <p class="copyright">© 2026 АртСтудия Gerkilop. Материалы для личного использования.</p>
+  </div></footer>
+</body>
+</html>
