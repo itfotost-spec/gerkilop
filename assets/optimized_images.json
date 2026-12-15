@@ -199,5 +199,20 @@
     "orig_size": 289840,
     "final_size": 119986,
     "saved_kb": 165.9
+  },
+  "img:gift-buket.jpg": {
+    "orig_size": 19598,
+    "final_size": 146323,
+    "saved_kb": 0.0
+  },
+  "img:gift-dvorik.jpg": {
+    "orig_size": 30535,
+    "final_size": 234792,
+    "saved_kb": 0.0
+  },
+  "img:gift-mayak.jpg": {
+    "orig_size": 28361,
+    "final_size": 146072,
+    "saved_kb": 0.0
   }
 }
