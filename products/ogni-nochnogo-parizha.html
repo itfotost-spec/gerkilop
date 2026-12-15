@@ -51,6 +51,15 @@ loadRrweb();
 </head>
 
 <style>
+  
+  .gk-p-media { max-width: 370px; margin: 0 auto; }
+  @media(max-width:768px) { .gk-p-media { max-width: 270px; } }
+  .gk-main-box { position: relative; touch-action: pan-y; }
+  .gk-nav-arr { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: none; background: rgba(255,255,255,0.92); color: #231F1D; font-size: 22px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.18); z-index: 3; }
+  .gk-nav-prev { left: 8px; }
+  .gk-nav-next { right: 8px; }
+  .gk-modal-arr { position: fixed; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; border: none; background: rgba(255,255,255,0.92); color: #231F1D; font-size: 26px; cursor: pointer; z-index: 10001; }
+  .gk-modal-cnt { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); color: #fff; background: rgba(0,0,0,0.65); padding: 6px 14px; border-radius: 20px; font-size: 14px; z-index: 10001; }
   .gk-p-wrap { max-width: 1120px; margin: 120px auto 80px; padding: 0 20px; }
   .gk-p-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
   @media(max-width: 768px) { .gk-p-grid { grid-template-columns: 1fr; gap: 24px; } .gk-p-wrap { margin-top: 96px; } }
@@ -98,8 +107,12 @@ loadRrweb();
 <main class="gk-p-wrap">
   <p style="margin-bottom:18px;"><a href="../catalog.html" style="color:#786f68;text-decoration:none;">← Вернуться в каталог</a></p>
   <div class="gk-p-grid">
-    <div>
-      <div class="gk-main-box" onclick="openZoom()"><img id="gk-main-img" src="../assets/images/parizh-1.jpg" alt="Огни ночного Парижа"></div>
+    <div class="gk-p-media">
+      <div class="gk-main-box" id="gk-main-box" onclick="openZoom()">
+        <button type="button" class="gk-nav-arr gk-nav-prev" onclick="event.stopPropagation();stepImg(-1)" aria-label="Предыдущее фото">‹</button>
+        <img id="gk-main-img" src="../assets/images/parizh-1.jpg" alt="Огни ночного Парижа">
+        <button type="button" class="gk-nav-arr gk-nav-next" onclick="event.stopPropagation();stepImg(1)" aria-label="Следующее фото">›</button>
+      </div>
       <div class="gk-thumbs"><img src="../assets/images/parizh-1.jpg" class="gk-thumb-btn active" onclick="setMainImg(this, this.src)" alt="Лист 1"><img src="../assets/images/parizh-2.jpg" class="gk-thumb-btn" onclick="setMainImg(this, this.src)" alt="Лист 2"><img src="../assets/images/parizh-3.jpg" class="gk-thumb-btn" onclick="setMainImg(this, this.src)" alt="Лист 3"><img src="../assets/images/parizh-4.jpg" class="gk-thumb-btn" onclick="setMainImg(this, this.src)" alt="Лист 4"></div>
     </div>
     <div class="gk-p-info">
@@ -121,68 +134,47 @@ loadRrweb();
     </div>
   </div>
 </main>
-<div class="gk-modal" id="gk-zoom" onclick="if(event.target===this)closeZoom()">
-  <button type="button" class="gk-zoom-close" onclick="closeZoom()" aria-label="Закрыть">&times;</button>
-  <button type="button" class="gk-zoom-nav gk-zoom-prev" id="gk-z-prev" onclick="stepZoom(-1)" aria-label="Предыдущее фото">&#8249;</button>
-  <img id="gk-zoom-img" src="" alt="Увеличенное фото">
-  <button type="button" class="gk-zoom-nav gk-zoom-next" id="gk-z-next" onclick="stepZoom(1)" aria-label="Следующее фото">&#8250;</button>
-  <div class="gk-zoom-counter" id="gk-z-count"></div>
+<div class="gk-modal" id="gk-zoom" onclick="if(event.target===this)this.style.display='none'">
+  <button type="button" class="gk-modal-arr" style="left:16px;" onclick="stepImg(-1)" aria-label="Назад">‹</button>
+  <img id="gk-zoom-img" src="">
+  <button type="button" class="gk-modal-arr" style="right:16px;" onclick="stepImg(1)" aria-label="Вперёд">›</button>
+  <div class="gk-modal-cnt" id="gk-zoom-cnt"></div>
 </div>
 <script>
-let gkImgs = [];
-let gkCurIdx = 0;
-function initGkGallery() {
-  const thumbs = Array.from(document.querySelectorAll('.gk-thumb-btn'));
-  gkImgs = thumbs.length ? thumbs.map(t => t.src) : [document.getElementById('gk-main-img').src];
-  const showNav = gkImgs.length > 1;
-  document.getElementById('gk-z-prev').style.display = showNav ? 'flex' : 'none';
-  document.getElementById('gk-z-next').style.display = showNav ? 'flex' : 'none';
-  document.getElementById('gk-z-count').style.display = showNav ? 'block' : 'none';
-}
-function setMainImg(el, src) {
+let curIdx = 0;
+function getThumbs() { return Array.from(document.querySelectorAll('.gk-thumb-btn')); }
+function showIdx(i) {
+  const ts = getThumbs();
+  if (!ts.length) return;
+  curIdx = (i + ts.length) % ts.length;
+  const src = ts[curIdx].src;
   document.getElementById('gk-main-img').src = src;
-  const thumbs = Array.from(document.querySelectorAll('.gk-thumb-btn'));
-  thumbs.forEach(b => b.classList.remove('active'));
-  el.classList.add('active');
-  gkCurIdx = Math.max(0, thumbs.indexOf(el));
+  document.getElementById('gk-zoom-img').src = src;
+  document.getElementById('gk-zoom-cnt').textContent = (curIdx + 1) + ' / ' + ts.length;
+  ts.forEach((b, k) => b.classList.toggle('active', k === curIdx));
 }
-function updateZoomView() {
-  if (!gkImgs.length) initGkGallery();
-  document.getElementById('gk-zoom-img').src = gkImgs[gkCurIdx];
-  document.getElementById('gk-z-count').textContent = (gkCurIdx + 1) + ' / ' + gkImgs.length;
-  const thumbs = Array.from(document.querySelectorAll('.gk-thumb-btn'));
-  if (thumbs[gkCurIdx]) setMainImg(thumbs[gkCurIdx], gkImgs[gkCurIdx]);
-}
+function setMainImg(el, src) { const ts = getThumbs(); showIdx(Math.max(0, ts.indexOf(el))); }
+function stepImg(d) { showIdx(curIdx + d); }
 function openZoom() {
-  initGkGallery();
-  updateZoomView();
+  const ts = getThumbs();
+  document.getElementById('gk-zoom-img').src = document.getElementById('gk-main-img').src;
+  document.getElementById('gk-zoom-cnt').textContent = ts.length ? ((curIdx + 1) + ' / ' + ts.length) : '';
   document.getElementById('gk-zoom').style.display = 'flex';
 }
-function closeZoom() {
-  document.getElementById('gk-zoom').style.display = 'none';
-}
-function stepZoom(dir) {
-  if (!gkImgs.length) initGkGallery();
-  gkCurIdx = (gkCurIdx + dir + gkImgs.length) % gkImgs.length;
-  updateZoomView();
-}
 document.addEventListener('keydown', e => {
-  const m = document.getElementById('gk-zoom');
-  if (m && m.style.display === 'flex') {
-    if (e.key === 'Escape') closeZoom();
-    if (e.key === 'ArrowRight') stepZoom(1);
-    if (e.key === 'ArrowLeft') stepZoom(-1);
-  }
+  if (document.getElementById('gk-zoom').style.display !== 'flex') return;
+  if (e.key === 'ArrowLeft') stepImg(-1);
+  if (e.key === 'ArrowRight') stepImg(1);
+  if (e.key === 'Escape') document.getElementById('gk-zoom').style.display = 'none';
 });
-let touchStartX = 0;
-const zModal = document.getElementById('gk-zoom');
-if (zModal) {
-  zModal.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, {passive: true});
-  zModal.addEventListener('touchend', e => {
-    const dx = e.changedTouches[0].screenX - touchStartX;
-    if (Math.abs(dx) > 40) stepZoom(dx < 0 ? 1 : -1);
-  }, {passive: true});
+function bindSwipe(el) {
+  if (!el) return;
+  let sx = 0;
+  el.addEventListener('touchstart', e => { sx = e.changedTouches[0].screenX; }, {passive:true});
+  el.addEventListener('touchend', e => { const dx = e.changedTouches[0].screenX - sx; if (Math.abs(dx) > 35) stepImg(dx < 0 ? 1 : -1); }, {passive:true});
 }
+bindSwipe(document.getElementById('gk-main-box'));
+bindSwipe(document.getElementById('gk-zoom'));
 </script>
 <footer class="site-footer"><div class="wrap footer-inner">
     <!-- НАЗВАНИЕ СТУДИИ / STUDIO NAME -->
