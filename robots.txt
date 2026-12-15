@@ -1,2 +1,6 @@
 User-agent: *
+Allow: /
 Disallow: /test/
+Disallow: /_backup_old_root/
+
+Sitemap: https://gerkilop.ru/sitemap.xml
