@@ -103,7 +103,8 @@ def fix_rel_paths(html_chunk, prefix="../"):
 # 1. Страницы товаров
 os.makedirs("products", exist_ok=True)
 for p in products:
-    p_head = fix_rel_paths(head_base).replace("<title>", f"<title>{esc(p['title'])} — ")
+    p_head = fix_rel_paths(head_base).replace("<title>", f"<title>{esc(p['title'])} — Картина по номерам PDF | ")
+    p_head = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(p["short_desc"] or p["title"])}">', p_head, count=1)
     p_header = fix_rel_paths(header_base)
     p_footer = fix_rel_paths(footer_base)
     main_img = p["images"][0] if p["images"][0].startswith("http") else "../" + p["images"][0]
@@ -151,11 +152,15 @@ for p in products:
       <p style="font-size:16px;line-height:1.65;color:#4a443f;">{esc(p['full_desc'] or p['short_desc'])}</p>
       <div class="gk-p-price">{esc(p['price'])} ₽ <span style="font-size:14px;font-weight:400;color:#786f68;">• Цифровой PDF</span></div>
       <a href="{esc(buy_link)}" class="gk-p-buy">Купить и скачать PDF</a>
-      <div class="gk-p-meta">
-        <div><strong>Сложность:</strong> {esc(p['difficulty'])}</div>
-        <div><strong>Состав файла:</strong> {esc(p['pages'])}</div>
-        <div><strong>Формат печати:</strong> А4 (подходит для домашнего принтера)</div>
-        <div><strong>Доставка:</strong> Мгновенно на email сразу после оплаты</div>
+      <div class="gk-p-meta" style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;background:#FAF7F2;border:1px solid #EAE2D7;">
+        <div><span style="display:block;font-size:12px;color:#8A817A;">Сложность</span><strong>{esc(p['difficulty'])}</strong></div>
+        <div><span style="display:block;font-size:12px;color:#8A817A;">Состав комплекта</span><strong>{esc(p['pages'])}</strong></div>
+        <div><span style="display:block;font-size:12px;color:#8A817A;">Формат листов</span><strong>А4 и А3 (2×А4)</strong></div>
+        <div><span style="display:block;font-size:12px;color:#8A817A;">Получение файла</span><strong>На email за 1 минуту</strong></div>
+      </div>
+      <div style="margin-top:16px;padding:14px 16px;background:#fff;border-radius:14px;border:1px solid #EAE2D7;font-size:13.5px;line-height:1.55;color:#5C544D;">
+        <strong style="color:#231F1D;display:block;margin-bottom:4px;">Что внутри PDF-файла:</strong>
+        Схемы с чёткими серыми контурами, таблица оттенков с номерами и контрольный цветной лист-подсказка. Рекомендуем печатать на плотной бумаге 160–200 г/м².
       </div>
     </div>
   </div>
