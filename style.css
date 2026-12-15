@@ -352,3 +352,11 @@ html:has(dialog[open]){overflow:hidden}
   .button,.arrow,.story-picture img,.cover img,.page-strip button,.bonus-previews img,.sheet[open]{animation:none;transition:none}
 }
 @media print{.site-header,.site-footer,.cookie-note,.signup,.to-journal,.inline-product,.tools,.filters,.save,.button{display:none!important}.prose{font-size:12pt}.story-hero{max-height:55mm}.story-figure{break-inside:avoid}h1,h2,h3{break-after:avoid}}
+
+
+/* Выравнивание карточек и цен в каталоге и на главной */
+.product { display: flex !important; flex-direction: column !important; }
+.product h3 { min-height: 2.5em; }
+.product-meta { display: flex !important; align-items: baseline !important; justify-content: space-between !important; gap: 10px !important; margin-top: auto !important; }
+.product-meta span { white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; min-width: 0 !important; }
+.product-meta strong { white-space: nowrap !important; flex-shrink: 0 !important; }
