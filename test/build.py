@@ -573,9 +573,10 @@ new_catalog_sec = """    <section id="catalog" class="wrap catalog section-space
           <p>Выберите цель на ближайший вечер — откроем подборку сюжетов подходящей сложности и палитры.</p>
         </div>
         <div class="gk-quiz-btns">
-          <a href="./catalog.html" class="gk-quiz-btn">Расслабиться после работы<span>Спокойные сюжеты • 18–24 цвета</span></a>
-          <a href="./catalog.html" class="gk-quiz-btn">Украсить комнату в рамку<span>Пейзажи и цветы • формат А4/А3</span></a>
-          <a href="./catalog.html" class="gk-quiz-btn">Занять ребёнка без экрана<span>Крупные контуры • 12–14 цветов</span></a>
+          <a href="./catalog.html?audience=antistress" class="gk-quiz-btn">Расслабиться после работы<span>Спокойные сюжеты • 18–24 цвета</span></a>
+          <a href="./catalog.html?audience=interior" class="gk-quiz-btn">Украсить комнату в рамку<span>Пейзажи и цветы • формат А4/А3</span></a>
+          <a href="./catalog.html?topic=kids" class="gk-quiz-btn">Занять ребёнка без экрана<span>Крупные контуры • 12–14 цветов</span></a>
+          <a href="./catalog.html?topic=city" class="gk-quiz-btn">Прогуляться по уютным улочкам<span>Города и архитектура • 24–25 цветов</span></a>
         </div>
       </div>
     </section>

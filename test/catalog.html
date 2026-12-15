@@ -196,6 +196,20 @@ document.getElementById('gk-reset').addEventListener('click', () => {
   visibleLimit = ITEMS_PER_PAGE;
   renderCatalog();
 });
+const urlParams = new URLSearchParams(window.location.search);
+['audience', 'topic', 'color'].forEach(g => {
+  const val = urlParams.get(g);
+  if (val) {
+    st[g] = val;
+    document.querySelectorAll(`.gk-pill[data-g="${g}"]`).forEach(x => {
+      const isMatch = x.dataset.v === val;
+      x.classList.toggle('active', isMatch);
+      if (isMatch && g === 'audience' && x.dataset.t) {
+        document.getElementById('cat-h1').textContent = x.dataset.t;
+      }
+    });
+  }
+});
 renderCatalog();
 </script>
 <footer class="site-footer"><div class="wrap footer-inner">
