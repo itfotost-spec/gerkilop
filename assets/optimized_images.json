@@ -214,5 +214,185 @@
     "orig_size": 28361,
     "final_size": 28361,
     "saved_kb": 0.0
+  },
+  "img:buket-1.jpg": {
+    "orig_size": 378600,
+    "final_size": 152457,
+    "saved_kb": 220.8
+  },
+  "img:buket-2.jpg": {
+    "orig_size": 325114,
+    "final_size": 132379,
+    "saved_kb": 188.2
+  },
+  "img:buket-3.jpg": {
+    "orig_size": 647342,
+    "final_size": 266817,
+    "saved_kb": 371.6
+  },
+  "img:buket-4.jpg": {
+    "orig_size": 323966,
+    "final_size": 129626,
+    "saved_kb": 189.8
+  },
+  "img:dinozavr-1.jpg": {
+    "orig_size": 468652,
+    "final_size": 182081,
+    "saved_kb": 279.9
+  },
+  "img:dinozavr-2.jpg": {
+    "orig_size": 349982,
+    "final_size": 140329,
+    "saved_kb": 204.7
+  },
+  "img:dinozavr-3.jpg": {
+    "orig_size": 515822,
+    "final_size": 199179,
+    "saved_kb": 309.2
+  },
+  "img:dinozavr-4.jpg": {
+    "orig_size": 308922,
+    "final_size": 124105,
+    "saved_kb": 180.5
+  },
+  "img:edinorog-1.jpg": {
+    "orig_size": 309642,
+    "final_size": 120284,
+    "saved_kb": 184.9
+  },
+  "img:edinorog-2.jpg": {
+    "orig_size": 288916,
+    "final_size": 114109,
+    "saved_kb": 170.7
+  },
+  "img:edinorog-3.jpg": {
+    "orig_size": 295656,
+    "final_size": 114112,
+    "saved_kb": 177.3
+  },
+  "img:edinorog-4.jpg": {
+    "orig_size": 357678,
+    "final_size": 146548,
+    "saved_kb": 206.2
+  },
+  "img:kot-1.jpg": {
+    "orig_size": 375326,
+    "final_size": 150832,
+    "saved_kb": 219.2
+  },
+  "img:kot-2.jpg": {
+    "orig_size": 459094,
+    "final_size": 187763,
+    "saved_kb": 265.0
+  },
+  "img:kot-3.jpg": {
+    "orig_size": 311178,
+    "final_size": 125934,
+    "saved_kb": 180.9
+  },
+  "img:kot-4.jpg": {
+    "orig_size": 455020,
+    "final_size": 180778,
+    "saved_kb": 267.8
+  },
+  "img:lavanda-1.jpg": {
+    "orig_size": 423084,
+    "final_size": 165938,
+    "saved_kb": 251.1
+  },
+  "img:lavanda-2.jpg": {
+    "orig_size": 443678,
+    "final_size": 183321,
+    "saved_kb": 254.3
+  },
+  "img:lavanda-3.jpg": {
+    "orig_size": 448376,
+    "final_size": 179135,
+    "saved_kb": 262.9
+  },
+  "img:lavanda-4.jpg": {
+    "orig_size": 513892,
+    "final_size": 205964,
+    "saved_kb": 300.7
+  },
+  "img:mayak-1.jpg": {
+    "orig_size": 175602,
+    "final_size": 66727,
+    "saved_kb": 106.3
+  },
+  "img:mayak-2.jpg": {
+    "orig_size": 285478,
+    "final_size": 113819,
+    "saved_kb": 167.6
+  },
+  "img:mayak-3.jpg": {
+    "orig_size": 392418,
+    "final_size": 156795,
+    "saved_kb": 230.1
+  },
+  "img:mayak-4.jpg": {
+    "orig_size": 258040,
+    "final_size": 99961,
+    "saved_kb": 154.4
+  },
+  "img:parizh-1.jpg": {
+    "orig_size": 306752,
+    "final_size": 116772,
+    "saved_kb": 185.5
+  },
+  "img:parizh-2.jpg": {
+    "orig_size": 375850,
+    "final_size": 150918,
+    "saved_kb": 219.7
+  },
+  "img:parizh-3.jpg": {
+    "orig_size": 225578,
+    "final_size": 87080,
+    "saved_kb": 135.3
+  },
+  "img:parizh-4.jpg": {
+    "orig_size": 551694,
+    "final_size": 225499,
+    "saved_kb": 318.5
+  },
+  "img:toskana-1.jpg": {
+    "orig_size": 310666,
+    "final_size": 123133,
+    "saved_kb": 183.1
+  },
+  "img:toskana-2.jpg": {
+    "orig_size": 536700,
+    "final_size": 204844,
+    "saved_kb": 324.1
+  },
+  "img:toskana-3.jpg": {
+    "orig_size": 388814,
+    "final_size": 154328,
+    "saved_kb": 229.0
+  },
+  "img:toskana-4.jpg": {
+    "orig_size": 293678,
+    "final_size": 115070,
+    "saved_kb": 174.4
+  },
+  "img:ulochki-1.jpg": {
+    "orig_size": 333954,
+    "final_size": 134131,
+    "saved_kb": 195.1
+  },
+  "img:ulochki-2.jpg": {
+    "orig_size": 402658,
+    "final_size": 166000,
+    "saved_kb": 231.1
+  },
+  "img:ulochki-3.jpg": {
+    "orig_size": 347104,
+    "final_size": 141455,
+    "saved_kb": 200.8
+  },
+  "img:ulochki-4.jpg": {
+    "orig_size": 522218,
+    "final_size": 203028,
+    "saved_kb": 311.7
   }
 }
