@@ -727,7 +727,7 @@ with open("index.html", "w", encoding="utf-8") as f:
     f.write(home_html)
 
 base_url = "https://gerkilop.ru"
-urls = [f"{base_url}/", f"{base_url}/catalog.html", f"{base_url}/articles.html", f"{base_url}/instruktciya.html"]
+urls = [f"{base_url}/", f"{base_url}/catalog.html", f"{base_url}/articles.html", f"{base_url}/instruktciya.html", f"{base_url}/oferta.html", f"{base_url}/privacy.html"]
 for p in products:
     urls.append(f"{base_url}/products/{p['slug']}.html")
 for a in articles:
