@@ -477,7 +477,8 @@ for slug, kind_slug, kind_label in target_slugs:
 total_real = str(len([p for p in products if p["slug"] != "tochno-proverit"]))
 cards_joined = "\n".join(cards_html)
 
-new_catalog_sec = """    <section id="catalog" class="wrap catalog section-space" data-filter-section aria-labelledby="catalog-title">
+new_catalog_sec = """<!-- GK_HOME_BLOCKS_START -->
+    <section id="catalog" class="wrap catalog section-space" data-filter-section aria-labelledby="catalog-title">
       <div class="section-head">
         <h2 id="catalog-title">Избранные наборы</h2>
         <div class="filters" role="group" aria-label="Виды наборов">
@@ -610,10 +611,11 @@ new_catalog_sec = """    <section id="catalog" class="wrap catalog section-space
         </div>
         <a href="./bonus.html" class="gk-trial-cta">Скачать 3 бесплатные страницы</a>
       </div>
-    </section>"""
+    </section>
+<!-- GK_HOME_BLOCKS_END -->"""
 
 home_html = re.sub(
-    r'<section id="catalog"[^>]*>.*?</section>',
+    r'(?:<!-- GK_HOME_BLOCKS_START -->.*?<!-- GK_HOME_BLOCKS_END -->|<section id="catalog"[^>]*>.*?</section>)',
     new_catalog_sec,
     home_html,
     count=1,

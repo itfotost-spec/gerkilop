@@ -32,6 +32,35 @@ loadRrweb();
 })();</script>
   <script data-arena-views="true">(function(){var isTop=false;try{isTop=window.self===window.top;}catch(e){}if(!isTop)return;window.__ARENA_META={generationId:"gpt-6.3-astra-max",tournamentId:"b672f431-cbac-4385-9677-1b7dd7234e02"};var payload={tournamentId:"b672f431-cbac-4385-9677-1b7dd7234e02",modelId:"gpt-6.3-astra-max"};try{var r=document.referrer;if(r){var u=new URL(r);payload.referrerDomain=u.hostname;}}catch(e){}try{var vid=null;try{vid=localStorage.getItem('arena_vid');}catch(e){}if(!vid){vid=typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2)).slice(0,32);try{localStorage.setItem('arena_vid',vid);}catch(e){}}if(vid)payload.viewerId=vid;}catch(e){}try{fetch("https://www.designarena.ai/api/agon/page-views",{"method":"POST","headers":{"Content-Type":"application/json"},"body":JSON.stringify(payload),"keepalive":true});}catch(e){}})();</script>
   <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABB0lEQVR42u3bWw6CUAyE4W7QpbhLt2RifMEFGFGB6dD2J+GV43xEPZc2Yud1u14W5x1ZlzuoDaZa8EMhqoffhdAl/CaEbuH/Quga/ieE7uFXEaaE/4gwGmBa+DcEAADIG/T5uK/eLQG+hXZhyAG2Bs+CkIU/KngGRFQJr0KISuEVCJEdPus5qQCKD5yFEGf/X1c/XwqQ8fWyAmT+WqvGkgBkT6wsAI6Zm2LMqPL2VeOWAzjFTLBLeAAAAMAP4F4lAgAAAN6JkHuXiKkwiyGWw2yIsCXGpijb4hyMcDTG4ejU4/HxBRKUyFAkRZkcAOMBqBYHgIYJWmZomqJtjsZJWmdpnh7YPv8CSnqLD2SXBXcAAAAASUVORK5CYII=">
+<style id="gk-sticky-nav">header.site-header, .site-header { position: sticky !important; top: 0 !important; z-index: 950 !important; background: rgba(250, 247, 242, 0.96) !important; backdrop-filter: blur(10px); border-bottom: 1px solid rgba(0,0,0,0.06); }</style>
+<style id="gk-compact-cat">
+  .gk-grid { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 18px !important; }
+  .gk-card { background: #fff; border-radius: 16px !important; overflow: hidden; border: 1px solid #EAE2D7; display: flex; flex-direction: column; }
+  .gk-card-img { position: relative; display: block; aspect-ratio: 3/4 !important; overflow: hidden; background: #f5efe6; }
+  .gk-card-img img { width: 100% !important; height: 100% !important; object-fit: cover !important; display: block; }
+  .gk-card-badge { position: absolute; top: 8px; left: 8px; background: rgba(255,255,255,0.92); color: #231F1D; font-size: 10px !important; font-weight: 700; padding: 3px 8px !important; border-radius: 99px; }
+  .gk-card-body { padding: 12px !important; display: flex; flex-direction: column; flex: 1; }
+  .gk-card-body h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 16px !important; line-height: 1.25 !important; margin: 0 0 6px !important; color: #231F1D; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .gk-card-body p { font-size: 12px !important; line-height: 1.4 !important; color: #6E665F; margin: 0 0 10px !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; flex: 1; }
+  .gk-card-foot { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+  .gk-card-foot strong { font-size: 16px !important; color: #231F1D !important; }
+  .gk-card-foot > div { display: grid !important; grid-template-columns: 1fr 1fr; gap: 6px !important; width: 100%; }
+  .gk-btn-buy, .gk-btn-more { text-align: center; padding: 8px 6px !important; border-radius: 10px !important; font-size: 12px !important; font-weight: 700; text-decoration: none; }
+  .gk-btn-buy { background: #C86D51; color: #fff !important; }
+  .gk-btn-more { background: #F4EBE4; color: #231F1D !important; }
+  @media (max-width: 960px) {
+    .gk-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 14px !important; }
+  }
+  @media (max-width: 640px) {
+    .gk-cat-wrap { margin-top: 24px !important; padding: 0 12px !important; }
+    .gk-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+    .gk-card-body { padding: 10px !important; }
+    .gk-card-body h3 { font-size: 14px !important; }
+    .gk-card-body p { display: none !important; }
+    .gk-card-foot > div { grid-template-columns: 1fr !important; gap: 5px !important; }
+    .gk-btn-buy, .gk-btn-more { padding: 8px 8px !important; font-size: 12px !important; }
+  }
+</style>
 </head>
 
 <style>
@@ -70,6 +99,7 @@ loadRrweb();
       <!-- НАЗВАНИЕ СТУДИИ: замените здесь и в подвале всех страниц / STUDIO NAME: edit in each header and footer -->
       <a href="./index.html" class="brand"><img src="./assets/brand.svg" width="44" height="44" alt=""><span>АртСтудия <b>Gerkilop</b></span></a>
       <nav class="top-nav" id="navigation" aria-label="Основное меню">
+        <a href="./index.html">Главная</a>
         <a href="catalog.html">Каталог</a>
         <a href="./articles.html">Статьи</a>
         <a href="./bonus.html">Бесплатно</a>
