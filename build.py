@@ -8,35 +8,7 @@ def _fix_article_final(html_str, arts):
         return m.group(2)
     html_str = _re_art.sub(r'\[\[статья:(\d+)\|([^\]]+)\]\]', _rep, html_str)
     fix_css = '<style>.gk-promo-btn, .gk-lead-btn, a.gk-promo-btn, a.gk-lead-btn { color: #ffffff !important; text-decoration: none !important; }</style>'
-    return html_str.replace('<style id="gk-mobile-meta-fix">
-  @media (max-width: 640px) {
-    .gk-grid .product-meta, .grid .product-meta {
-      flex-direction: column !important;
-      align-items: center !important;
-      justify-content: center !important;
-      text-align: center !important;
-      gap: 4px !important;
-    }
-    .gk-grid .product-meta span, .grid .product-meta span {
-      white-space: normal !important;
-      overflow: visible !important;
-      text-overflow: clip !important;
-      text-align: center !important;
-      width: 100% !important;
-      font-size: 12px !important;
-      line-height: 1.3 !important;
-    }
-    .gk-grid .product-meta strong, .grid .product-meta strong {
-      display: block !important;
-      width: 100% !important;
-      text-align: center !important;
-      font-size: 16px !important;
-      margin-top: 2px !important;
-    }
-  }
-</style>
-</head>', fix_css + '</head>')
-
+    return html_str.replace("</head>", fix_css + "</head>")
 
 import re as _re_l
 def _linkify_articles(txt, arts):

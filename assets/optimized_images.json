@@ -394,5 +394,15 @@
     "orig_size": 522218,
     "final_size": 203028,
     "saved_kb": 311.7
+  },
+  "img:cat-guide.jpg": {
+    "orig_size": 380452,
+    "final_size": 156944,
+    "saved_kb": 218.3
+  },
+  "img:cover-cat.jpg": {
+    "orig_size": 341832,
+    "final_size": 140067,
+    "saved_kb": 197.0
   }
 }
