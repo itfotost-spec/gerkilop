@@ -40,3 +40,5 @@ articles-backup.html
 __pycache__/
 eslint.config.js
 vercel.json
+!build.py
+!build.py
