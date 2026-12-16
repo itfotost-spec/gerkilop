@@ -704,6 +704,9 @@ if pop_articles:
         <div class="story-grid">
 """ + cards_art_joined + """
         </div>
+        <div style="text-align:center;margin-top:28px;">
+          <a class="button outline" href="./articles.html" style="display:inline-flex;align-items:center;gap:8px;padding:13px 28px;">Смотреть все статьи (""" + str(len(articles)) + """ """ + ("статья" if len(articles)%10==1 and len(articles)%100!=11 else ("статьи" if 2<=len(articles)%10<=4 and not 12<=len(articles)%100<=14 else "статей")) + """) &rarr;</a>
+        </div>
       </div>
     </section>"""
     home_html = re.sub(
