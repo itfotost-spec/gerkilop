@@ -421,7 +421,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // === YOOKASSA CHECKOUT MODAL ===
 (function() {
-  const KASSA_API = 'https://script.google.com/macros/s/AKfycbzCRyCKrjIzT3dyo-85bls4m1uJJHSSaXYTA5EWc6TLjBYFgumJPBa0651p9kq59mKyqg/exec';
+  const KASSA_API = 'https://script.google.com/macros/s/AKfycbxqdFIzO6-sQly4tDzEdrRaRBXTKb6HYUf5jxVxjsV8iO4gtd_TUC-iUugXWIuPG_ulzQ/exec';
   if (document.getElementById('gk-pay-modal')) return;
 
   const modal = document.createElement('div');
