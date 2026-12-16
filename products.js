@@ -122,7 +122,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "puteshestvie-k-zvezdam",
     "title": "Путешествие к звездам",
-    "price": "20",
+    "price": "10",
     "badge": "Для детей • 12 цветов",
     "audience": "boys",
     "topic": "kids",
