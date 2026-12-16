@@ -106,17 +106,50 @@
       <section class="gk-ins-box" aria-labelledby="bonus-question">
         <h2 id="bonus-question">Куда отправить PDF-файл?</h2>
         <p style="font-size:14.5px;color:#5C544D;line-height:1.55;margin:0;">Материалы придут на почту автоматически через 1 минуту — без оплаты для читателей и покупателей.</p>
-        <form id="estis-form" class="gk-ins-form" action="https://estismail.com" method="post" target="_blank">
-          <input type="hidden" name="estis_form" value="nYe3EQtricEU">
-          <input type="text" name="estis_hp" value="" style="display:none" tabindex="-1" autocomplete="off">
-          <input type="text" name="name" placeholder="Ваше имя" autocomplete="name" required>
-          <input type="email" name="email" placeholder="Ваш email" autocomplete="email" required>
+        <form id="gk-lead-form" class="gk-ins-form">
+          <input type="text" id="gk-lead-name" placeholder="Ваше имя" autocomplete="name" required>
+          <input type="email" id="gk-lead-email" placeholder="Ваш email" autocomplete="email" required>
           <label style="display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:#5C544D;line-height:1.45;cursor:pointer;">
             <input type="checkbox" required style="margin-top:3px;accent-color:#C86D51;">
             <span>Согласен на обработку данных (<a href="./privacy.html" style="color:#C86D51;">Политика</a>) и получение писем и рекламных материалов от АртСтудии Gerkilop</span>
           </label>
-          <button type="submit">Получить инструкцию и 3 схемы →</button>
+          <button type="submit" id="gk-lead-btn">Получить инструкцию и 3 схемы →</button>
+          <p id="gk-lead-msg" style="display:none;font-size:14px;font-weight:600;color:#2E6F40;margin:4px 0 0;text-align:center;"></p>
         </form>
+        <script>
+        document.getElementById('gk-lead-form').addEventListener('submit', async function(e) {
+          e.preventDefault();
+          const btn = document.getElementById('gk-lead-btn');
+          const msg = document.getElementById('gk-lead-msg');
+          const name = document.getElementById('gk-lead-name').value.trim();
+          const email = document.getElementById('gk-lead-email').value.trim();
+          btn.disabled = true;
+          btn.textContent = 'Отправляем материалы...';
+          msg.style.display = 'none';
+          try {
+            const r = await fetch('https://google.comAKfycbzCRyCKrjIzT3dyo-85bls4m1uJJHSSaXYTA5EWc6TLjBYFgumJPBa0651p9kq59mKyqg/exec', {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ action: 'lead_instruction', name: name, email: email })
+            });
+            const d = await r.json();
+            if (d.ok) {
+              msg.style.color = '#2E6F40';
+              msg.textContent = 'Готово! Инструкция и 3 схемы отправлены на ' + email + '.';
+              msg.style.display = 'block';
+              btn.textContent = 'Отправлено ✓';
+            } else {
+              throw new Error(d.error || 'Ошибка отправки');
+            }
+          } catch (err) {
+            msg.style.color = '#B9382C';
+            msg.textContent = 'Не удалось отправить: ' + err.message;
+            msg.style.display = 'block';
+            btn.disabled = false;
+            btn.textContent = 'Получить инструкцию и 3 схемы →';
+          }
+        });
+        </script>
         <p style="font-size:12px;color:#8A817A;margin:12px 0 0;line-height:1.45;">Файлы придут в формате PDF — их удобно открыть с телефона и распечатать дома на обычной бумаге А4.</p>
       </section>
     </div>
