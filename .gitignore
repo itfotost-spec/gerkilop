@@ -27,3 +27,16 @@ dist-ssr
 __pycache__/
 eslint.config.js
 vercel.json
+
+# Локальная документация, скрипты, кэш и бэкапы
+PROJECT_CONTEXT.md
+GERKILOP_WEBSITE_SEO_SKILL.md
+*.py
+_backup_old_root/
+test/
+article-sample.html
+articles-backup.html
+.DS_Store
+__pycache__/
+eslint.config.js
+vercel.json
