@@ -8,3 +8,4 @@ Disallow: /article-sample.html
 Disallow: /articles-backup.html
 
 Sitemap: https://gerkilop.ru/sitemap.xml
+Disallow: /instruktciya.html
