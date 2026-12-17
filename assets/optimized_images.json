@@ -474,5 +474,185 @@
     "orig_size": 360522,
     "final_size": 150336,
     "saved_kb": 205.3
+  },
+  "img:gornoe-ozero-na-rassvete-1.jpg": {
+    "orig_size": 476086,
+    "final_size": 200833,
+    "saved_kb": 268.8
+  },
+  "img:gornoe-ozero-na-rassvete-2.jpg": {
+    "orig_size": 426366,
+    "final_size": 177565,
+    "saved_kb": 243.0
+  },
+  "img:gornoe-ozero-na-rassvete-3.jpg": {
+    "orig_size": 236926,
+    "final_size": 92369,
+    "saved_kb": 141.2
+  },
+  "img:gornoe-ozero-na-rassvete-4.jpg": {
+    "orig_size": 478914,
+    "final_size": 196933,
+    "saved_kb": 275.4
+  },
+  "img:lesnye-lisichki-1.jpg": {
+    "orig_size": 547100,
+    "final_size": 226042,
+    "saved_kb": 313.5
+  },
+  "img:lesnye-lisichki-2.jpg": {
+    "orig_size": 635336,
+    "final_size": 244053,
+    "saved_kb": 382.1
+  },
+  "img:lesnye-lisichki-3.jpg": {
+    "orig_size": 542392,
+    "final_size": 218082,
+    "saved_kb": 316.7
+  },
+  "img:lesnye-lisichki-4.jpg": {
+    "orig_size": 466254,
+    "final_size": 184012,
+    "saved_kb": 275.6
+  },
+  "img:piony-i-sadovye-rozy-1.jpg": {
+    "orig_size": 525272,
+    "final_size": 220094,
+    "saved_kb": 298.0
+  },
+  "img:piony-i-sadovye-rozy-2.jpg": {
+    "orig_size": 399762,
+    "final_size": 163181,
+    "saved_kb": 231.0
+  },
+  "img:piony-i-sadovye-rozy-3.jpg": {
+    "orig_size": 417280,
+    "final_size": 167688,
+    "saved_kb": 243.7
+  },
+  "img:piony-i-sadovye-rozy-4.jpg": {
+    "orig_size": 619540,
+    "final_size": 256165,
+    "saved_kb": 354.9
+  },
+  "img:polevye-maki-i-romashki-1.jpg": {
+    "orig_size": 531634,
+    "final_size": 219011,
+    "saved_kb": 305.3
+  },
+  "img:polevye-maki-i-romashki-2.jpg": {
+    "orig_size": 545302,
+    "final_size": 210207,
+    "saved_kb": 327.2
+  },
+  "img:polevye-maki-i-romashki-3.jpg": {
+    "orig_size": 516892,
+    "final_size": 208858,
+    "saved_kb": 300.8
+  },
+  "img:polevye-maki-i-romashki-4.jpg": {
+    "orig_size": 488108,
+    "final_size": 188156,
+    "saved_kb": 292.9
+  },
+  "img:safari-i-dobrye-zveryata-1.jpg": {
+    "orig_size": 475396,
+    "final_size": 199192,
+    "saved_kb": 269.7
+  },
+  "img:safari-i-dobrye-zveryata-2.jpg": {
+    "orig_size": 455374,
+    "final_size": 180625,
+    "saved_kb": 268.3
+  },
+  "img:safari-i-dobrye-zveryata-3.jpg": {
+    "orig_size": 543826,
+    "final_size": 214381,
+    "saved_kb": 321.7
+  },
+  "img:safari-i-dobrye-zveryata-4.jpg": {
+    "orig_size": 350516,
+    "final_size": 140893,
+    "saved_kb": 204.7
+  },
+  "img:skandinavskiy-uyut-1.jpg": {
+    "orig_size": 530220,
+    "final_size": 223970,
+    "saved_kb": 299.1
+  },
+  "img:skandinavskiy-uyut-2.jpg": {
+    "orig_size": 361126,
+    "final_size": 145495,
+    "saved_kb": 210.6
+  },
+  "img:skandinavskiy-uyut-3.jpg": {
+    "orig_size": 404580,
+    "final_size": 169943,
+    "saved_kb": 229.1
+  },
+  "img:skandinavskiy-uyut-4.jpg": {
+    "orig_size": 330784,
+    "final_size": 133512,
+    "saved_kb": 192.6
+  },
+  "img:sovy-i-lesnye-ptitsy-1.jpg": {
+    "orig_size": 494422,
+    "final_size": 208001,
+    "saved_kb": 279.7
+  },
+  "img:sovy-i-lesnye-ptitsy-2.jpg": {
+    "orig_size": 645260,
+    "final_size": 252406,
+    "saved_kb": 383.6
+  },
+  "img:sovy-i-lesnye-ptitsy-3.jpg": {
+    "orig_size": 619650,
+    "final_size": 250622,
+    "saved_kb": 360.4
+  },
+  "img:sovy-i-lesnye-ptitsy-4.jpg": {
+    "orig_size": 417006,
+    "final_size": 171690,
+    "saved_kb": 239.6
+  },
+  "img:venetsiya-kanaly-i-mostiki-1.jpg": {
+    "orig_size": 480740,
+    "final_size": 200649,
+    "saved_kb": 273.5
+  },
+  "img:venetsiya-kanaly-i-mostiki-2.jpg": {
+    "orig_size": 549016,
+    "final_size": 225782,
+    "saved_kb": 315.7
+  },
+  "img:venetsiya-kanaly-i-mostiki-3.jpg": {
+    "orig_size": 544662,
+    "final_size": 219027,
+    "saved_kb": 318.0
+  },
+  "img:venetsiya-kanaly-i-mostiki-4.jpg": {
+    "orig_size": 504518,
+    "final_size": 204111,
+    "saved_kb": 293.4
+  },
+  "img:volshebnyy-podvodnyy-mir-1.jpg": {
+    "orig_size": 480732,
+    "final_size": 201820,
+    "saved_kb": 272.4
+  },
+  "img:volshebnyy-podvodnyy-mir-2.jpg": {
+    "orig_size": 639344,
+    "final_size": 242933,
+    "saved_kb": 387.1
+  },
+  "img:volshebnyy-podvodnyy-mir-3.jpg": {
+    "orig_size": 652814,
+    "final_size": 253970,
+    "saved_kb": 389.5
+  },
+  "img:volshebnyy-podvodnyy-mir-4.jpg": {
+    "orig_size": 653784,
+    "final_size": 258272,
+    "saved_kb": 386.2
   }
 }
