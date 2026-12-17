@@ -198,5 +198,25 @@ window.GK_PRODUCTS = [
       "assets/images/parizh-4.jpg"
     ],
     "buy_url": "bonus.html"
+  },
+  {
+    "slug": "zimniy-domik-v-lesu",
+    "title": "Зимний домик в лесу",
+    "price": "290",
+    "badge": "PDF А4/А3 • 22 цвета",
+    "audience": "antistress interior",
+    "topic": "nature",
+    "color": "cool",
+    "difficulty": "Средняя",
+    "pages": "14 страниц PDF А4",
+    "short_desc": "Уютный заснеженный домик с тёплым светом в окнах среди хвойного леса. Атмосферный зимний сюжет для спокойных вечеров и оформления интерьера.",
+    "full_desc": "Набор для раскрашивания по номерам «Зимний домик в лесу» в формате PDF для самостоятельной печати на домашнем принтере. Внутри: схемы формата А4 и увеличенный вариант А3 (на двух листах со стыковкой), чёткие серые контуры, 22 гармоничных зимних оттенка, таблица номеров и контрольный цветной лист-подсказка.",
+    "images": [
+      "assets/images/zimniy-domik-v-lesu-1.jpg",
+      "assets/images/zimniy-domik-v-lesu-2.jpg",
+      "assets/images/zimniy-domik-v-lesu-3.jpg",
+      "assets/images/zimniy-domik-v-lesu-4.jpg"
+    ],
+    "buy_url": "instruktciya.html"
   }
 ];

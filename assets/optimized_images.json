@@ -454,5 +454,25 @@
     "orig_size": 478682,
     "final_size": 196585,
     "saved_kb": 275.5
+  },
+  "img:zimniy-domik-v-lesu-1.jpg": {
+    "orig_size": 466950,
+    "final_size": 197257,
+    "saved_kb": 263.4
+  },
+  "img:zimniy-domik-v-lesu-2.jpg": {
+    "orig_size": 461526,
+    "final_size": 190272,
+    "saved_kb": 264.9
+  },
+  "img:zimniy-domik-v-lesu-3.jpg": {
+    "orig_size": 720858,
+    "final_size": 308022,
+    "saved_kb": 403.2
+  },
+  "img:zimniy-domik-v-lesu-4.jpg": {
+    "orig_size": 360522,
+    "final_size": 150336,
+    "saved_kb": 205.3
   }
 }
