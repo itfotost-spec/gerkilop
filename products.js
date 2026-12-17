@@ -218,5 +218,25 @@ window.GK_PRODUCTS = [
       "assets/images/zimniy-domik-v-lesu-4.jpg"
     ],
     "buy_url": "instruktciya.html"
+  },
+  {
+    "slug": "mandaly-izobiliya",
+    "title": "Мандалы изобилия — антистресс-раскраски А4",
+    "price": "35",
+    "badge": "Для бумаги и планшета",
+    "audience": "antistress interior",
+    "topic": "abstraction",
+    "color": "warm",
+    "difficulty": "Лёгкая",
+    "pages": "9",
+    "short_desc": "9 контурных мандал формата А4 с поддерживающими фразами для спокойного вечернего отдыха, печати на бумаге или рисования на планшете.",
+    "full_desc": "Серия «Мандалы изобилия» создана для мягкой перезагрузки после насыщенного дня. Внутри PDF-альбома вас ждут 9 детализированных симметричных узоров формата А4 с поддерживающими фразами для фокуса и внутреннего спокойствия. Листы можно распечатать дома на плотной бумаге для раскрашивания карандашами, маркерами или гуашью, а также загрузить в iPad или планшет (Procreate, Infinite Painter). Файл приходит на электронную почту сразу после оплаты.",
+    "images": [
+      "assets/images/mandaly-izobiliya-1.jpg",
+      "assets/images/mandaly-izobiliya-2.jpg",
+      "assets/images/mandaly-izobiliya-3.jpg",
+      "assets/images/mandaly-izobiliya-4.jpg"
+    ],
+    "buy_url": "instruktciya.html"
   }
 ];

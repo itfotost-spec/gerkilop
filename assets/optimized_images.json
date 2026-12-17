@@ -654,5 +654,25 @@
     "orig_size": 653784,
     "final_size": 258272,
     "saved_kb": 386.2
+  },
+  "img:mandaly-izobiliya-1.jpg .jpeg": {
+    "orig_size": 529888,
+    "final_size": 222990,
+    "saved_kb": 299.7
+  },
+  "img:mandaly-izobiliya-2.jpg": {
+    "orig_size": 622916,
+    "final_size": 250327,
+    "saved_kb": 363.9
+  },
+  "img:mandaly-izobiliya-3.jpg": {
+    "orig_size": 624814,
+    "final_size": 262514,
+    "saved_kb": 353.8
+  },
+  "img:mandaly-izobiliya-4.jpg": {
+    "orig_size": 220028,
+    "final_size": 125911,
+    "saved_kb": 91.9
   }
 }
