@@ -2,7 +2,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "uyutnye-ulochki",
     "title": "Уютные улочки",
-    "price": "149",
+    "price": "49",
     "badge": "Хит • 24 цвета",
     "audience": "antistress interior",
     "topic": "city",
@@ -202,7 +202,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "zimniy-domik-v-lesu",
     "title": "Зимний домик в лесу",
-    "price": "290",
+    "price": "25",
     "badge": "PDF А4/А3 • 22 цвета",
     "audience": "antistress interior",
     "topic": "nature",
