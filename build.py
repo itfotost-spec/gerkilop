@@ -720,6 +720,20 @@ if pop_articles:
 with open("index.html", "w", encoding="utf-8") as f:
     f.write(home_html)
 
+
+import glob
+valid_p = {f"products/{p["slug"]}.html" for p in products}
+for old_p in glob.glob("products/*.html"):
+    if old_p not in valid_p:
+        os.remove(old_p)
+        print("Удалён неактуальный товар:", old_p)
+
+valid_a = {f"articles/{a["slug"]}.html" for a in articles}
+for old_a in glob.glob("articles/*.html"):
+    if old_a not in valid_a:
+        os.remove(old_a)
+        print("Удалена неактуальная статья:", old_a)
+
 base_url = "https://gerkilop.ru"
 urls = [f"{base_url}/", f"{base_url}/catalog.html", f"{base_url}/articles.html"]
 for p in products:
