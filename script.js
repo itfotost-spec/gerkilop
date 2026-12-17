@@ -4,9 +4,9 @@
   const one = (selector, root = document) => root.querySelector(selector);
   const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
-  // ОПЛАТА / PAYMENT. Можно один раз вставить ссылки Prodamus между кавычками ниже
+  // ОПЛАТА / PAYMENT. Можно один раз вставить ссылки ЮKassa между кавычками ниже
   // или заменить href="#payment" у меток <!-- PRODUMUS LINK --> в HTML.
-  // Set Prodamus URLs here for all pages or change individual href values at the HTML markers.
+  // Set YooKassa URLs here for all pages or change individual href values at the HTML markers.
   // An empty URL opens a local sample instead of imitating checkout.
   const paymentLinks = { streets: '', week: '', order: '', paint: '' };
 
