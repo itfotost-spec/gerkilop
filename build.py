@@ -1,3 +1,15 @@
+from datetime import datetime, timezone, timedelta
+
+def is_published(row):
+    pub = str(row.get("publish_date", "")).strip()
+    if not pub:
+        return True
+    try:
+        msk_now = datetime.now(timezone(timedelta(hours=3))).strftime("%Y-%m-%d")
+        return pub <= msk_now
+    except Exception:
+        return True
+
 
 import re as _re_art
 def _fix_article_final(html_str, arts):
@@ -57,7 +69,7 @@ products = []
 for row in raw_products:
     slug = (row.get("slug") or "").strip()
     title = (row.get("title") or "").strip()
-    if not slug or not title:
+    if not slug or not title or not is_published(row):
         continue
     imgs = [x for x in [(row.get(f"img_{i}") or "").strip() for i in range(1, 5)] if x] or ["assets/images/streets.webp"]
     aud = " ".join([x.strip() for x in (row.get("audience") or "").split(",") if x.strip()])
@@ -230,7 +242,7 @@ articles = []
 for row in raw_articles:
     slug = (row.get("slug") or "").strip()
     title = (row.get("title") or "").strip()
-    if not slug or not title:
+    if not slug or not title or not is_published(row):
         continue
     rel_slugs = [x.strip() for x in (row.get("related_slug") or "").split(",") if x.strip()]
     articles.append({

@@ -43,3 +43,4 @@ vercel.json
 !build.py
 !build.py
 pinterest_bot/
+exports/

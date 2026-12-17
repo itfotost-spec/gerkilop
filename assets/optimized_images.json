@@ -404,5 +404,55 @@
     "orig_size": 341832,
     "final_size": 140067,
     "saved_kb": 197.0
+  },
+  "img:cover-family.jpg": {
+    "orig_size": 244376,
+    "final_size": 99030,
+    "saved_kb": 141.9
+  },
+  "img:cover-flowers.jpg": {
+    "orig_size": 298438,
+    "final_size": 119148,
+    "saved_kb": 175.1
+  },
+  "img:cover-kids-learn.jpg": {
+    "orig_size": 286280,
+    "final_size": 117449,
+    "saved_kb": 164.9
+  },
+  "img:cover-numbers.jpg": {
+    "orig_size": 407036,
+    "final_size": 170375,
+    "saved_kb": 231.1
+  },
+  "img:cover-print.jpg": {
+    "orig_size": 222256,
+    "final_size": 88575,
+    "saved_kb": 130.5
+  },
+  "img:cover-provence.jpg": {
+    "orig_size": 356004,
+    "final_size": 139586,
+    "saved_kb": 211.3
+  },
+  "img:cover-sea.jpg": {
+    "orig_size": 364868,
+    "final_size": 149481,
+    "saved_kb": 210.3
+  },
+  "img:cover-space.jpg": {
+    "orig_size": 342956,
+    "final_size": 136062,
+    "saved_kb": 202.0
+  },
+  "img:cover-streets.jpg": {
+    "orig_size": 473254,
+    "final_size": 186793,
+    "saved_kb": 279.7
+  },
+  "img:cover-tools.jpg": {
+    "orig_size": 478682,
+    "final_size": 196585,
+    "saved_kb": 275.5
   }
 }
