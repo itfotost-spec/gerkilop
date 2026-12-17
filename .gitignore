@@ -42,3 +42,4 @@ eslint.config.js
 vercel.json
 !build.py
 !build.py
+pinterest_bot/
