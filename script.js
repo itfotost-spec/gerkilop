@@ -439,6 +439,10 @@ document.addEventListener('DOMContentLoaded', () => {
           <input type="checkbox" required style="margin-top:2px;accent-color:#C86D51;">
           <span>Согласен с условиями <a href="/oferta.html" target="_blank" style="color:#C86D51;">Публичной оферты</a> и <a href="/privacy.html" target="_blank" style="color:#C86D51;">Политикой конфиденциальности</a></span>
         </label>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#5C544D;line-height:1.4;cursor:pointer;">
+        <input type="checkbox" id="gk-pay-marketing" style="margin-top:2px;accent-color:#C86D51;">
+        <span>Согласен получать письма о новых раскрасках, акциях и скидках АртСтудии Gerkilop</span>
+      </label>
         <button type="submit" id="gk-pay-submit" style="width:100%;padding:15px 20px;border-radius:14px;border:none;background:#C86D51;color:#fff;font-weight:700;font-size:16px;cursor:pointer;">Перейти к оплате в ЮKassa →</button>
         <p id="gk-pay-err" style="display:none;color:#B9382C;font-size:13px;margin:0;text-align:center;"></p>
       </form>
@@ -490,7 +494,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const resp = await fetch(KASSA_API, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'create_payment', slug: currentSlug, email: email })
+        body: JSON.stringify({ action: 'create_payment', slug: currentSlug, email: email, marketing_consent: document.getElementById('gk-pay-marketing')?.checked || false })
       });
       const data = await resp.json();
       if (data.confirmation_url) {
