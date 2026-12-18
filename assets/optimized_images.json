@@ -679,5 +679,10 @@
     "orig_size": 222990,
     "final_size": 222990,
     "saved_kb": 0.0
+  },
+  "img:cover-tablet.jpg": {
+    "orig_size": 344054,
+    "final_size": 143783,
+    "saved_kb": 195.6
   }
 }
