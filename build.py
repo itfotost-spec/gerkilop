@@ -278,7 +278,7 @@ def build_inline_product_box(mp):
     <p>{esc(mp['short_desc'])}</p>
     <div class="gk-inline-actions">
       <a href="{prod_url}" class="gk-btn-primary">Подробнее о наборе</a>
-      <a href="{buy_href}" class="gk-btn-outline">Купить за {esc(mp['price'])} ₽</a>
+      <a href="{prod_url}" class="gk-btn-outline gk-btn-buy">Купить за {esc(mp['price'])} ₽</a>
     </div>
   </div>
 </div>'''
