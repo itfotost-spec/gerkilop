@@ -17,7 +17,7 @@ window.GK_PRODUCTS = [
       "assets/images/ulochki-3.jpg",
       "assets/images/ulochki-4.jpg"
     ],
-    "buy_url": "bonus.html"
+    "buy_url": "instruktciya.html"
   },
   {
     "slug": "mayak-na-skale",
@@ -37,7 +37,7 @@ window.GK_PRODUCTS = [
       "assets/images/mayak-3.jpg",
       "assets/images/mayak-4.jpg"
     ],
-    "buy_url": "bonus.html"
+    "buy_url": "instruktciya.html"
   },
   {
     "slug": "nezhnyy-buket-tsvetov",
@@ -57,7 +57,7 @@ window.GK_PRODUCTS = [
       "assets/images/buket-3.jpg",
       "assets/images/buket-4.jpg"
     ],
-    "buy_url": "bonus.html"
+    "buy_url": "instruktciya.html"
   },
   {
     "slug": "toskanskiy-zakat",
@@ -77,7 +77,7 @@ window.GK_PRODUCTS = [
       "assets/images/toskana-3.jpg",
       "assets/images/toskana-4.jpg"
     ],
-    "buy_url": "bonus.html"
+    "buy_url": "instruktciya.html"
   },
   {
     "slug": "ryzhiy-kot-na-podokonnike",
@@ -97,7 +97,7 @@ window.GK_PRODUCTS = [
       "assets/images/kot-3.jpg",
       "assets/images/kot-4.jpg"
     ],
-    "buy_url": "bonus.html"
+    "buy_url": "instruktciya.html"
   },
   {
     "slug": "lavandovoe-pole-provansa",
@@ -117,7 +117,7 @@ window.GK_PRODUCTS = [
       "assets/images/lavanda-3.jpg",
       "assets/images/lavanda-4.jpg"
     ],
-    "buy_url": "bonus.html"
+    "buy_url": "instruktciya.html"
   },
   {
     "slug": "puteshestvie-k-zvezdam",
@@ -137,7 +137,7 @@ window.GK_PRODUCTS = [
       "assets/images/kosmos-3.jpg",
       "assets/images/kosmos-4.jpg"
     ],
-    "buy_url": "bonus.html"
+    "buy_url": "instruktciya.html"
   },
   {
     "slug": "volshebnyy-edinorog",
@@ -157,7 +157,7 @@ window.GK_PRODUCTS = [
       "assets/images/edinorog-3.jpg",
       "assets/images/edinorog-4.jpg"
     ],
-    "buy_url": "bonus.html"
+    "buy_url": "instruktciya.html"
   },
   {
     "slug": "zateryannyy-mir-dinozavrov",
@@ -177,7 +177,7 @@ window.GK_PRODUCTS = [
       "assets/images/dinozavr-3.jpg",
       "assets/images/dinozavr-4.jpg"
     ],
-    "buy_url": "bonus.html"
+    "buy_url": "instruktciya.html"
   },
   {
     "slug": "ogni-nochnogo-parizha",
@@ -197,7 +197,7 @@ window.GK_PRODUCTS = [
       "assets/images/parizh-3.jpg",
       "assets/images/parizh-4.jpg"
     ],
-    "buy_url": "bonus.html"
+    "buy_url": "instruktciya.html"
   },
   {
     "slug": "zimniy-domik-v-lesu",

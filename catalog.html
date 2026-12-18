@@ -221,6 +221,17 @@ function renderCatalog() {
     return okA && okT && okC && okQ;
   });
   document.getElementById('gk-total').textContent = filtered.length;
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div style="grid-column:1/-1;background:#F5EFE6;border:1px solid rgba(35,31,29,0.1);border-radius:18px;padding:32px 24px;text-align:center;max-width:560px;margin:12px auto;">
+      <p style="margin:0 0 8px;font-size:19px;font-weight:600;color:#231F1D;">По такому сочетанию фильтров наборов пока нет</p>
+      <p style="margin:0 0 18px;font-size:15px;line-height:1.55;color:#5A534E;">Попробуйте переключить один из тумблеров выше на «Все» / «Любой» или сбросьте фильтры, чтобы увидеть доступные коллекции.</p>
+      <button type="button" onclick="document.getElementById('gk-reset').click()" class="button primary" style="border:none;cursor:pointer;">Вернуть тумблеры и показать все наборы</button>
+    </div>`;
+    moreWrap.style.display = 'none';
+    const isF = st.audience !== 'all' || st.topic !== 'all' || st.color !== 'all' || st.q !== '';
+    document.getElementById('gk-reset').style.display = isF ? 'inline-block' : 'none';
+    return;
+  }
   const slice = filtered.slice(0, visibleLimit);
   function getCatLabel(p) {
     const a = p.audience || '', t = p.topic || '';
