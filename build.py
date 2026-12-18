@@ -275,12 +275,11 @@ def build_inline_product_box(mp):
 def build_inline_lead_box():
     return """
     <div class="gk-inline-lead">
-      <h4>Получите 3 пробные схемы из этого набора на почту</h4>
-      <p>Отправим пробные контуры формата А4 — распечатайте и попробуйте в удобном темпе.</p>
-      <form action="../instruktciya.html" method="get" class="gk-lead-form">
-        <input type="email" name="email" placeholder="Введите ваш email" required>
-        <button type="submit" class="gk-terracotta-btn">Отправить бесплатные страницы</button>
-      </form>
+      <h4>Попробуйте на практике: 3 схемы А4 и инструкция по рисованию</h4>
+      <p>Подготовили пошаговое руководство для новичков и 3 готовых контура для печати на обычном принтере — без оплаты.</p>
+      <div class="gk-inline-actions" style="margin-top:16px;">
+        <a href="../instruktciya.html" class="gk-terracotta-btn" style="display:inline-block;text-decoration:none;">Скачать инструкцию и 3 схемы →</a>
+      </div>
     </div>"""
 
 def render_rich_article(text, matched_prods):
