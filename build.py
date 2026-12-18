@@ -256,21 +256,32 @@ for row in raw_articles:
     })
 
 def build_inline_product_box(mp):
-    if not mp:
-        return ""
-    m_img = mp["images"][0] if mp["images"][0].startswith("http") else "../" + mp["images"][0]
-    return f"""
-    <div class="gk-inline-sale">
-      <img src="{esc(m_img)}" alt="{esc(mp['title'])}">
-      <div class="gk-inline-sale-info">
-        <span class="gk-inline-label">Набор из этой статьи • {esc(mp['badge'])}</span>
-        <h4>{esc(mp['title'])}</h4>
-        <p>{esc(mp['short_desc'])}</p>
-        <div class="gk-inline-actions">
-          <a href="../products/{esc(mp['slug'])}.html" class="gk-terracotta-btn">Купить набор за {esc(mp['price'])} ₽</a>
-        </div>
-      </div>
-    </div>"""
+    img = mp["images"][0] if mp["images"][0].startswith("http") else "../" + mp["images"][0]
+    prod_url = f"../products/{esc(mp['slug'])}.html"
+    raw_buy = (mp.get("buy_url") or "").strip()
+    if raw_buy.startswith("http"):
+        buy_href = esc(raw_buy)
+    elif raw_buy.startswith("#"):
+        buy_href = prod_url + esc(raw_buy)
+    elif raw_buy:
+        buy_href = "../" + esc(raw_buy)
+    else:
+        buy_href = prod_url
+
+    return f'''<div class="gk-inline-product">
+  <a href="{prod_url}" class="gk-inline-img-link" aria-label="{esc(mp['title'])}">
+    <img src="{esc(img)}" alt="{esc(mp['title'])}">
+  </a>
+  <div class="gk-inline-info">
+    <span class="gk-inline-badge">Набор из этой статьи • {esc(mp.get('badge') or 'Цифровой PDF')}</span>
+    <h3><a href="{prod_url}">{esc(mp['title'])}</a></h3>
+    <p>{esc(mp['short_desc'])}</p>
+    <div class="gk-inline-actions">
+      <a href="{prod_url}" class="gk-btn-primary">Подробнее о наборе</a>
+      <a href="{buy_href}" class="gk-btn-outline">Купить за {esc(mp['price'])} ₽</a>
+    </div>
+  </div>
+</div>'''
 
 def build_inline_lead_box():
     return """
@@ -623,7 +634,17 @@ new_catalog_sec = """<!-- GK_HOME_BLOCKS_START -->
         .gk-trial-banner { padding: 26px 20px; }
         .gk-trial-cta { width: 100%; text-align: center; }
       }
-    </style>
+    
+.gk-inline-img-link { display: block; flex-shrink: 0; }
+.gk-inline-info h3 a { color: inherit; text-decoration: none; }
+.gk-inline-info h3 a:hover { color: #c86d51; }
+.gk-inline-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+.gk-btn-primary { display: inline-block; background: #c86d51; color: #fff !important; text-decoration: none; padding: 11px 22px; border-radius: 50px; font-weight: 700; font-size: 14px; transition: background 0.2s; }
+.gk-btn-primary:hover { background: #b55c40; }
+.gk-btn-outline { display: inline-block; background: #fff; color: #23201e !important; border: 1.5px solid #dfd5c7; text-decoration: none; padding: 10px 20px; border-radius: 50px; font-weight: 600; font-size: 14px; transition: all 0.2s; }
+.gk-btn-outline:hover { border-color: #c86d51; color: #c86d51 !important; }
+
+</style>
 
     <section class="wrap gk-home-band" aria-labelledby="inside-title">
       <div class="gk-hhead">
