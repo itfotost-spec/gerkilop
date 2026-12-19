@@ -435,7 +435,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <p id="gk-pay-price" style="font-size:18px;font-weight:700;color:#C86D51;margin:0 0 16px;"></p>
       <form id="gk-pay-form" style="display:flex;flex-direction:column;gap:12px;">
         <input type="email" id="gk-pay-email" placeholder="Введите ваш email для получения PDF" required style="width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid #D9CEC0;background:#fff;font-size:15px;color:#231F1D;box-sizing:border-box;">
-        <input type="text" id="gk-pay-promo" placeholder="Промокод (если есть, например FIRST50)" autocomplete="off" style="width:100%;padding:12px 16px;border-radius:14px;border:1px solid #D9CEC0;background:#fff;font-size:14px;color:#231F1D;box-sizing:border-box;text-transform:uppercase;">
+        <input type="text" id="gk-pay-promo" placeholder="Промокод (если есть)" autocomplete="off" style="width:100%;padding:12px 16px;border-radius:14px;border:1px solid #D9CEC0;background:#fff;font-size:14px;color:#231F1D;box-sizing:border-box;text-transform:uppercase;">
         <p id="gk-pay-promo-hint" style="display:none;font-size:12px;color:#2E6F40;margin:-4px 0 0;"></p>
         <label style="display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#5C544D;line-height:1.4;cursor:pointer;">
           <input type="checkbox" required style="margin-top:2px;accent-color:#C86D51;">
@@ -501,7 +501,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (hintEl) {
           if (code === 'FIRST50' && base < 39) {
             hintEl.style.color = '#B85D43';
-            hintEl.textContent = 'Промокод FIRST50 действует на наборы от 39 ₽.';
+            hintEl.textContent = 'Этот промокод действует на наборы от 39 ₽.';
             hintEl.style.display = 'block';
           } else {
             hintEl.style.display = 'none';
