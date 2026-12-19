@@ -488,7 +488,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       const base = Number(prod.price) || 0;
       const code = (promoEl ? promoEl.value : '').trim().toUpperCase();
-      if (code === 'FIRST50' && base >= 39) {
+      if (code === 'FIRST50' && base >= 35) {
         const disc = Math.max(1, Math.round(base * 0.5));
         priceEl.textContent = 'К оплате: ' + disc + ' ₽ (вместо ' + base + ' ₽)';
         if (hintEl) {
@@ -499,9 +499,9 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         priceEl.textContent = 'К оплате: ' + base + ' ₽';
         if (hintEl) {
-          if (code === 'FIRST50' && base < 39) {
+          if (code === 'FIRST50' && base < 35) {
             hintEl.style.color = '#B85D43';
-            hintEl.textContent = 'Этот промокод действует на наборы от 39 ₽.';
+            hintEl.textContent = 'Этот промокод действует на наборы от 35 ₽.';
             hintEl.style.display = 'block';
           } else {
             hintEl.style.display = 'none';
