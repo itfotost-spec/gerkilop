@@ -134,10 +134,18 @@
             });
             const d = await r.json();
             if (d.ok) {
-              msg.style.color = '#2E6F40';
-              msg.textContent = 'Готово! Инструкция и 3 схемы отправлены на ' + email + '.';
-              msg.style.display = 'block';
-              btn.textContent = 'Отправлено ✓';
+              if (d.already_sent) {
+                msg.style.color = '#B85D43';
+                msg.textContent = d.message || 'Эта почта уже получила инструкцию и 3 схемы. Проверьте папки «Входящие», «Спам» или «Промоакции».';
+                msg.style.display = 'block';
+                btn.disabled = false;
+                btn.textContent = 'Получить инструкцию и 3 схемы';
+              } else {
+                msg.style.color = '#2E6F40';
+                msg.textContent = d.message || ('Готово! Инструкция и 3 схемы отправлены на ' + email + '.');
+                msg.style.display = 'block';
+                btn.textContent = 'Отправлено ✓';
+              }
             } else {
               throw new Error(d.error || 'Ошибка отправки');
             }
