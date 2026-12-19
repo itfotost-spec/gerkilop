@@ -538,6 +538,24 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       const data = await resp.json();
       if (data.confirmation_url) {
+        const enteredPromo = (document.getElementById('gk-pay-promo')?.value || '').trim();
+        const warnKey = enteredPromo.toUpperCase() + '|' + email.toLowerCase();
+        if (enteredPromo && data.discount_applied === false && data.promo_note && submitBtn.dataset.confirmedPromoWarn !== warnKey) {
+          const hintEl = document.getElementById('gk-pay-promo-hint');
+          const priceEl = document.getElementById('gk-pay-price');
+          if (hintEl) {
+            hintEl.style.color = '#B85D43';
+            hintEl.textContent = data.promo_note + '. Нажмите кнопку ещё раз, чтобы оплатить без скидки.';
+            hintEl.style.display = 'block';
+          }
+          if (priceEl && data.amount) {
+            priceEl.textContent = 'К оплате: ' + String(data.amount).replace(/\.00$/, '') + ' ₽';
+          }
+          submitBtn.dataset.confirmedPromoWarn = warnKey;
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Продолжить без скидки →';
+          return;
+        }
         window.location.href = data.confirmation_url;
       } else {
         throw new Error(data.error || 'Не удалось создать ссылку на оплату');
