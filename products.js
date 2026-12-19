@@ -220,6 +220,26 @@ window.GK_PRODUCTS = [
     "buy_url": "instruktciya.html"
   },
   {
+    "slug": "skandinavskiy-uyut",
+    "title": "Скандинавский уют",
+    "price": "25",
+    "badge": "PDF А4/А3 • 20 цветов",
+    "audience": "antistress interior",
+    "topic": "city",
+    "color": "pastel",
+    "difficulty": "Средняя",
+    "pages": "14 страниц PDF А4",
+    "short_desc": "Северная архитектура, черепичные крыши, тёплые окна кафе и мощёные улочки в мягкой пастельной палитре.",
+    "full_desc": "Цифровой PDF-набор «Скандинавский уют» включает схемы формата А4 и большой формат А3 для печати на обычном принтере. Спокойные линии, 20 сбалансированных оттенков, удобная таблица палитры и цветной контрольный лист помогут создать стильный постер для гостиной или кухни.",
+    "images": [
+      "assets/images/skandinavskiy-uyut-1.jpg",
+      "assets/images/skandinavskiy-uyut-2.jpg",
+      "assets/images/skandinavskiy-uyut-3.jpg",
+      "assets/images/skandinavskiy-uyut-4.jpg"
+    ],
+    "buy_url": "instruktciya.html"
+  },
+  {
     "slug": "mandaly-izobiliya",
     "title": "Мандалы изобилия — антистресс-раскраски А4",
     "price": "35",

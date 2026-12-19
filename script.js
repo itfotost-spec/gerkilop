@@ -435,6 +435,8 @@ document.addEventListener('DOMContentLoaded', () => {
       <p id="gk-pay-price" style="font-size:18px;font-weight:700;color:#C86D51;margin:0 0 16px;"></p>
       <form id="gk-pay-form" style="display:flex;flex-direction:column;gap:12px;">
         <input type="email" id="gk-pay-email" placeholder="Введите ваш email для получения PDF" required style="width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid #D9CEC0;background:#fff;font-size:15px;color:#231F1D;box-sizing:border-box;">
+        <input type="text" id="gk-pay-promo" placeholder="Промокод (если есть, например FIRST50)" autocomplete="off" style="width:100%;padding:12px 16px;border-radius:14px;border:1px solid #D9CEC0;background:#fff;font-size:14px;color:#231F1D;box-sizing:border-box;text-transform:uppercase;">
+        <p id="gk-pay-promo-hint" style="display:none;font-size:12px;color:#2E6F40;margin:-4px 0 0;"></p>
         <label style="display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#5C544D;line-height:1.4;cursor:pointer;">
           <input type="checkbox" required style="margin-top:2px;accent-color:#C86D51;">
           <span>Согласен с условиями <a href="/oferta.html" target="_blank" style="color:#C86D51;">Публичной оферты</a> и <a href="/privacy.html" target="_blank" style="color:#C86D51;">Политикой конфиденциальности</a></span>
@@ -475,7 +477,45 @@ document.addEventListener('DOMContentLoaded', () => {
     currentSlug = slug;
     const prod = (window.GK_PRODUCTS || []).find(x => x.slug === slug);
     document.getElementById('gk-pay-title').textContent = prod ? prod.title : 'PDF-набор';
-    document.getElementById('gk-pay-price').textContent = prod ? ('К оплате: ' + prod.price + ' ₽') : '';
+    const updatePromoPreview = () => {
+      const priceEl = document.getElementById('gk-pay-price');
+      const promoEl = document.getElementById('gk-pay-promo');
+      const hintEl = document.getElementById('gk-pay-promo-hint');
+      if (!prod) {
+        priceEl.textContent = '';
+        if (hintEl) hintEl.style.display = 'none';
+        return;
+      }
+      const base = Number(prod.price) || 0;
+      const code = (promoEl ? promoEl.value : '').trim().toUpperCase();
+      if (code === 'FIRST50' && base >= 39) {
+        const disc = Math.max(1, Math.round(base * 0.5));
+        priceEl.textContent = 'К оплате: ' + disc + ' ₽ (вместо ' + base + ' ₽)';
+        if (hintEl) {
+          hintEl.style.color = '#2E6F40';
+          hintEl.textContent = 'Скидка 50% применится для нового email без прошлых заказов.';
+          hintEl.style.display = 'block';
+        }
+      } else {
+        priceEl.textContent = 'К оплате: ' + base + ' ₽';
+        if (hintEl) {
+          if (code === 'FIRST50' && base < 39) {
+            hintEl.style.color = '#B85D43';
+            hintEl.textContent = 'Промокод FIRST50 действует на наборы от 39 ₽.';
+            hintEl.style.display = 'block';
+          } else {
+            hintEl.style.display = 'none';
+          }
+        }
+      }
+    };
+    const promoInput = document.getElementById('gk-pay-promo');
+    if (promoInput) {
+      const urlPromo = new URLSearchParams(window.location.search).get('promo') || '';
+      if (urlPromo) promoInput.value = urlPromo.toUpperCase();
+      promoInput.oninput = updatePromoPreview;
+    }
+    updatePromoPreview();
     document.getElementById('gk-pay-err').style.display = 'none';
     modal.style.display = 'flex';
     setTimeout(() => document.getElementById('gk-pay-email').focus(), 50);
@@ -494,7 +534,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const resp = await fetch(KASSA_API, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'create_payment', slug: currentSlug, email: email, marketing_consent: document.getElementById('gk-pay-marketing')?.checked || false })
+        body: JSON.stringify({ action: 'create_payment', slug: currentSlug, email: email, marketing_consent: document.getElementById('gk-pay-marketing')?.checked || false, promo: (document.getElementById('gk-pay-promo')?.value || '').trim().toUpperCase() })
       });
       const data = await resp.json();
       if (data.confirmation_url) {
