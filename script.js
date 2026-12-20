@@ -188,19 +188,64 @@
     if (gk) {
       return `<div class="panel-item"><a href="./products/${gk.slug}.html" data-result="${id}"><img src="./${gk.images[0]}" alt=""><span>${gk.title}<small>${gk.pages} · ${gk.price} ₽</small></span></a>${removable ? `<button class="icon-key remove-saved" type="button" data-save="${id}" aria-label="Убрать «${gk.title}» из избранного">${icon('heart')}</button>` : ''}</div>`;
     }
+    const basePfx = /\/(products|articles)\//.test(location.pathname) ? '../' : '';
+    const liveList = Array.isArray(window.GK_PRODUCTS) ? window.GK_PRODUCTS : [];
+    const live = liveList.find(x => x.slug === id);
+    if (live) {
+      const rawImg = (Array.isArray(live.images) && live.images[0]) || live.cover_img || 'assets/images/paint.webp';
+      const imgSrc = /^https?:/.test(rawImg) ? rawImg : basePfx + rawImg.replace(/^\.?\//, '');
+      const kind = live.category || live.badge || 'PDF-набор';
+      const priceTxt = live.price ? `${live.price} ₽` : 'PDF';
+      return `<div class="panel-item"><a href="${basePfx}products/${live.slug}.html"><img src="${imgSrc}" alt=""><span>${live.title}<small>${kind} · ${priceTxt}</small></span></a>${removable ? `<button class="icon-key remove-saved" type="button" data-save="${id}" aria-label="Убрать «${live.title}» из избранного">${icon('heart')}</button>` : ''}</div>`;
+    }
     const p = products[id];
     if (!p) return '';
-    return `<div class="panel-item"><a href="./index.html#p-${id}" data-result="${id}"><img src="${picture(id)}" alt=""><span>${p.name}<small>${p.kind} · 190 ₽</small></span></a>${removable ? `<button class="icon-key remove-saved" type="button" data-save="${id}" aria-label="Убрать «${p.name}» из избранного">${icon('heart')}</button>` : ''}</div>`;
+    return `<div class="panel-item"><a href="${basePfx}catalog.html"><img src="${picture(id)}" alt=""><span>${p.name}<small>${p.kind}</small></span></a>${removable ? `<button class="icon-key remove-saved" type="button" data-save="${id}" aria-label="Убрать «${p.name}» из избранного">${icon('heart')}</button>` : ''}</div>`;
+  }
+  const _basePfx = /\/(products|articles)\//.test(location.pathname) ? '../' : '';
+  function _ensureSearchData(cb) {
+    let pending = 0;
+    const done = () => { if (--pending <= 0 && cb) cb(); };
+    const loadOne = (globalKey, file) => {
+      if (Array.isArray(window[globalKey])) return;
+      pending++;
+      const el = document.createElement('script');
+      el.src = _basePfx + file;
+      el.onload = done;
+      el.onerror = done;
+      document.head.appendChild(el);
+    };
+    loadOne('GK_PRODUCTS', 'products.js');
+    loadOne('GK_ARTICLES', 'articles_data.js');
+    if (pending === 0 && cb) cb();
   }
   function search(value) {
-    const normalize = text => text.toLowerCase().replaceAll('ё','е').replaceAll('-', ' ');
-    const words = normalize(value.trim()).split(/\s+/);
+    const bodyEl = one('.panel-body', tray);
+    if (!bodyEl) return;
+    if (!Array.isArray(window.GK_PRODUCTS) || !Array.isArray(window.GK_ARTICLES)) {
+      _ensureSearchData(() => {
+        if (activePanel === 'search') search(one('input', tray)?.value ?? value);
+      });
+    }
+    const normalize = text => String(text || '').toLowerCase().replaceAll('ё', 'е').replaceAll('-', ' ');
+    const q = value.trim();
+    const words = q ? normalize(q).split(/\s+/) : [];
     const matches = text => words.every(word => normalize(text).includes(word));
-    const found = productIDs.filter(id => matches(Object.values(products[id]).join(' ') + ' PDF А4'));
-    const posts = value.trim() ? Object.keys(stories).filter(id => matches(stories[id].title + ' ' + stories[id].topic + ' статья')) : [];
-    let output = found.map(id => productLink(id)).join('');
-    output += posts.map(id => `<div class="panel-item"><a href="${articleURL(id)}"><img src="${picture(stories[id].image + '-small')}" alt=""><span>${stories[id].title}<small>Статья · ${stories[id].topic}</small></span></a></div>`).join('');
-    one('.panel-body', tray).innerHTML = output || '<p class="panel-hint">Ничего не нашлось. Попробуйте «раскраски» или «планер».</p>';
+    const liveProds = Array.isArray(window.GK_PRODUCTS) ? window.GK_PRODUCTS : [];
+    const foundProds = q
+      ? liveProds.filter(p => matches([p.title, p.category, p.badge, p.short_desc, p.audience, 'PDF А4 набор'].join(' ')))
+      : liveProds.slice(0, 6);
+    const liveArts = Array.isArray(window.GK_ARTICLES) ? window.GK_ARTICLES : [];
+    const foundArts = q
+      ? liveArts.filter(a => matches([a.title, a.category, a.short_desc, 'статья'].join(' ')))
+      : [];
+    let output = foundProds.map(p => productLink(p.slug)).join('');
+    output += foundArts.map(a => {
+      const rawImg = a.cover_img || 'assets/images/paint.webp';
+      const imgSrc = /^https?:/.test(rawImg) ? rawImg : _basePfx + rawImg.replace(/^\.?\//, '');
+      return `<div class="panel-item"><a href="${_basePfx}articles/${a.slug}.html"><img src="${imgSrc}" alt=""><span>${a.title}<small>Статья · ${a.category || 'Блог'}</small></span></a></div>`;
+    }).join('');
+    bodyEl.innerHTML = output || '<p class="panel-hint">Ничего не нашлось. Попробуйте «цветы», «маяк» или «планшет».</p>';
   }
   function setPanel(name, restore = false) {
     const previous = activePanel;
@@ -307,11 +352,15 @@
     openingHash = false;
   });
   function openResult(id) {
+    const card = one('#p-' + id);
+    if (!card) {
+      if (location.hash.startsWith('#p-')) history.replaceState(null, '', '#catalog');
+      return;
+    }
     const catalog = one('#catalog');
-    if (!catalog || !productIDs.includes(id)) return;
-    selectFilter(catalog, 'all');
-    one('#p-' + id).scrollIntoView({block:'center', behavior:'instant'});
-    one('#p-' + id + ' .cover-link').focus({preventScroll:true});
+    if (catalog) selectFilter(catalog, 'all');
+    card.scrollIntoView({block:'center', behavior:'instant'});
+    one('.cover-link', card)?.focus({preventScroll:true});
     preview(id);
   }
   if (one('#catalog') && location.hash.startsWith('#p-')) {
