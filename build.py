@@ -237,6 +237,23 @@ bindSwipe(document.getElementById('gk-zoom'));
         f.write(page_html)
 
 # 2. Красивые статьи с буквицей, шрифтом Playfair и продажей в середине статьи
+
+_RU_MONTHS = {
+    1: "января", 2: "февраля", 3: "марта", 4: "апреля",
+    5: "мая", 6: "июня", 7: "июля", 8: "августа",
+    9: "сентября", 10: "октября", 11: "ноября", 12: "декабря",
+}
+def format_ru_date(val):
+    raw = str(val or "").strip()
+    if not raw:
+        return ""
+    parts = raw.split("-")
+    if len(parts) == 3 and parts[0].isdigit() and parts[1].isdigit() and parts[2].isdigit():
+        y, m, d = int(parts[0]), int(parts[1]), int(parts[2])
+        if 1 <= m <= 12 and 1 <= d <= 31:
+            return f"{d} {_RU_MONTHS[m]} {y}"
+    return raw
+
 raw_articles = fetch_csv(ARTICLES_CSV)
 articles = []
 for row in raw_articles:
@@ -249,6 +266,8 @@ for row in raw_articles:
         "slug": slug, "title": title,
         "category": (row.get("category") or "Советы").strip(),
         "read_time": (row.get("read_time") or "4 мин").strip(),
+        "publish_date": (row.get("publish_date") or "").strip(),
+        "date_label": format_ru_date(row.get("publish_date")),
         "cover_img": (row.get("cover_img") or "assets/images/paint.webp").strip(),
         "short_desc": (row.get("short_desc") or "").strip(),
         "content": (row.get("content") or "").strip(),
@@ -482,7 +501,7 @@ function renderArticles() {{
     <article class="gk-bcard">
       <a href="articles/${{a.slug}}.html"><img src="${{a.cover_img}}" alt="${{a.title}}" loading="lazy"></a>
       <div class="gk-bcard-body">
-        <div class="gk-bcard-cat">${{a.category}} • ${{a.read_time}}</div>
+        <div class="gk-bcard-cat">${{a.category}}${{a.date_label ? ' • ' + a.date_label : ''}} • ${{a.read_time}}</div>
         <h2><a href="articles/${{a.slug}}.html" style="text-decoration:none;color:inherit;">${{a.title}}</a></h2>
         <p>${{a.short_desc}}</p>
         <a href="articles/${{a.slug}}.html" class="gk-bcard-link">Читать статью →</a>
