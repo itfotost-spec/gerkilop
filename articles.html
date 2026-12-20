@@ -127,6 +127,13 @@ loadRrweb();
     <h1 style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(30px,4vw,42px);color:#231F1D;margin-bottom:10px;">Журнал АртСтудии Gerkilop</h1>
     <p style="color:#6E665F;">Идеи для спокойного вечера, советы по печати и выбору красок, творческие занятия с детьми.</p>
   </div>
+  <div id="gk-art-controls" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 auto 28px;max-width:1120px;">
+    <div id="gk-art-cats" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+    <select id="gk-art-sort" aria-label="Сортировка статей" style="background:#FFFFFF;border:1px solid #D8CFC3;border-radius:999px;padding:8px 16px;font-size:14px;color:#231F1D;cursor:pointer;">
+      <option value="newest">Сначала новые</option>
+      <option value="oldest">Сначала ранние</option>
+    </select>
+  </div>
   <div class="gk-blog-grid" id="gk-blog-grid"></div>
   <div class="gk-load-more-wrap" id="gk-art-more-wrap" style="display:none;">
     <button class="gk-load-btn" id="gk-art-more-btn">Загрузить ещё статьи</button>
@@ -137,11 +144,58 @@ loadRrweb();
 const ART_PER_PAGE = 6;
 let artLimit = ART_PER_PAGE;
 let currentArtCat = 'all';
+let currentArtSort = 'newest';
 const bGrid = document.getElementById('gk-blog-grid');
+
+const catsWrap = document.getElementById('gk-art-cats');
+const sortSel = document.getElementById('gk-art-sort');
+if (catsWrap) {
+  const uniqCats = ['all', ...new Set((window.GK_ARTICLES || []).map(x => x.category).filter(Boolean))];
+  const paintCats = () => {
+    catsWrap.innerHTML = uniqCats.map(cat => {
+      const active = cat === currentArtCat;
+      const st = active
+        ? 'background:#C86D51;color:#FFFFFF;border:1px solid #C86D51;'
+        : 'background:#FFFFFF;color:#231F1D;border:1px solid #D8CFC3;';
+      const label = cat === 'all' ? 'Все статьи' : cat;
+      return `<button type="button" class="gk-af-btn" data-cat="${cat}" style="${st}border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer;">${label}</button>`;
+    }).join('');
+    catsWrap.querySelectorAll('.gk-af-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        currentArtCat = b.dataset.cat;
+        artLimit = ART_PER_PAGE;
+        paintCats();
+        renderArticles();
+      });
+    });
+  };
+  paintCats();
+}
+if (sortSel) {
+  sortSel.addEventListener('change', () => {
+    currentArtSort = sortSel.value;
+    artLimit = ART_PER_PAGE;
+    renderArticles();
+  });
+}
+
 const aWrap = document.getElementById('gk-art-more-wrap');
 const aBtn = document.getElementById('gk-art-more-btn');
 function renderArticles() {
-  const rawAll = [...(window.GK_ARTICLES || [])].reverse();
+  const indexed = (window.GK_ARTICLES || []).map((item, idx) => ({ item, idx }));
+  indexed.sort((x, y) => {
+    const dx = x.item.publish_date || '';
+    const dy = y.item.publish_date || '';
+    if (currentArtSort === 'newest') {
+      if (dx !== dy) return dy.localeCompare(dx);
+      return y.idx - x.idx;
+    }
+    if (dx && dy && dx !== dy) return dx.localeCompare(dy);
+    if (dx && !dy) return 1;
+    if (!dx && dy) return -1;
+    return x.idx - y.idx;
+  });
+  const rawAll = indexed.map(x => x.item);
   const all = currentArtCat === 'all' ? rawAll : rawAll.filter(x => x.category === currentArtCat);
   const slice = all.slice(0, artLimit);
   bGrid.innerHTML = slice.map(a => `
