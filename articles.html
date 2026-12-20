@@ -192,7 +192,7 @@ function renderArticles() {
     <article class="gk-bcard">
       <a href="articles/${a.slug}.html"><img src="${a.cover_img}" alt="${a.title}" loading="lazy"></a>
       <div class="gk-bcard-body">
-        <div class="gk-bcard-cat">${a.category}${a.date_label ? ' • ' + a.date_label : ''} • ${a.read_time}</div>
+        <div class="gk-bcard-cat"><span class="gk-bc-part">${a.category}</span>${a.date_label ? `<span class="gk-bc-sep"> • </span><span class="gk-bc-part">${a.date_label}</span>` : ''}<span class="gk-bc-sep"> • </span><span class="gk-bc-part">${a.read_time}</span></div>
         <h2><a href="articles/${a.slug}.html" style="text-decoration:none;color:inherit;">${a.title}</a></h2>
         <p>${a.short_desc}</p>
         <a href="articles/${a.slug}.html" class="gk-bcard-link">Читать статью →</a>

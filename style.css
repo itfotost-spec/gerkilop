@@ -471,3 +471,11 @@ html:has(dialog[open]){overflow:hidden}
   .gk-btn-primary, .gk-btn-outline { width: 100%; box-sizing: border-box; }
 }
 /* === END GK INLINE PRODUCT CARD === */
+
+/* === GK BLOG META MOBILE === */
+.gk-bc-part { white-space: nowrap; }
+@media (max-width: 600px) {
+  .gk-bcard-cat { display: flex; flex-direction: column; gap: 2px; line-height: 1.35; }
+  .gk-bc-sep { display: none; }
+}
+/* === END GK BLOG META MOBILE === */
