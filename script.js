@@ -1,4 +1,4 @@
-function _gkRoot() { return (location.pathname.indexOf('/products/') !== -1 || location.pathname.indexOf('/articles/') !== -1) ? '../' : ''; }
+function _gkRoot() { return '/'; }
 /* АртСтудия PDF. Один файл для всех страниц / Shared vanilla JS. No framework or network requests for forms. */
 (() => {
   'use strict';
@@ -189,21 +189,21 @@ function _gkRoot() { return (location.pathname.indexOf('/products/') !== -1 || l
     if (gk) {
       return `<div class="panel-item"><a href="./products/${gk.slug}.html" data-result="${id}"><img src="./${gk.images[0]}" alt=""><span>${gk.title}<small>${gk.pages} · ${gk.price} ₽</small></span></a>${removable ? `<button class="icon-key remove-saved" type="button" data-save="${id}" aria-label="Убрать «${gk.title}» из избранного">${icon('heart')}</button>` : ''}</div>`;
     }
-    const basePfx = _gkRoot();
+    const basePfx = '/';
     const liveList = Array.isArray(window.GK_PRODUCTS) ? window.GK_PRODUCTS : [];
     const live = liveList.find(x => x.slug === id);
     if (live) {
       const rawImg = (Array.isArray(live.images) && live.images[0]) || live.cover_img || 'assets/images/paint.webp';
-      const imgSrc = /^https?:/.test(rawImg) ? rawImg : basePfx + rawImg.replace(/^[./]+/, '');
+      const imgSrc = /^https?:/.test(rawImg) ? rawImg : '/' + rawImg.replace(/^[./]+/, '');
       const kind = live.category || live.badge || 'PDF-набор';
       const priceTxt = live.price ? `${live.price} ₽` : 'PDF';
-      return `<div class="panel-item"><a href="${basePfx}products/${live.slug}.html"><img src="${imgSrc}" alt=""><span>${live.title}<small>${kind} · ${priceTxt}</small></span></a>${removable ? `<button class="icon-key remove-saved" type="button" data-save="${id}" aria-label="Убрать «${live.title}» из избранного">${icon('heart')}</button>` : ''}</div>`;
+      return `<div class="panel-item"><a href="/products/${live.slug}.html"><img src="${imgSrc}" alt=""><span>${live.title}<small>${kind} · ${priceTxt}</small></span></a>${removable ? `<button class="icon-key remove-saved" type="button" data-save="${id}" aria-label="Убрать «${live.title}» из избранного">${icon('heart')}</button>` : ''}</div>`;
     }
     const p = products[id];
     if (!p) return '';
     return `<div class="panel-item"><a href="${basePfx}catalog.html"><img src="${picture(id)}" alt=""><span>${p.name}<small>${p.kind}</small></span></a>${removable ? `<button class="icon-key remove-saved" type="button" data-save="${id}" aria-label="Убрать «${p.name}» из избранного">${icon('heart')}</button>` : ''}</div>`;
   }
-  const _basePfx = _gkRoot();
+  const _basePfx = '/';
   function _ensureSearchData(cb) {
     let pending = 0;
     const done = () => { if (--pending <= 0 && cb) cb(); };
@@ -243,8 +243,8 @@ function _gkRoot() { return (location.pathname.indexOf('/products/') !== -1 || l
     let output = foundProds.map(p => productLink(p.slug)).join('');
     output += foundArts.map(a => {
       const rawImg = a.cover_img || 'assets/images/paint.webp';
-      const imgSrc = /^https?:/.test(rawImg) ? rawImg : _basePfx + rawImg.replace(/^[./]+/, '');
-      return `<div class="panel-item"><a href="${_basePfx}articles/${a.slug}.html"><img src="${imgSrc}" alt=""><span>${a.title}<small>Статья · ${a.category || 'Блог'}</small></span></a></div>`;
+      const imgSrc = /^https?:/.test(rawImg) ? rawImg : _'/' + rawImg.replace(/^[./]+/, '');
+      return `<div class="panel-item"><a href="/articles/${a.slug}.html"><img src="${imgSrc}" alt=""><span>${a.title}<small>Статья · ${a.category || 'Блог'}</small></span></a></div>`;
     }).join('');
     bodyEl.innerHTML = output || '<p class="panel-hint">Ничего не нашлось. Попробуйте «цветы», «маяк» или «планшет».</p>';
   }
