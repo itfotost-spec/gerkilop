@@ -274,6 +274,33 @@ for row in raw_articles:
         "related_slugs": rel_slugs
     })
 
+
+def build_article_meta_html(a):
+    pub = (a.get("publish_date") or "").strip()
+    label = (a.get("date_label") or "").strip()
+    rt = esc(a.get("read_time") or "4 мин")
+    if pub and label:
+        date_part = f'<time datetime="{esc(pub)}">{esc(label)}</time> • '
+    else:
+        date_part = ""
+    return f'<div class="gk-art-meta" style="font-size:13.5px;color:#786F68;margin:8px 0 18px;">{date_part}{rt}</div>'
+
+def build_article_head_seo(a):
+    pub = (a.get("publish_date") or "").strip()
+    if not pub:
+        return ""
+    iso = f"{pub}T08:00:00+03:00"
+    ld = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": a["title"][:110],
+        "datePublished": iso,
+        "image": "https://gerkilop.ru" + a["cover_img"].lstrip("/"),
+        "isAccessibleForFree": True,
+        "author": {"@type": "Organization", "name": "АртСтудия Gerkilop", "url": "https://gerkilop.ru"},
+    }, ensure_ascii=False)
+    return f'<meta property="article:published_time" content="{esc(iso)}"><script type="application/ld+json">{ld}</script>'
+
 def build_inline_product_box(mp):
     img = mp["images"][0] if mp["images"][0].startswith("http") else "../" + mp["images"][0]
     prod_url = f"../products/{esc(mp['slug'])}.html"
@@ -436,6 +463,7 @@ for idx_a, a in enumerate(articles):
 <article class="gk-art-wrap">
   <div class="gk-crumbs"><a href="../index.html">Главная</a> / <a href="../articles.html">{esc(a['category'])}</a></div>
   <h1>{esc(a['title'])}</h1>
+  {build_article_meta_html(a)}
   <img src="{esc(cov)}" alt="{esc(a['title'])}" class="gk-art-cover">
   <div class="gk-art-body">{body_html}</div>
 </article>
