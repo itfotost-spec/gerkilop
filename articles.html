@@ -169,6 +169,8 @@ if (sortSel) {
     renderArticles();
   });
 }
+const aWrap = document.getElementById('gk-art-more-wrap');
+const aBtn = document.getElementById('gk-art-more-btn');
 function renderArticles() {
   const indexed = (window.GK_ARTICLES || []).map((item, idx) => ({ item, idx }));
   indexed.sort((x, y) => {
