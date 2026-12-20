@@ -91,7 +91,7 @@ for row in raw_products:
 with open("products.js", "w", encoding="utf-8") as f:
     f.write("window.GK_PRODUCTS = " + json.dumps(products, ensure_ascii=False, indent=2) + ";\n")
 
-prod_map = {p["slug"]: p for p in products}
+prod_map = {p['slug']: p for p in products}
 
 with open("index.html", "r", encoding="utf-8") as f:
     idx = f.read()
@@ -560,12 +560,12 @@ for slug, kind_slug, kind_label in target_slugs:
     img_src = p["images"][0]
     if not img_src.startswith(("http", "./")):
         img_src = "./" + img_src
-    prod_url = "./products/" + esc(p["slug"]) + ".html"
+    prod_url = "./products/" + esc(p['slug']) + ".html"
     card = (
-        '        <article class="product" id="p-' + esc(p["slug"]) + '" data-kind="' + kind_slug + '">\n'
+        '        <article class="product" id="p-' + esc(p['slug']) + '" data-kind="' + kind_slug + '">\n'
         '          <div class="cover">\n'
         '            <a class="cover-link" href="' + prod_url + '" aria-label="Посмотреть набор ' + esc(p["title"]) + '"><img src="' + esc(img_src) + '" width="750" height="1000" loading="lazy" alt="Обложка картины по номерам ' + esc(p["title"]) + '"></a>\n'
-        '            <button type="button" class="save" data-save="' + esc(p["slug"]) + '" aria-pressed="false" aria-label="Сохранить ' + esc(p["title"]) + '"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>\n'
+        '            <button type="button" class="save" data-save="' + esc(p['slug']) + '" aria-pressed="false" aria-label="Сохранить ' + esc(p["title"]) + '"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>\n'
         '          </div>\n'
         '          <p class="category">' + esc(kind_label) + '</p>\n'
         '          <h3><a href="' + prod_url + '" style="text-decoration:none;color:inherit;">' + esc(p["title"]) + '</a></h3>\n'
@@ -578,7 +578,7 @@ for slug, kind_slug, kind_label in target_slugs:
     )
     cards_html.append(card)
 
-total_real = str(len([p for p in products if p["slug"] != "tochno-proverit"]))
+total_real = str(len([p for p in products if p['slug'] != "tochno-proverit"]))
 cards_joined = "\n".join(cards_html)
 
 new_catalog_sec = """<!-- GK_HOME_BLOCKS_START -->
@@ -738,7 +738,7 @@ if pop_articles:
         if not acov.startswith(("http", "./")):
             acov = "./" + acov
         story_cards.append(
-            '          <a class="story-card" href="./articles/' + esc(a["slug"]) + '.html">\n'
+            '          <a class="story-card" href="./articles/' + esc(a['slug']) + '.html">\n'
             '            <div class="story-picture"><img src="' + esc(acov) + '" width="654" height="436" alt="' + esc(a["title"]) + '" loading="lazy"></div>\n'
             '            <p class="category">' + esc(a["category"]) + '</p><h3>' + esc(a["title"]) + '</h3>\n'
             '          </a>'
@@ -774,7 +774,7 @@ for old_p in glob.glob("products/*.html"):
         os.remove(old_p)
         print("Удалён неактуальный товар:", old_p)
 
-valid_a = {f"articles/{a["slug"]}.html" for a in articles}
+valid_a = {f"articles/{a['slug']}.html" for a in articles}
 for old_a in glob.glob("articles/*.html"):
     if old_a not in valid_a:
         os.remove(old_a)
