@@ -475,13 +475,37 @@ html:has(dialog[open]){overflow:hidden}
 /* === GK BLOG META MOBILE === */
 html, body { overflow-x: clip; max-width: 100%; }
 .gk-bc-part { white-space: nowrap; }
+.gk-blog-grid { gap: 20px !important; }
 .gk-bcard, .gk-bcard-body { min-width: 0; max-width: 100%; box-sizing: border-box; }
 .gk-bcard img { width: 100%; max-width: 100%; height: auto; display: block; }
+.gk-bcard-body { padding: 14px 16px !important; }
+.gk-bcard-cat { font-size: 10.5px !important; margin-bottom: 6px !important; }
+.gk-bcard-body h2 {
+  font-size: 17px !important;
+  line-height: 1.28 !important;
+  margin: 0 0 6px !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.gk-bcard-body p {
+  font-size: 13px !important;
+  line-height: 1.42 !important;
+  margin: 0 0 10px !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.gk-bcard-link { font-size: 13px !important; }
 #gk-art-controls { max-width: 100%; box-sizing: border-box; }
 #gk-art-controls select { max-width: 100%; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
 @media (max-width: 600px) {
-  .gk-blog-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .gk-blog-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 14px !important; }
   .gk-bcard { width: 100%; overflow: hidden; }
+  .gk-bcard-body { padding: 12px 14px !important; }
+  .gk-bcard-body h2 { font-size: 16px !important; }
   .gk-bcard-cat {
     display: flex;
     flex-direction: column;
@@ -489,13 +513,13 @@ html, body { overflow-x: clip; max-width: 100%; }
     justify-content: center;
     text-align: center;
     gap: 2px;
-    line-height: 1.35;
+    line-height: 1.3;
   }
   .gk-bc-part { white-space: normal; overflow-wrap: anywhere; text-align: center; }
   .gk-bc-sep { display: none; }
 }
-@media (max-width: 340px) {
-  .gk-blog-wrap { margin-top: 112px !important; padding-left: 12px !important; padding-right: 12px !important; }
-  header a, header button { font-size: 13px; }
+@media (max-width: 320px) {
+  .gk-blog-wrap { margin-top: 108px !important; padding-left: 10px !important; padding-right: 10px !important; }
+  header a, header .brand, header .logo { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px !important; }
 }
 /* === END GK BLOG META MOBILE === */
