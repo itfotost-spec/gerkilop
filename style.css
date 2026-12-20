@@ -473,9 +473,29 @@ html:has(dialog[open]){overflow:hidden}
 /* === END GK INLINE PRODUCT CARD === */
 
 /* === GK BLOG META MOBILE === */
+html, body { overflow-x: clip; max-width: 100%; }
 .gk-bc-part { white-space: nowrap; }
+.gk-bcard, .gk-bcard-body { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.gk-bcard img { width: 100%; max-width: 100%; height: auto; display: block; }
+#gk-art-controls { max-width: 100%; box-sizing: border-box; }
+#gk-art-controls select { max-width: 100%; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
 @media (max-width: 600px) {
-  .gk-bcard-cat { display: flex; flex-direction: column; gap: 2px; line-height: 1.35; }
+  .gk-blog-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .gk-bcard { width: 100%; overflow: hidden; }
+  .gk-bcard-cat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 2px;
+    line-height: 1.35;
+  }
+  .gk-bc-part { white-space: normal; overflow-wrap: anywhere; text-align: center; }
   .gk-bc-sep { display: none; }
+}
+@media (max-width: 340px) {
+  .gk-blog-wrap { margin-top: 112px !important; padding-left: 12px !important; padding-right: 12px !important; }
+  header a, header button { font-size: 13px; }
 }
 /* === END GK BLOG META MOBILE === */
