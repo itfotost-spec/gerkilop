@@ -768,7 +768,7 @@ with open("index.html", "w", encoding="utf-8") as f:
 
 
 import glob
-valid_p = {f"products/{p["slug"]}.html" for p in products}
+valid_p = {f"products/{p['slug']}.html" for p in products}
 for old_p in glob.glob("products/*.html"):
     if old_p not in valid_p:
         os.remove(old_p)
