@@ -483,11 +483,11 @@ art_list_html = f"""{art_list_head}
   body {{ background: #FAF7F2; color: #2D2926; }}
   .gk-blog-wrap {{ max-width: 1140px; margin: 120px auto 80px; padding: 0 20px; }}
   @media(max-width:768px) {{ .gk-blog-wrap {{ margin-top: 96px; }} }}
-  .gk-blog-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 28px; }}
-  .gk-bcard {{ background: #fff; border-radius: 20px; overflow: hidden; border: 1px solid #EAE2D7; display: flex; flex-direction: column; transition: transform 0.2s; }}
+  .gk-blog-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 28px; }}
+  .gk-bcard {{ background: #fff; border-radius: 20px; overflow: hidden; border: 1px solid #EAE2D7; display: flex; flex-direction: column; min-width: 0; max-width: 100%; transition: transform 0.2s; }}
   .gk-bcard:hover {{ transform: translateY(-4px); }}
   .gk-bcard img {{ width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; }}
-  .gk-bcard-body {{ padding: 22px; display: flex; flex-direction: column; flex: 1; }}
+  .gk-bcard-body {{ padding: 22px; display: flex; flex-direction: column; flex: 1; min-width: 0; overflow-wrap: break-word; }}
   .gk-bcard-cat {{ font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #C86D51; font-weight: 700; margin-bottom: 8px; }}
   .gk-bcard-body h2 {{ font-family: 'Playfair Display', Georgia, serif; font-size: 22px; margin: 0 0 10px; line-height: 1.3; color: #231F1D; }}
   .gk-bcard-body p {{ font-size: 14px; color: #6E665F; line-height: 1.55; margin: 0 0 18px; flex: 1; }}
