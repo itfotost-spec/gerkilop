@@ -43,21 +43,30 @@ except Exception:
     pass
 
 def fetch_csv(url):
-    import time, subprocess
+    import io, time, subprocess, urllib.request
     last_err = None
     for attempt in range(2):
         try:
             res = subprocess.run(
-                ["curl", "-sL", "--fail", "--connect-timeout", "8", "--max-time", "15", "-A", "Mozilla/5.0", url],
+                ["curl", "-sSL", "--fail", "--connect-timeout", "10", "--max-time", "25", "-A", "Mozilla/5.0", url],
                 capture_output=True
             )
             if res.returncode == 0 and res.stdout:
                 text = res.stdout.decode("utf-8-sig", errors="replace")
                 if not text.lstrip().startswith("<!DOCTYPE html"):
-                    return list(csv.DictReader(text.splitlines()))
-            last_err = RuntimeError("curl failed")
+                    return list(csv.DictReader(io.StringIO(text)))
+            err_msg = res.stderr.decode("utf-8", errors="replace").strip()
+            last_err = RuntimeError(f"curl code={res.returncode}: {err_msg or 'empty/html'}")
         except Exception as e:
             last_err = e
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                text = resp.read().decode("utf-8-sig", errors="replace")
+            if text and not text.lstrip().startswith("<!DOCTYPE html"):
+                return list(csv.DictReader(io.StringIO(text)))
+        except Exception as e:
+            last_err = RuntimeError(f"{last_err}; urllib={e}")
         time.sleep(2)
     raise last_err
 
