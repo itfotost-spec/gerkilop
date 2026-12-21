@@ -4,8 +4,6 @@ Disallow: /test/
 Disallow: /_backup_old_root/
 Disallow: /thanks.html
 Disallow: /bonus.html
-Disallow: /article-sample.html
-Disallow: /articles-backup.html
 
 Sitemap: https://gerkilop.ru/sitemap.xml
 Disallow: /instruktciya.html

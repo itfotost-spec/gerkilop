@@ -116,7 +116,6 @@ function _gkRoot() { return (location.pathname.indexOf('/products/') !== -1 || l
   document.body.insertAdjacentHTML('afterbegin', `<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>${Object.entries(paths).map(([id, path]) => `<symbol viewBox="0 0 24 24" id="i-${id}">${path}</symbol>`).join('')}</defs></svg>`);
   const icon = id => `<svg class="icon" aria-hidden="true"><use href="#i-${id}"/></svg>`;
   const productIDs = Object.keys(products);
-  const articleURL = id => `./article-sample.html${id === 'rest' ? '' : '?article=' + id}`;
   const picture = id => `./assets/images/${id}.webp`;
   const download = (file, caption) => `<a class="button primary" href="./assets/print/${file}.pdf" download="АртСтудия PDF — ${products[file]?.name || 'Дополнительный набор'}.pdf">${icon('download')}${caption}</a>`;
 

@@ -54,3 +54,29 @@
 - Добавить в `build.py` генерацию `rss.xml` из опубликованных строк листа `Статьи` (`is_published(row)`).
 - Требования к `rss.xml` (для Дзена и Google Search Console): элементы `title`, `link` (чистый URL без UTM), `pdalink`, `guid`, `pubDate` (RFC 822, `+0300`), `category`, `author`, `description`, `content:encoded` (полный HTML статьи), `enclosure` (обложка шириной от `700 px`).
 - Куда подключать: Дзен (**Настройки → Свой сайт**), Google Search Console (раздел **Sitemaps** рядом с `sitemap.xml`), Яндекс Вебмастер (плюс уведомления IndexNow для быстрого обхода новых страниц), RSS-агрегаторы (Feedly, Inoreader, Flipboard).
+
+<!-- GERKILOP_SOCIAL_AUTOPOST_V3 -->
+## Автопостинг, картинки статей и временная очередь (обновлено 2026-12-21)
+
+### 1. Разделение папок изображений и чистота проекта
+- `assets/images/` — постоянные иллюстрации товаров и статей (используются в HTML, `rss.xml` и повторно подставляются в колонку `image` листа «Посты»). Не удалять автоматически.
+- `assets/social-queue/` — временная очередь картинок, созданных только для разовых постов в соцсети. Сохранять `.gitkeep`, чтобы папка оставалась в репозитории после очистки.
+- Разовые служебные скрипты хранить и запускать из `~/Downloads/`, не складывая их в `~/Desktop/gerkilop/`.
+
+### 2. Источник картинок для постов
+- В листе «Статьи» указаны пути к картинкам каждой статьи.
+- Для анонсов статей подставлять пути из листа «Статьи» с полным адресом `https://gerkilop.ru/...` (скрипт `attach_article_images.py` формирует `posts_ready_v3.tsv` с заполненной колонкой `image`).
+- Если в колонке `image` указано только имя файла без `/` (например, `post-01.jpg`), `social_apps_script-v3.txt` ищет его в `https://gerkilop.ru/assets/social-queue/`.
+- Если указан путь со слешем (`assets/images/...`) или полный URL `https://...`, скрипт использует его напрямую.
+
+### 3. Лист «Посты», UTM-метки и Google Apps Script (`social_apps_script-v3.txt`)
+- Рабочий лист называется строго `Посты`.
+- Колонки: `publish_at`, `channel`, `title`, `text`, `link`, `status`, `image`, `posted_at`, `result`.
+- Площадки: `dzen`, `vk`, `ok`, `youtube` (отдельный текст для каждой площадки, без дублей и без запрещённого корня).
+- Ссылки ведут на конкретную страницу статьи `https://gerkilop.ru/articles/<slug>.html`, а скрипт автоматически добавляет `utm_source=<channel>` с сохранением `#якоря`.
+- Для `vk` и `ok` скрипт загружает копию изображения внутрь самой соцсети (`photos.getWallUploadServer` -> `photos.saveWallPhoto` во ВКонтакте и `photosV2.getUploadUrl` в Одноклассниках).
+
+### 4. Безопасная очистка очереди (`clean_social_queue.py`)
+- `clean_social_queue.py` работает только внутри `assets/social-queue/` и не затрагивает `assets/images/`.
+- Файл из `assets/social-queue/` удаляется только когда в листе «Посты» не осталось ни одной строки с этим файлом и статусом, отличным от `posted`.
+<!-- GERKILOP_SOCIAL_AUTOPOST_V3 -->
