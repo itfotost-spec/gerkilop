@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Управление подпиской — АртСтудия Gerkilop</title>
+  <link rel="icon" href="/assets/brand.svg" type="image/svg+xml">
+</head>
+<body style="margin:0;background:#FAF7F2;color:#23201E;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif;padding:42px 16px;">
+  <main style="max-width:520px;margin:0 auto;background:#FFFFFF;border:1px solid #EAE2D6;border-radius:18px;padding:30px 24px;box-sizing:border-box;">
+    <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#C86D51;margin-bottom:8px;">АРТСТУДИЯ GERKILOP</div>
+    <h1 id="gk-unsub-title" style="font-size:23px;line-height:1.3;margin:0 0 12px 0;">Вы отписаны от рассылки</h1>
+    <p id="gk-unsub-desc" style="font-size:15px;line-height:1.55;color:#4A443F;margin:0 0 18px 0;">Обновляем настройки подписки…</p>
+
+    <div style="background:#FAF7F2;border:1px solid #EAE2D6;border-radius:14px;padding:18px 16px;margin:0 0 18px 0;">
+      <div style="font-size:14px;font-weight:700;color:#23201E;margin:0 0 6px 0;">Бонусный лист А4 без подписки</div>
+      <p style="font-size:14px;line-height:1.5;color:#5A534E;margin:0 0 12px 0;">Мы каждую неделю пополняем каталог и блог. Заберите крупную схему А4 для спокойного вечера и скидку 50% по коду <strong>FIRST50</strong> на первый набор от 35 ₽.</p>
+      <a href="https:https://google.com" target="_blank" rel="noopener" style="display:inline-block;background:#C86D51;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:600;padding:11px 18px;border-radius:10px;margin:0 8px 8px 0;">Скачать лист А4 (PDF)</a>
+      <a href="/articles/uyutnaya-masterskaya-gerkilop-bonusnyy-list-a4.html" style="display:inline-block;background:#FFFFFF;color:#23201E;border:1px solid #D8CFC3;text-decoration:none;font-size:14px;font-weight:600;padding:10px 16px;border-radius:10px;">Открыть заметку студии</a>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:13.5px;">
+      <button id="gk-resub-btn" type="button" style="background:none;border:none;padding:0;color:#C86D51;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">Вернуть рассылку в 1 клик</button>
+      <a href="/" style="color:#5A534E;text-decoration:underline;">На главную</a>
+    </div>
+  </main>
+
+  <script>
+  (function () {
+    var ENDPOINT = "https://script.google.com/macros/s/AKfycbxqdFIzO6-sQly4tDzEdrRaRBXTKb6HYUf5jxVxjsV8iO4gtd_TUC-iUugXWIuPG_ulzQ/exec";
+    var params = new URLSearchParams(window.location.search);
+    var email = (params.get("email") || "").trim();
+    var titleEl = document.getElementById("gk-unsub-title");
+    var descEl = document.getElementById("gk-unsub-desc");
+    var resubBtn = document.getElementById("gk-resub-btn");
+
+    if (!email) {
+      descEl.textContent = "Адрес не передан в ссылке. Если хотите изменить статус подписки, откройте ссылку из последнего письма.";
+      resubBtn.style.display = "none";
+      return;
+    }
+
+    function sendAction(action) {
+      var url = ENDPOINT + "?action=" + encodeURIComponent(action) + "&email=" + encodeURIComponent(email);
+      return fetch(url, { method: "GET", mode: "no-cors", credentials: "omit" });
+    }
+
+    descEl.innerHTML = "Адрес <strong>" + email.replace(/[<>&"]/g, "") + "</strong> сразу исключён из писем воронки. Новые сообщения серии больше не придут.";
+    sendAction("unsubscribe");
+
+    resubBtn.addEventListener("click", function () {
+      resubBtn.disabled = true;
+      resubBtn.textContent = "Возвращаем подписку…";
+      sendAction("resubscribe").finally(function () {
+        titleEl.textContent = "Подписка восстановлена";
+        descEl.innerHTML = "Адрес <strong>" + email.replace(/[<>&"]/g, "") + "</strong> снова активен в рассылке АртСтудии Gerkilop.";
+        resubBtn.style.display = "none";
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
