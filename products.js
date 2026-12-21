@@ -240,6 +240,26 @@ window.GK_PRODUCTS = [
     "buy_url": "instruktciya.html"
   },
   {
+    "slug": "piony-i-sadovye-rozy",
+    "title": "Пионы и садовые розы",
+    "price": "25",
+    "badge": "PDF А4/А3 • 24 цвета",
+    "audience": "antistress interior",
+    "topic": "flowers",
+    "color": "pastel",
+    "difficulty": "Средняя",
+    "pages": "16 страниц PDF А4",
+    "short_desc": "Пышные бутоны розовых пионов и садовых роз в керамической вазе — нежная ботаническая серия для неспешного творчества.",
+    "full_desc": "Ботанический набор по номерам «Пионы и садовые розы» в формате PDF (А4 и А3). Содержит листы с аккуратными серыми контурами, палитру из 24 нежных оттенков, таблицу соответствия номеров и цветной контрольный образец для лёгкой ориентировки.",
+    "images": [
+      "assets/images/piony-i-sadovye-rozy-1.jpg",
+      "assets/images/piony-i-sadovye-rozy-2.jpg",
+      "assets/images/piony-i-sadovye-rozy-3.jpg",
+      "assets/images/piony-i-sadovye-rozy-4.jpg"
+    ],
+    "buy_url": "instruktciya.html"
+  },
+  {
     "slug": "mandaly-izobiliya",
     "title": "Мандалы изобилия — антистресс-раскраски А4",
     "price": "35",

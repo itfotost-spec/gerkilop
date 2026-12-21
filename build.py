@@ -881,3 +881,146 @@ sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sit
 with open("sitemap.xml", "w", encoding="utf-8") as f:
     f.write(sitemap)
 print("OK: Красивые статьи с буквицей и продажей в середине собраны!")
+
+
+# === GERKILOP_RSS_AUTO ===
+def _gk_parse_pub_dt(raw):
+    from datetime import datetime, timezone, timedelta
+    msk = timezone(timedelta(hours=3))
+    s = str(raw or "").strip()
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d", "%d.%m.%Y %H:%M", "%d.%m.%Y"):
+        try:
+            return datetime.strptime(s, fmt).replace(tzinfo=msk)
+        except ValueError:
+            continue
+    return datetime.now(msk)
+
+def _gk_format_article_html(raw_content, slug_by_num, site):
+    import html as html_lib
+    import re
+
+    def repl_short(match):
+        num = match.group(1).strip()
+        label = html_lib.escape(match.group(2).strip())
+        target_slug = slug_by_num.get(num, "")
+        if not target_slug:
+            return label
+        href = site + "/articles/" + target_slug.strip("/") + ".html"
+        return '<a href="' + href + '">' + label + "</a>"
+
+    text = str(raw_content or "").strip()
+    text = re.sub(r"\[\[статья:(\d+)\|([^\]]+)\]\]", repl_short, text)
+    text = re.sub(r'(src|href)="\.\./', r'\1="' + site + '/', text)
+    text = re.sub(r'(src|href)="\./', r'\1="' + site + '/', text)
+    if "<p" in text or "<h2" in text or "<ul" in text:
+        return text
+
+    blocks = []
+    list_buf = []
+    for line in text.splitlines():
+        s = line.strip()
+        if not s:
+            if list_buf:
+                blocks.append("<ul>" + "".join("<li>" + x + "</li>" for x in list_buf) + "</ul>")
+                list_buf = []
+            continue
+        if s.startswith("* ") or s.startswith("- "):
+            list_buf.append(s[2:].strip())
+        else:
+            if list_buf:
+                blocks.append("<ul>" + "".join("<li>" + x + "</li>" for x in list_buf) + "</ul>")
+                list_buf = []
+            blocks.append("<p>" + s + "</p>")
+    if list_buf:
+        blocks.append("<ul>" + "".join("<li>" + x + "</li>" for x in list_buf) + "</ul>")
+    return "\n".join(blocks)
+
+def generate_rss_feed(rows=None, out_path="rss.xml"):
+    import csv
+    import io
+    import urllib.request
+    from pathlib import Path
+    from email.utils import format_datetime
+    from xml.sax.saxutils import escape
+
+    site = "https://" + "gerkilop.ru"
+    if rows is None:
+        csv_url = globals().get("ARTICLES_CSV", "")
+        if not csv_url:
+            print("RSS: ARTICLES_CSV пустой")
+            return
+        with urllib.request.urlopen(csv_url, timeout=25) as resp:
+            raw = resp.read().decode("utf-8-sig")
+        rows = list(csv.DictReader(io.StringIO(raw)))
+
+    slug_by_num = {}
+    for idx, r in enumerate(rows, start=1):
+        sl = str(r.get("slug") or "").strip()
+        if sl:
+            slug_by_num[str(idx)] = sl
+
+    pub_fn = globals().get("is_published")
+    items = []
+    for row in rows:
+        if callable(pub_fn) and not pub_fn(row):
+            continue
+        slug = str(row.get("slug") or "").strip()
+        title = str(row.get("title") or "").strip()
+        if not slug or not title:
+            continue
+        link = site + "/articles/" + slug.strip("/") + ".html"
+        category = str(row.get("category") or "Творчество").strip()
+        short_desc = str(row.get("short_desc") or "").strip()
+        cover = str(row.get("cover_img") or "").strip()
+        if cover and not cover.startswith("http"):
+            cover = site + "/" + cover.lstrip("./")
+        pub_dt = _gk_parse_pub_dt(row.get("publish_date", ""))
+        body_html = _gk_format_article_html(row.get("content", ""), slug_by_num, site)
+        cdata_body = (body_html or ("<p>" + escape(short_desc) + "</p>")).replace("]]>", "]]]]><![CDATA[>")
+
+        media_block = ""
+        if cover:
+            low = cover.lower().split("?")[0]
+            mime = "image/png" if low.endswith(".png") else ("image/webp" if low.endswith(".webp") else "image/jpeg")
+            media_block = (
+                '      <enclosure url="' + escape(cover) + '" type="' + mime + '" length="0" />\n'
+                '      <media:content url="' + escape(cover) + '" medium="image" type="' + mime + '" />\n'
+            )
+
+        items.append(
+            "    <item>\n"
+            "      <title>" + escape(title) + "</title>\n"
+            "      <link>" + escape(link) + "</link>\n"
+            "      <pdalink>" + escape(link) + "</pdalink>\n"
+            '      <guid isPermaLink="true">' + escape(link) + "</guid>\n"
+            "      <pubDate>" + format_datetime(pub_dt) + "</pubDate>\n"
+            "      <author>АртСтудия Gerkilop</author>\n"
+            "      <category>" + escape(category) + "</category>\n"
+            "      <description><![CDATA[" + short_desc + "]]></description>\n"
+            "      <content:encoded><![CDATA[" + cdata_body + "]]></content:encoded>\n"
+            + media_block
+            + "    </item>"
+        )
+
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" '
+        'xmlns:media="http://search.yahoo.com/mrss/" '
+        'xmlns:atom="http://www.w3.org/2005/Atom">\n'
+        "  <channel>\n"
+        "    <title>АртСтудия Gerkilop</title>\n"
+        "    <link>" + site + "/</link>\n"
+        '    <atom:link href="' + site + '/rss.xml" rel="self" type="application/rss+xml" />\n'
+        "    <description>PDF-коллекции для печати, отдыха и творчества</description>\n"
+        "    <language>ru</language>\n"
+        + "\n".join(items)
+        + "\n  </channel>\n</rss>\n"
+    )
+    Path(out_path).write_text(xml, encoding="utf-8")
+    print("RSS OK:", out_path, "items=", len(items))
+
+if __name__ == "__main__":
+    try:
+        generate_rss_feed()
+    except Exception as _err:
+        print("RSS warning:", _err)
