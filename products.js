@@ -260,6 +260,26 @@ window.GK_PRODUCTS = [
     "buy_url": "instruktciya.html"
   },
   {
+    "slug": "lesnye-lisichki",
+    "title": "Лесные лисички",
+    "price": "25",
+    "badge": "PDF А4/А3 • 16 цветов",
+    "audience": "antistress girls",
+    "topic": "animals",
+    "color": "warm",
+    "difficulty": "Лёгкая",
+    "pages": "12 страниц PDF А4",
+    "short_desc": "Тёплые иллюстрации с рыжими лисичками среди осенних листьев, ягод и лесных тропинок. Подходит взрослым и детям от 8 лет.",
+    "full_desc": "Набор для раскрашивания по номерам «Лесные лисички» в формате PDF для печати дома. В комплекте: схемы А4 и А3 (2×А4), читаемые цифры, 16 тёплых охристых и терракотовых оттенков, таблица палитры и готовый цветной лист-подсказка.",
+    "images": [
+      "assets/images/lesnye-lisichki-1.jpg",
+      "assets/images/lesnye-lisichki-2.jpg",
+      "assets/images/lesnye-lisichki-3.jpg",
+      "assets/images/lesnye-lisichki-4.jpg"
+    ],
+    "buy_url": "instruktciya.html"
+  },
+  {
     "slug": "mandaly-izobiliya",
     "title": "Мандалы изобилия — антистресс-раскраски А4",
     "price": "35",
