@@ -280,6 +280,26 @@ window.GK_PRODUCTS = [
     "buy_url": "instruktciya.html"
   },
   {
+    "slug": "volshebnyy-podvodnyy-mir",
+    "title": "Волшебный подводный мир",
+    "price": "25",
+    "badge": "Для детей • 14 цветов",
+    "audience": "kids girls boys",
+    "topic": "kids",
+    "color": "bright",
+    "difficulty": "Для детей",
+    "pages": "12 страниц PDF А4",
+    "short_desc": "Добрые морские черепахи, дельфины, коралловые рифы и разноцветные рыбки. Крупные секторы и понятные цифры для детей.",
+    "full_desc": "Детский PDF-набор «Волшебный подводный мир» разработан специально для комфортного рисования без экрана. Крупные контуры формата А4, 14 сочных базовых оттенков, таблица цветов и цветной контрольный лист помогут ребёнку самостоятельно закончить картину.",
+    "images": [
+      "assets/images/volshebnyy-podvodnyy-mir-1.jpg",
+      "assets/images/volshebnyy-podvodnyy-mir-2.jpg",
+      "assets/images/volshebnyy-podvodnyy-mir-3.jpg",
+      "assets/images/volshebnyy-podvodnyy-mir-4.jpg"
+    ],
+    "buy_url": "instruktciya.html"
+  },
+  {
     "slug": "mandaly-izobiliya",
     "title": "Мандалы изобилия — антистресс-раскраски А4",
     "price": "35",
