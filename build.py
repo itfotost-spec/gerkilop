@@ -1,18 +1,3 @@
-def _gk_rss_build_rfc2822(items):
-    from email.utils import format_datetime
-    from datetime import datetime, timezone, timedelta
-    best = None
-    for it in (items or []):
-        raw = str(it.get("publish_date") or "").strip() if isinstance(it, dict) else ""
-        parts = raw.split("-")
-        if len(parts) == 3 and all(p.isdigit() for p in parts):
-            dt = datetime(int(parts[0]), int(parts[1]), int(parts[2]), 8, 0, 0, tzinfo=timezone(timedelta(hours=3)))
-            if best is None or dt > best:
-                best = dt
-    if best is None:
-        best = datetime(2026, 12, 20, 8, 0, 0, tzinfo=timezone(timedelta(hours=3)))
-    return format_datetime(best)
-
 from datetime import datetime, timezone, timedelta
 
 def is_published(row):
