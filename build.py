@@ -263,7 +263,62 @@ def format_ru_date(val):
             return f"{d} {_RU_MONTHS[m]} {y}"
     return raw
 
+
+def gk_parse_faq(raw_faq):
+    import re
+    text = str(raw_faq or '').replace(chr(13) + chr(10), chr(10)).replace(chr(13), chr(10)).strip()
+    if not text:
+        return []
+    items = []
+    for line in text.split(chr(10)):
+        line = line.strip()
+        if not line or '::' not in line:
+            continue
+        q, a = line.split('::', 1)
+        q = re.sub(r'\s+', ' ', q).strip()
+        a = re.sub(r'\s+', ' ', a).strip()
+        if q and a:
+            items.append((q, a))
+    return items
+
+def gk_render_faq_block(raw_faq):
+    import html, json
+    items = gk_parse_faq(raw_faq)
+    if not items:
+        return ''
+    rows = []
+    schema_items = []
+    for q, a in items:
+        qe = html.escape(q, quote=True)
+        ae = html.escape(a, quote=True)
+        rows.append(
+            '<details style="border-top:1px solid rgba(35,31,29,.12);padding:12px 0;">'
+            '<summary style="cursor:pointer;font-weight:600;color:#231F1D;">' + qe + '</summary>'
+            '<p style="margin:8px 0 0;color:#4A433F;line-height:1.6;">' + ae + '</p>'
+            '</details>'
+        )
+        schema_items.append({
+            '@type': 'Question',
+            'name': q,
+            'acceptedAnswer': {'@type': 'Answer', 'text': a},
+        })
+    ld = json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': schema_items}, ensure_ascii=False)
+    return (
+        '<section class="gk-faq" style="margin:36px 0 12px;padding:22px 24px;background:#F7F5F0;border-radius:14px;">'
+        '<h2 style="margin:0 0 10px;font-size:22px;color:#231F1D;">Частые вопросы</h2>'
+        + ''.join(rows)
+        + '</section>'
+        + '<script type="application/ld+json">' + ld + '</script>'
+    )
+
 raw_articles = fetch_csv(ARTICLES_CSV)
+_gk_faq_map = {}
+for _gk_row in raw_articles:
+    _gk_s = str(_gk_row.get('slug') or '').strip()
+    _gk_f = str(_gk_row.get('faq') or _gk_row.get('FAQ') or '').strip()
+    if _gk_s and _gk_f:
+        _gk_faq_map[_gk_s] = _gk_f
+
 articles = []
 for row in raw_articles:
     slug = (row.get("slug") or "").strip()
@@ -478,8 +533,17 @@ for idx_a, a in enumerate(articles):
 </article>
 {read_more_html}
 {a_footer}"""
+    _gk_faq_html = gk_render_faq_block(_gk_faq_map.get(str(a.get('slug', '')).strip(), ''))
+    _gk_page_html = _fix_article_final(art_page, articles)
+    if _gk_faq_html:
+        if '</main>' in _gk_page_html:
+            _gk_page_html = _gk_page_html.replace('</main>', _gk_faq_html + '\n' + '</main>', 1)
+        elif '</article>' in _gk_page_html:
+            _gk_page_html = _gk_page_html.replace('</article>', _gk_faq_html + '\n' + '</article>', 1)
+        elif '</body>' in _gk_page_html:
+            _gk_page_html = _gk_page_html.replace('</body>', _gk_faq_html + '\n' + '</body>', 1)
     with open(f"articles/{a['slug']}.html", "w", encoding="utf-8") as f:
-        f.write(_fix_article_final(art_page, articles))
+        f.write(_gk_page_html)
 
 # 3. Список статей в том же стиле журнала + кнопка Показать ещё
 with open("articles_data.js", "w", encoding="utf-8") as f:
@@ -1033,3 +1097,8 @@ if __name__ == "__main__":
         generate_rss_feed()
     except Exception as _err:
         print("RSS warning:", _err)
+
+# === GK_FAQ_HELPERS_START ===
+
+
+# === GK_FAQ_HELPERS_END ===

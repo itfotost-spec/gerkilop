@@ -300,6 +300,26 @@ window.GK_PRODUCTS = [
     "buy_url": "instruktciya.html"
   },
   {
+    "slug": "gornoe-ozero-na-rassvete",
+    "title": "Горное озеро на рассвете",
+    "price": "25",
+    "badge": "PDF А4/А3 • 24 цвета",
+    "audience": "antistress interior",
+    "topic": "nature",
+    "color": "cool",
+    "difficulty": "Средняя",
+    "pages": "16 страниц PDF А4",
+    "short_desc": "Зеркальная гладь горного озера, сосновый берег и первые розово-золотые лучи солнца над вершинами.",
+    "full_desc": "Пейзажный PDF-набор «Горное озеро на рассвете» включает схемы формата А4 и А3 для домашней печати на плотной бумаге. Плавные цветовые переходы, 24 оттенка, подробная таблица палитры и контрольный цветной лист для спокойного вечернего отдыха.",
+    "images": [
+      "assets/images/gornoe-ozero-na-rassvete-1.jpg",
+      "assets/images/gornoe-ozero-na-rassvete-2.jpg",
+      "assets/images/gornoe-ozero-na-rassvete-3.jpg",
+      "assets/images/gornoe-ozero-na-rassvete-4.jpg"
+    ],
+    "buy_url": "instruktciya.html"
+  },
+  {
     "slug": "mandaly-izobiliya",
     "title": "Мандалы изобилия — антистресс-раскраски А4",
     "price": "35",

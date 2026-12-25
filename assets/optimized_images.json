@@ -689,5 +689,20 @@
     "orig_size": 63082,
     "final_size": 52083,
     "saved_kb": 10.7
+  },
+  "img:cover-a3-print.jpg": {
+    "orig_size": 160454,
+    "final_size": 133527,
+    "saved_kb": 26.3
+  },
+  "img:cover-frame-home.jpg": {
+    "orig_size": 163132,
+    "final_size": 135597,
+    "saved_kb": 26.9
+  },
+  "img:cover-tablet-layers.jpg": {
+    "orig_size": 142349,
+    "final_size": 119705,
+    "saved_kb": 22.1
   }
 }
