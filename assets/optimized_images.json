@@ -709,5 +709,25 @@
     "orig_size": 141906,
     "final_size": 127750,
     "saved_kb": 13.8
+  },
+  "img:about-a3-check.jpg": {
+    "orig_size": 159748,
+    "final_size": 144775,
+    "saved_kb": 14.6
+  },
+  "img:about-process.jpg": {
+    "orig_size": 225222,
+    "final_size": 172567,
+    "saved_kb": 51.4
+  },
+  "img:about-profiles-a4.jpg": {
+    "orig_size": 186132,
+    "final_size": 167257,
+    "saved_kb": 18.4
+  },
+  "img:cover-about.jpg": {
+    "orig_size": 139544,
+    "final_size": 118680,
+    "saved_kb": 20.4
   }
 }
