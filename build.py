@@ -1106,6 +1106,7 @@ for p in products:
     urls.append(f"{base_url}/products/{p['slug']}.html")
 for a in articles:
     urls.append(f"{base_url}/articles/{a['slug']}.html")
+if 'https://gerkilop.ru/about.html' not in urls: urls.append('https://gerkilop.ru/about.html')
 sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join([f"  <url><loc>{u}</loc></url>\n" for u in urls]) + "</urlset>\n"
 with open("sitemap.xml", "w", encoding="utf-8") as f:
     f.write(sitemap)
