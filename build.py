@@ -1038,7 +1038,6 @@ new_catalog_sec = """<!-- GK_HOME_BLOCKS_START -->
           <p>Отправим 3 пробные страницы формата А4 на ваш email: уютный городской дворик, морской маяк и цветочный букет. Распечатайте и оцените качество контуров.</p>
         </div>
         <a href="./instruktciya.html" class="gk-trial-cta">Скачать 3 пробные схемы</a>
-      <a href="./about.html">О нас</a>
       </div>
     </section>
 <!-- GK_HOME_BLOCKS_END -->"""
