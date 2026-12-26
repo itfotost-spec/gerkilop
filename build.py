@@ -382,23 +382,52 @@ def gk_render_share_block(page_url, title):
     u = _gk_quote(str(page_url or ''), safe='')
     t = _gk_quote(str(title or ''), safe='')
     raw_u = _gk_html.escape(str(page_url or ''), quote=True)
+    vk_base = ''.join(['https', '://', 'vk.com', '/share.php?url='])
+    ok_base = ''.join(['https', '://', 'connect.ok.ru', '/offer?url='])
     copy_js = (
-        "var btn=this;var u=btn.getAttribute('data-url');"
+        "var b=this,u=b.getAttribute('data-url'),s=b.parentNode.querySelector('.gk-share-ok');"
+        "var done=function(){if(s){s.textContent='Скопировано';setTimeout(function(){s.textContent='';},1800);}};"
         "if(navigator.clipboard&&navigator.clipboard.writeText){"
-        "navigator.clipboard.writeText(u).then(function(){btn.textContent='Ссылка скопирована';});"
-        "}else{window.prompt('Скопируйте ссылку:',u);}"
+        "navigator.clipboard.writeText(u).then(done);"
+        "}else{window.prompt('Скопируйте ссылку:',u);done();}"
     )
     copy_attr = _gk_html.escape(copy_js, quote=True)
-    st = 'display:inline-block;padding:8px 14px;border:1px solid #d9cfc2;border-radius:999px;background:#fff;color:#231f1d;text-decoration:none;font-size:14px;cursor:pointer;'
+    btn_base = (
+        'display:inline-flex;align-items:center;justify-content:center;'
+        'width:36px;height:36px;border-radius:8px;border:0;padding:0;'
+        'color:#fff;text-decoration:none;cursor:pointer;flex:0 0 36px;'
+    )
+    vk_svg = (
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
+        '<path d="M13.16 18.2c-6.08 0-9.55-4.17-9.7-11.1h3.05c.1 5.09 2.34 7.24 4.12 7.68V7.1h2.87v4.38'
+        'c1.75-.19 3.6-2.19 4.22-4.38h2.87c-.48 2.7-2.48 4.7-3.9 5.52 1.42.67 3.7 2.41 4.57 5.58h-3.16'
+        'c-.68-2.11-2.37-3.74-4.6-3.96v3.96h-.34z"/></svg>'
+    )
+    ok_svg = (
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
+        '<path d="M12 11.4a3.7 3.7 0 1 0 0-7.4 3.7 3.7 0 0 0 0 7.4zm0-5.2a1.5 1.5 0 1 1 0 3 '
+        '1.5 1.5 0 0 1 0-3zm4.86 7.05c-.76.62-1.85 1.07-3.13 1.24l2.92 2.92a1.1 1.1 0 1 1-1.56 1.56'
+        'L12 15.88l-3.09 3.09a1.1 1.1 0 1 1-1.56-1.56l2.92-2.92c-1.28-.17-2.37-.62-3.13-1.24'
+        'a1.1 1.1 0 1 1 1.38-1.71c.97.78 2.27 1.16 3.48 1.16s2.51-.38 3.48-1.16a1.1 1.1 0 1 1 1.38 1.71z"/></svg>'
+    )
+    link_svg = (
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>'
+        '<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>'
+    )
     return (
-        '<section class="gk-article-share" style="margin:28px 0;padding:18px;border:1px solid #e6dfd5;border-radius:14px;background:#faf7f2;">'
-        '<div style="font-weight:600;margin-bottom:10px;color:#231f1d;">Поделиться заметкой</div>'
-        '<div style="display:flex;flex-wrap:wrap;gap:8px;">'
-        '<a href="https://vk.com/share.php?url=' + u + '&title=' + t + '" target="_blank" rel="noopener noreferrer" style="' + st + '">ВКонтакте</a>'
-        '<a href="https://connect.ok.ru/offer?url=' + u + '&title=' + t + '" target="_blank" rel="noopener noreferrer" style="' + st + '">Одноклассники</a>'
-        '<a href="https://t.me/share/url?url=' + u + '&text=' + t + '" target="_blank" rel="noopener noreferrer" style="' + st + '">Telegram</a>'
-        '<button type="button" data-url="' + raw_u + '" onclick="' + copy_attr + '" style="' + st + '">Скопировать ссылку</button>'
-        '</div></section>'
+        '<section class="gk-article-share" style="margin:22px 0;padding:0;display:flex;'
+        'align-items:center;gap:8px;flex-wrap:nowrap;">'
+        '<span style="font-size:14px;color:#5c534a;margin-right:4px;">Поделиться:</span>'
+        '<a href="' + vk_base + u + '&title=' + t + '" target="_blank" rel="noopener noreferrer" '
+        'aria-label="Поделиться ВКонтакте" title="ВКонтакте" style="' + btn_base + 'background:#4c75a3;">' + vk_svg + '</a>'
+        '<a href="' + ok_base + u + '&title=' + t + '" target="_blank" rel="noopener noreferrer" '
+        'aria-label="Поделиться в Одноклассниках" title="Одноклассники" style="' + btn_base + 'background:#ee8208;">' + ok_svg + '</a>'
+        '<button type="button" data-url="' + raw_u + '" onclick="' + copy_attr + '" '
+        'aria-label="Скопировать ссылку" title="Скопировать ссылку" style="' + btn_base + 'background:#6b5e54;">' + link_svg + '</button>'
+        '<span class="gk-share-ok" style="font-size:12px;color:#5c534a;"></span>'
+        '</section>'
     )
 
 def gk_render_related_block(current_article, all_articles):
