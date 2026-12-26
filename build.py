@@ -311,7 +311,163 @@ def gk_render_faq_block(raw_faq):
         + '<script type="application/ld+json">' + ld + '</script>'
     )
 
+# === GK_ARTICLE_EXTRAS_START ===
+def gk_extract_video_info(raw_url):
+    import html as _gk_html
+    import re as _gk_re
+    url = str(raw_url or '').strip()
+    if not url:
+        return None
+    m_src = _gk_re.search(r'src=["\']([^"\']+)["\']', url, _gk_re.I)
+    if m_src:
+        url = _gk_html.unescape(m_src.group(1)).strip()
+    m_ext = _gk_re.search(r'video_ext\.php\?([^\s<>"\']+)', url, _gk_re.I)
+    if m_ext:
+        qs = m_ext.group(1)
+        embed = 'https://vk.com/video_ext.php?' + qs
+        if 'autoplay=' not in qs:
+            embed += '&autoplay=1'
+        m_oid = _gk_re.search(r'oid=(-?\d+)', qs)
+        m_id = _gk_re.search(r'(?:^|&)id=(\d+)', qs)
+        open_url = ('https://vk.com/video' + m_oid.group(1) + '_' + m_id.group(1)) if (m_oid and m_id) else url
+        return {'provider': 'vk', 'embed': embed, 'open_url': open_url, 'label': 'Открыть во ВКонтакте'}
+    m_vk = _gk_re.search(r'(?:vk\.com|vk\.ru|vkvideo\.ru)/(?:[^?#]*/)?(video|clip)(-?\d+)_(\d+)', url, _gk_re.I)
+    if m_vk:
+        oid, vid = m_vk.group(2), m_vk.group(3)
+        m_hash = _gk_re.search(r'[?&]hash=([a-zA-Z0-9_-]+)', url)
+        embed = 'https://vk.com/video_ext.php?oid=' + oid + '&id=' + vid + '&hd=2&autoplay=1'
+        if m_hash:
+            embed += '&hash=' + m_hash.group(1)
+        open_url = 'https://vk.com/' + m_vk.group(1).lower() + oid + '_' + vid
+        return {'provider': 'vk', 'embed': embed, 'open_url': open_url, 'label': 'Открыть во ВКонтакте'}
+    m_yt = _gk_re.search(r'(?:youtube\.com/(?:watch\?v=|shorts/|embed/)|youtu\.be/)([A-Za-z0-9_-]{11})', url)
+    if m_yt:
+        yid = m_yt.group(1)
+        embed = 'https://www.youtube-nocookie.com/embed/' + yid + '?autoplay=1&rel=0'
+        open_url = 'https://youtu.be/' + yid
+        return {'provider': 'youtube', 'embed': embed, 'open_url': open_url, 'label': 'Открыть на YouTube'}
+    return None
+
+def gk_render_video_block(raw_url):
+    import html as _gk_html
+    info = gk_extract_video_info(raw_url)
+    if not info:
+        return ''
+    emb = _gk_html.escape(info['embed'], quote=True)
+    opn = _gk_html.escape(info['open_url'], quote=True)
+    lbl = _gk_html.escape(info['label'])
+    js = (
+        "var b=this.parentNode;"
+        "var f=document.createElement('iframe');"
+        "f.src=this.getAttribute('data-embed');"
+        "f.setAttribute('allow','autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock');"
+        "f.setAttribute('allowfullscreen','');"
+        "f.style.cssText='width:100%;aspect-ratio:16/9;border:0;border-radius:12px;display:block;background:#161615;';"
+        "b.replaceChild(f,this);"
+    )
+    js_attr = _gk_html.escape(js, quote=True)
+    return (
+        '<section class="gk-article-video" style="margin:28px 0;padding:18px;border:1px solid #e6dfd5;border-radius:14px;background:#faf7f2;">'
+        '<div style="font-weight:600;margin-bottom:10px;color:#231f1d;">Видео по теме</div>'
+        '<button type="button" data-embed="' + emb + '" onclick="' + js_attr + '" '
+        'style="width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#231f1d;color:#f6f3ed;font-size:16px;font-weight:600;cursor:pointer;">'
+        '▶ Смотреть видео</button>'
+        '<div style="margin-top:8px;font-size:13px;"><a href="' + opn + '" target="_blank" rel="noopener noreferrer" style="color:#6b5e54;">' + lbl + '</a></div>'
+        '</section>'
+    )
+
+def gk_render_share_block(page_url, title):
+    import html as _gk_html
+    from urllib.parse import quote as _gk_quote
+    u = _gk_quote(str(page_url or ''), safe='')
+    t = _gk_quote(str(title or ''), safe='')
+    raw_u = _gk_html.escape(str(page_url or ''), quote=True)
+    copy_js = (
+        "var btn=this;var u=btn.getAttribute('data-url');"
+        "if(navigator.clipboard&&navigator.clipboard.writeText){"
+        "navigator.clipboard.writeText(u).then(function(){btn.textContent='Ссылка скопирована';});"
+        "}else{window.prompt('Скопируйте ссылку:',u);}"
+    )
+    copy_attr = _gk_html.escape(copy_js, quote=True)
+    st = 'display:inline-block;padding:8px 14px;border:1px solid #d9cfc2;border-radius:999px;background:#fff;color:#231f1d;text-decoration:none;font-size:14px;cursor:pointer;'
+    return (
+        '<section class="gk-article-share" style="margin:28px 0;padding:18px;border:1px solid #e6dfd5;border-radius:14px;background:#faf7f2;">'
+        '<div style="font-weight:600;margin-bottom:10px;color:#231f1d;">Поделиться заметкой</div>'
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;">'
+        '<a href="https://vk.com/share.php?url=' + u + '&title=' + t + '" target="_blank" rel="noopener noreferrer" style="' + st + '">ВКонтакте</a>'
+        '<a href="https://connect.ok.ru/offer?url=' + u + '&title=' + t + '" target="_blank" rel="noopener noreferrer" style="' + st + '">Одноклассники</a>'
+        '<a href="https://t.me/share/url?url=' + u + '&text=' + t + '" target="_blank" rel="noopener noreferrer" style="' + st + '">Telegram</a>'
+        '<button type="button" data-url="' + raw_u + '" onclick="' + copy_attr + '" style="' + st + '">Скопировать ссылку</button>'
+        '</div></section>'
+    )
+
+def gk_render_related_block(current_article, all_articles):
+    import html as _gk_html
+    cur_slug = str((current_article or {}).get('slug', '')).strip()
+    cur_cat = str((current_article or {}).get('category', '')).strip().lower()
+    same, other = [], []
+    for item in (all_articles or []):
+        sl = str(item.get('slug', '')).strip()
+        if not sl or sl == cur_slug:
+            continue
+        if cur_cat and str(item.get('category', '')).strip().lower() == cur_cat:
+            same.append(item)
+        else:
+            other.append(item)
+    picks = (same + other)[:3]
+    if not picks:
+        return ''
+    cards = []
+    for item in picks:
+        sl = _gk_html.escape(str(item.get('slug', '')).strip(), quote=True)
+        ti = _gk_html.escape(str(item.get('title', '')).strip())
+        cards.append(
+            '<a href="./' + sl + '.html" style="display:block;padding:14px;border:1px solid #e6dfd5;border-radius:12px;background:#fff;color:#231f1d;text-decoration:none;font-weight:500;">' + ti + '</a>'
+        )
+    return (
+        '<section class="gk-article-related" style="margin:28px 0;">'
+        '<h2 style="font-size:20px;margin:0 0 12px;color:#231f1d;">Читайте также</h2>'
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">'
+        + ''.join(cards) + '</div></section>'
+    )
+
+def gk_inject_article_extras(html_text, current_article, all_articles, video_url=''):
+    out = str(html_text or '')
+    video_html = gk_render_video_block(video_url)
+    if video_html and 'gk-article-video' not in out:
+        p_hits = [m.end() for m in __import__('re').finditer(r'</p>', out, __import__('re').I)]
+        if len(p_hits) >= 2:
+            pos = p_hits[1]
+            out = out[:pos] + video_html + out[pos:]
+        elif '</main>' in out:
+            out = out.replace('</main>', video_html + '</main>', 1)
+    slug = str((current_article or {}).get('slug', '')).strip()
+    title = str((current_article or {}).get('title', '')).strip()
+    page_url = 'https://gerkilop.ru/articles/' + slug + '.html'
+    tail = ''
+    if 'gk-article-share' not in out:
+        tail += gk_render_share_block(page_url, title)
+    if 'gk-article-related' not in out:
+        tail += gk_render_related_block(current_article, all_articles)
+    if tail:
+        if '</main>' in out:
+            out = out.replace('</main>', tail + '</main>', 1)
+        else:
+            out += tail
+    return out
+# === GK_ARTICLE_EXTRAS_END ===
+
 raw_articles = fetch_csv(ARTICLES_CSV)
+# === GK_VIDEO_MAP_START ===
+_gk_video_map = {}
+for _r in (raw_articles or []):
+    if isinstance(_r, dict):
+        _sl = str(_r.get('slug', '')).strip()
+        _vu = str(_r.get('video_url') or _r.get('VIDEO_URL') or _r.get('video') or '').strip()
+        if _sl and _vu:
+            _gk_video_map[_sl] = _vu
+# === GK_VIDEO_MAP_END ===
+
 _gk_faq_map = {}
 for _gk_row in raw_articles:
     _gk_s = str(_gk_row.get('slug') or '').strip()
