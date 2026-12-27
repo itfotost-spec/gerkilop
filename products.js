@@ -320,6 +320,26 @@ window.GK_PRODUCTS = [
     "buy_url": "instruktciya.html"
   },
   {
+    "slug": "venetsiya-kanaly-i-mostiki",
+    "title": "Венеция: каналы и мостики",
+    "price": "25",
+    "badge": "PDF А4/А3 • 25 цветов",
+    "audience": "antistress interior",
+    "topic": "city",
+    "color": "warm",
+    "difficulty": "Детальная",
+    "pages": "16 страниц PDF А4",
+    "short_desc": "Тихие венецианские каналы, арочные мостики, терракотовые фасады и отражения в воде в тёплой итальянской палитре.",
+    "full_desc": "Архитектурная серия в формате PDF «Венеция: каналы и мостики» для печати на листах А4 и А3. Детализированные контуры, 25 оттенков, таблица номеров и цветной образец-подсказка позволят создать выразительную работу для оформления в рамку.",
+    "images": [
+      "assets/images/venetsiya-kanaly-i-mostiki-1.jpg",
+      "assets/images/venetsiya-kanaly-i-mostiki-2.jpg",
+      "assets/images/venetsiya-kanaly-i-mostiki-3.jpg",
+      "assets/images/venetsiya-kanaly-i-mostiki-4.jpg"
+    ],
+    "buy_url": "instruktciya.html"
+  },
+  {
     "slug": "mandaly-izobiliya",
     "title": "Мандалы изобилия — антистресс-раскраски А4",
     "price": "35",
