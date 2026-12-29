@@ -1,4 +1,14 @@
 window.GK_ARTICLES = [
+{
+  "slug": "domiki-v-razreze-i-goroda-vimmelbuhi-a4-kak-raspechatat-i-raskrasit",
+  "url": "/articles/domiki-v-razreze-i-goroda-vimmelbuhi-a4-kak-raspechatat-i-raskrasit.html",
+  "title": "Домики в разрезе и города-виммельбухи А4: как распечатать дома и чем раскрашивать мелкие детали",
+  "category": "Инструкции",
+  "date": "2026-12-29",
+  "date_ru": "29 декабря 2026",
+  "cover": "/assets/images/cover-a3-print.jpg",
+  "description": "Как распечатать чёрно-белые домики в разрезе и города-виммельбухи А4 и А3 (2×А4) в масштабе 100% без размытых линий, какую бумагу 120–160 г/м² и инструменты выбрать и какие готовые PDF-наборы взять."
+},
   {
     "slug": "na-kakoy-bumage-pechatat-kartinu-po-nomeram-doma-vybor-pod-karandashi-markery-i-kraski",
     "title": "На какой бумаге печатать картину по номерам дома: выбор под карандаши, маркеры и краски",
