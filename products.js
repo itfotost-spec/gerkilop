@@ -2,7 +2,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "uyutnye-ulochki",
     "title": "Уютные улочки",
-    "price": "49",
+    "price": "25",
     "badge": "Хит • 24 цвета",
     "audience": "antistress interior",
     "topic": "city",
@@ -22,7 +22,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "mayak-na-skale",
     "title": "Маяк на скале",
-    "price": "49",
+    "price": "10",
     "badge": "20 цветов",
     "audience": "antistress interior boys",
     "topic": "nature",
@@ -42,7 +42,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "nezhnyy-buket-tsvetov",
     "title": "Нежный букет цветов",
-    "price": "39",
+    "price": "25",
     "badge": "18 цветов",
     "audience": "antistress girls interior",
     "topic": "flowers",
@@ -62,7 +62,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "toskanskiy-zakat",
     "title": "Тосканский закат",
-    "price": "43",
+    "price": "9",
     "badge": "26 цветов",
     "audience": "antistress interior",
     "topic": "nature",
@@ -82,7 +82,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "ryzhiy-kot-na-podokonnike",
     "title": "Рыжий кот на подоконнике",
-    "price": "25",
+    "price": "10",
     "badge": "Легко • 15 цветов",
     "audience": "antistress girls",
     "topic": "animals",
@@ -102,7 +102,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "lavandovoe-pole-provansa",
     "title": "Лавандовое поле Прованса",
-    "price": "25",
+    "price": "18",
     "badge": "22 цвета",
     "audience": "girls interior",
     "topic": "flowers",
@@ -122,7 +122,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "puteshestvie-k-zvezdam",
     "title": "Путешествие к звездам",
-    "price": "10",
+    "price": "20",
     "badge": "Для детей • 12 цветов",
     "audience": "boys",
     "topic": "kids",
@@ -142,7 +142,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "volshebnyy-edinorog",
     "title": "Волшебный единорог",
-    "price": "20",
+    "price": "25",
     "badge": "Для детей • 14 цветов",
     "audience": "girls",
     "topic": "kids",
@@ -162,7 +162,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "zateryannyy-mir-dinozavrov",
     "title": "Затерянный мир динозавров",
-    "price": "20",
+    "price": "25",
     "badge": "Для детей • 14 цветов",
     "audience": "boys",
     "topic": "kids",
@@ -182,7 +182,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "ogni-nochnogo-parizha",
     "title": "Огни ночного Парижа",
-    "price": "39",
+    "price": "25",
     "badge": "25 цветов",
     "audience": "antistress interior",
     "topic": "city",
@@ -202,7 +202,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "zimniy-domik-v-lesu",
     "title": "Зимний домик в лесу",
-    "price": "25",
+    "price": "19",
     "badge": "PDF А4/А3 • 22 цвета",
     "audience": "antistress interior",
     "topic": "nature",
@@ -242,7 +242,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "piony-i-sadovye-rozy",
     "title": "Пионы и садовые розы",
-    "price": "25",
+    "price": "15",
     "badge": "PDF А4/А3 • 24 цвета",
     "audience": "antistress interior",
     "topic": "flowers",
@@ -282,7 +282,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "volshebnyy-podvodnyy-mir",
     "title": "Волшебный подводный мир",
-    "price": "25",
+    "price": "10",
     "badge": "Для детей • 14 цветов",
     "audience": "kids girls boys",
     "topic": "kids",
@@ -342,7 +342,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "polevye-maki-i-romashki",
     "title": "Полевые маки и ромашки",
-    "price": "25",
+    "price": "13",
     "badge": "PDF А4/А3 • 20 цветов",
     "audience": "antistress interior",
     "topic": "flowers",
@@ -362,7 +362,7 @@ window.GK_PRODUCTS = [
   {
     "slug": "mandaly-izobiliya",
     "title": "Мандалы изобилия — антистресс-раскраски А4",
-    "price": "35",
+    "price": "20",
     "badge": "Для бумаги и планшета",
     "audience": "antistress interior",
     "topic": "abstraction",
