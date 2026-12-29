@@ -340,6 +340,26 @@ window.GK_PRODUCTS = [
     "buy_url": "instruktciya.html"
   },
   {
+    "slug": "polevye-maki-i-romashki",
+    "title": "Полевые маки и ромашки",
+    "price": "25",
+    "badge": "PDF А4/А3 • 20 цветов",
+    "audience": "antistress interior",
+    "topic": "flowers",
+    "color": "bright",
+    "difficulty": "Средняя",
+    "pages": "14 страниц PDF А4",
+    "short_desc": "Летний луг с алыми маками, белыми ромашками и колосками пшеницы под тёплым солнечным небом.",
+    "full_desc": "Цветочный PDF-набор «Полевые маки и ромашки» подготовлен для печати на принтере в форматах А4 и А3. Чёткие серые линии, 20 живых летних оттенков, таблица палитры и контрольный цветной лист для лёгкого и приятного раскрашивания.",
+    "images": [
+      "assets/images/polevye-maki-i-romashki-1.jpg",
+      "assets/images/polevye-maki-i-romashki-2.jpg",
+      "assets/images/polevye-maki-i-romashki-3.jpg",
+      "assets/images/polevye-maki-i-romashki-4.jpg"
+    ],
+    "buy_url": "instruktciya.html"
+  },
+  {
     "slug": "mandaly-izobiliya",
     "title": "Мандалы изобилия — антистресс-раскраски А4",
     "price": "35",
