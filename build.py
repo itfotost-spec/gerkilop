@@ -1276,6 +1276,26 @@ def generate_rss_feed(rows=None, out_path="rss.xml"):
         + "\n  </channel>\n</rss>\n"
     )
     Path(out_path).write_text(xml, encoding="utf-8")
+    from email.utils import parsedate_to_datetime as _gk_pdt
+    import re as _gk_re_rss
+    def _gk_rss_ts(el):
+        m = _gk_re_rss.search(r'<pubDate>(.*?)</pubDate>', str(el))
+        if not m:
+            return 0.0
+        s = m.group(1).strip()
+        try:
+            dt = _gk_pdt(s)
+            is_midnight = (dt.hour == 0 and dt.minute == 0 and dt.second == 0)
+            return (1 if is_midnight else 0, dt.timestamp())
+        except Exception:
+            return (0, 0.0)
+    items.sort(key=_gk_rss_ts, reverse=True)
+    _gk_xml_txt = Path(out_path).read_text(encoding='utf-8')
+    _gk_found = _gk_re_rss.findall(r'    <item>.*?</item>', _gk_xml_txt, _gk_re_rss.S)
+    if len(_gk_found) == len(items):
+        _gk_head = _gk_xml_txt[:_gk_xml_txt.index('    <item>')]
+        _gk_tail = _gk_xml_txt[_gk_xml_txt.rindex('</item>') + len('</item>'):]
+        Path(out_path).write_text(_gk_head + '\n'.join(items) + _gk_tail, encoding='utf-8')
     print("RSS OK:", out_path, "items=", len(items))
 
 if __name__ == "__main__":
