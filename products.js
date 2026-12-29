@@ -393,9 +393,9 @@ window.GK_PRODUCTS = [
     "full_desc": "Цифровой PDF-набор из 12 чёрно-белых листов формата А4 (11 сюжетов и 1 бонусный лист А4): домики в разрезе, маяк, оранжерея, трамвайная площадь и речные мостики. Подходит для домашней печати и планшета.",
     "images": [
       "assets/images/domiki-v-razreze-i-goroda-vimmelbuhi-a4-kak-raspechatat-i-raskrasit-1.jpg",
-      "assets/images/domiki-v-razreze-i-goroda-vimmelbuhi-a4-kak-raspechatat-i-raskrasit-1.jpg",
-      "assets/images/domiki-v-razreze-i-goroda-vimmelbuhi-a4-kak-raspechatat-i-raskrasit-1.jpg",
-      "assets/images/domiki-v-razreze-i-goroda-vimmelbuhi-a4-kak-raspechatat-i-raskrasit-1.jpg"
+      "assets/images/domiki-v-razreze-i-goroda-vimmelbuhi-a4-kak-raspechatat-i-raskrasit-4.jpg",
+      "assets/images/domiki-v-razreze-i-goroda-vimmelbuhi-a4-kak-raspechatat-i-raskrasit-2.jpg",
+      "assets/images/domiki-v-razreze-i-goroda-vimmelbuhi-a4-kak-raspechatat-i-raskrasit-3.jpg"
     ],
     "buy_url": "instruktciya.html"
   }
