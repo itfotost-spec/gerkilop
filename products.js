@@ -378,5 +378,25 @@ window.GK_PRODUCTS = [
       "assets/images/mandaly-izobiliya-4.jpg"
     ],
     "buy_url": "instruktciya.html"
+  },
+  {
+    "slug": "domiki-v-razreze-i-goroda-vimmelbuhi-a4-kak-raspechatat-i-raskrasit",
+    "title": "Домики в разрезе и города-виммельбухи (12 листов А4)",
+    "price": "15",
+    "badge": "PDF А4 · Ч/Б графика",
+    "audience": "antistress interior",
+    "topic": "city",
+    "color": "warm",
+    "difficulty": "Детальная",
+    "pages": "12 страниц PDF А4",
+    "short_desc": "Цифровой PDF-набор из 12 чёрно-белых листов формата А4 (11 сюжетов и 1 бонусный лист А4): домики в разрезе, маяк, оранжерея, трамвайная площадь и речные мостики. Подходит для домашней печати и планшета.",
+    "full_desc": "Цифровой PDF-набор из 12 чёрно-белых листов формата А4 (11 сюжетов и 1 бонусный лист А4): домики в разрезе, маяк, оранжерея, трамвайная площадь и речные мостики. Подходит для домашней печати и планшета.",
+    "images": [
+      "assets/images/domiki-v-razreze-i-goroda-vimmelbuhi-a4-kak-raspechatat-i-raskrasit-1.jpg",
+      "assets/images/domiki-v-razreze-i-goroda-vimmelbuhi-a4-kak-raspechatat-i-raskrasit-1.jpg",
+      "assets/images/domiki-v-razreze-i-goroda-vimmelbuhi-a4-kak-raspechatat-i-raskrasit-1.jpg",
+      "assets/images/domiki-v-razreze-i-goroda-vimmelbuhi-a4-kak-raspechatat-i-raskrasit-1.jpg"
+    ],
+    "buy_url": "instruktciya.html"
   }
 ];
