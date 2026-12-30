@@ -360,6 +360,26 @@ window.GK_PRODUCTS = [
     "buy_url": "instruktciya.html"
   },
   {
+    "slug": "sovy-i-lesnye-ptitsy",
+    "title": "Совы и лесные птицы",
+    "price": "25",
+    "badge": "PDF А4/А3 • 18 цветов",
+    "audience": "antistress interior",
+    "topic": "animals",
+    "color": "warm",
+    "difficulty": "Средняя",
+    "pages": "14 страниц PDF А4",
+    "short_desc": "Выразительные совы, снегири и синицы на хвойных ветках в стиле книжной гуашевой иллюстрации.",
+    "full_desc": "Набор для раскрашивания по номерам «Совы и лесные птицы» в цифровом формате PDF (А4 и А3). Содержит листы с понятной разметкой, 18 природных оттенков, таблицу номеров и контрольный цветной лист для комфортной работы.",
+    "images": [
+      "assets/images/sovy-i-lesnye-ptitsy-1.jpg",
+      "assets/images/sovy-i-lesnye-ptitsy-2.jpg",
+      "assets/images/sovy-i-lesnye-ptitsy-3.jpg",
+      "assets/images/sovy-i-lesnye-ptitsy-4.jpg"
+    ],
+    "buy_url": "instruktciya.html"
+  },
+  {
     "slug": "mandaly-izobiliya",
     "title": "Мандалы изобилия — антистресс-раскраски А4",
     "price": "20",
