@@ -7,3 +7,4 @@ Disallow: /bonus.html
 
 Sitemap: https://gerkilop.ru/sitemap.xml
 Disallow: /instruktciya.html
+Disallow: /go-dzen.html
