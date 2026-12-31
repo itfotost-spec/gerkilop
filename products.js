@@ -380,6 +380,26 @@ window.GK_PRODUCTS = [
     "buy_url": "instruktciya.html"
   },
   {
+    "slug": "safari-i-dobrye-zveryata",
+    "title": "Сафари и добрые зверята",
+    "price": "12",
+    "badge": "Для детей • 14 цветов",
+    "audience": "kids boys girls",
+    "topic": "kids",
+    "color": "warm",
+    "difficulty": "Для детей",
+    "pages": "12 страниц PDF А4",
+    "short_desc": "Дружелюбный жираф, слонёнок, львёнок и зебра среди пальм и солнца. Крупные контуры и чёткие цифры для юных художников.",
+    "full_desc": "Детский набор «Сафари и добрые зверята» в формате PDF для печати на листах А4. Крупные детали без мелких сложных зон, 14 понятных оттенков, таблица цветов и цветной контрольный лист-подсказка.",
+    "images": [
+      "assets/images/safari-i-dobrye-zveryata-1.jpg",
+      "assets/images/safari-i-dobrye-zveryata-2.jpg",
+      "assets/images/safari-i-dobrye-zveryata-3.jpg",
+      "assets/images/safari-i-dobrye-zveryata-4.jpg"
+    ],
+    "buy_url": "instruktciya.html"
+  },
+  {
     "slug": "mandaly-izobiliya",
     "title": "Мандалы изобилия — антистресс-раскраски А4",
     "price": "20",
